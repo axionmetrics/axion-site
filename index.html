@@ -599,6 +599,52 @@
  .hmail::after,.navh a::after{content:"";position:absolute;inset:-9px -6px}
  .pane-h a::after,.tp-h a::after{content:"";position:absolute;inset:-11px -10px}
  .xtab summary::after{content:"";position:absolute;inset:-11px -8px}
+
+/* ---- §208 block «Η Ελλάδα και οι άλλες αγορές» (Damodaran) ---------------------------
+   4ο παιδί του .cols2 → στήλη 2 / γραμμή 2, κάτω από τα short. container-type: το block
+   ΔΕΝ φαρδαίνει τη στήλη max-content (την ορίζουν τα short)· οι εσωτερικές αλλαγές
+   διάταξης γίνονται με @container, όπως στο .xeblk.
+   ⚠ ΠΡΟΘΕΜΑ ag-, ΟΧΙ wm-: η κλάση .wm είναι το λογότυπο του site (font-weight 900). */
+ .agx{background:#fff;border:1px solid var(--line2);border-radius:13px;overflow:hidden;min-width:0;
+   container-type:inline-size;font-family:var(--f-text);font-weight:var(--w-reg);letter-spacing:0}
+ .agx .pane-h{margin:0}
+ .ag-tabs{display:flex;gap:6px;padding:10px 14px 8px}
+ .ag-t{flex:1 1 0;min-width:0;border:1px solid var(--line2);background:var(--p2);border-radius:10px;
+   padding:7px 9px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:background .15s,border-color .15s}
+ .ag-t u{display:block;text-decoration:none;font-family:var(--f-disp);font-size:var(--s10);font-weight:var(--w-disp);
+   letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ag-t b{font-family:var(--f-disp);font-size:15px;font-weight:var(--w-disp);color:var(--ink)}
+ .ag-t s{text-decoration:none;font-size:10.5px;color:var(--faint);margin-left:4px}
+ /* επιλεγμένη κατηγορία: «μπλε γέμισμα» (απόφαση user 29/11/2026) */
+ .ag-t.on{background:var(--cyan);border-color:var(--cyan)}
+ .ag-t.on u,.ag-t.on s{color:#d4e6f6}.ag-t.on b{color:#fff}
+ .ag-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+ .ag-sub{font-size:10.5px;color:var(--faint);padding:0 14px 6px;margin-top:-2px;line-height:1.45}
+ .ag-hd,.ag-r{display:grid;grid-template-columns:22px 1fr 60px 46px 66px;gap:8px;align-items:center;padding:5px 14px}
+ .ag-hd{font-family:var(--f-disp);font-size:9px;font-weight:var(--w-disp);letter-spacing:.04em;text-transform:uppercase;
+   color:var(--faint);padding-top:8px;padding-bottom:4px}
+ .ag-hd span:not(:nth-child(2)){text-align:right;white-space:nowrap}
+ .ag-r{border-top:1px solid #f4f8fc;font-size:12.5px;color:var(--text)}
+ .ag-r .k{font-family:var(--f-disp);font-size:11px;font-weight:var(--w-disp);color:var(--faint);text-align:right}
+ .ag-r .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ag-r .v{font-family:var(--f-disp);font-weight:var(--w-disp);color:var(--ink);text-align:right;font-size:13px;
+   font-variant-numeric:tabular-nums}
+ .ag-r .m,.ag-r .p{text-align:right;font-size:11px;color:var(--muted)}
+ .ag-r.gr{background:#eef6fd}
+ .ag-r.gr .c,.ag-r.gr .k{color:var(--ink);font-weight:var(--w-disp)}
+ .ag-r.gr .v{color:var(--cyan)}
+ .ag-g{display:flex;align-items:center;gap:8px;padding:3px 14px;font-size:10.5px;color:var(--gold);
+   font-family:var(--f-disp);font-weight:var(--w-disp)}
+ .ag-g:before,.ag-g:after{content:"";flex:1;border-top:1px dashed #e7c27a}
+ .ag-gap{text-align:center;color:var(--faint);font-size:12px;line-height:1;padding:2px 0 4px;letter-spacing:.2em}
+ .ag-more{display:block;width:100%;border:0;border-top:1px solid #f1f6fb;background:#fff;padding:8px;
+   font:inherit;font-size:11.5px;color:var(--cyan);cursor:pointer}
+ @container (max-width:440px){
+   .ag-tabs{flex-wrap:wrap}
+   .ag-t{min-width:calc(50% - 3px)}
+   .ag-hd span:last-child{white-space:normal;line-height:1.15}
+   .ag-hd,.ag-r{grid-template-columns:22px 1fr 56px 44px 50px;gap:6px;padding-left:11px;padding-right:11px}
+ }
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -655,7 +701,7 @@
  </div>
 </div></div></div>
 <!-- (1) ΤΑΙΝΙΑ ΓΕΓΟΝΟΤΩΝ: λευκή, κολλητά κάτω από το όριο του μπλε. -->
-<div class="nums"><div class="hw"><div class="taperow">  <div class="t-lead"><span class="t-live"></span>   <span class="t-lt" id="ax-tlabel">Τελευταία γεγονότα</span>   <span class="t-lt2" id="ax-tlabel2">Γεγονότα</span>   <span class="t-ld" id="ax-tdate">4 Νοεμβρίου 2026</span></div>  <div class="mq" id="ax-tape"><div class="mq-t"><div class="mq-g"><a class="ti" href="/market-events/#ev790"><span class="t-h"><i class="t-k listing"></i>ΜΕΤΚΑ<em>26.11</em></span><span class="t-m">Εισαγωγή στην Κύρια Αγορά</span></a><a class="ti" href="/market-events/#ev795"><span class="t-h"><i class="t-k amk"></i>DOTSOFT<em>25.11</em></span><span class="t-m">ΑΜΚ €4.000.000 με κεφαλαιοποίηση μη διανεμηθέντων κερδών</span></a><a class="ti" href="/market-events/#ev794"><span class="t-h"><i class="t-k div"></i>SAFE BULKERS<em>24.11</em></span><span class="t-m">Μέρισμα $0,09/μετοχή</span></a><a class="ti" href="/market-events/#ev788"><span class="t-h"><i class="t-k div"></i>EUROBANK<em>23.11</em></span><span class="t-m">Προσωρινό μέρισμα €0,0599/μετοχή</span></a><a class="ti" href="/market-events/#ev789"><span class="t-h"><i class="t-k div"></i>TRASTOR<em>23.11</em></span><span class="t-m">Προσωρινό μέρισμα €0,02/μετοχή χωρίς παρακράτηση φόρου</span></a><a class="ti" href="/market-events/#ev786"><span class="t-h"><i class="t-k div"></i>ΕΘΝΙΚΗ ΤΡΑΠΕΖΑ ΤΗΣ ΕΛΛΑΔΟΣ<em>16.11</em></span><span class="t-m">Προσωρινό μέρισμα €0,2606/μετοχή</span></a><a class="ti" href="/market-events/#ev787"><span class="t-h"><i class="t-k div"></i>JUMBO<em>16.11</em></span><span class="t-m">Έκτακτη χρηματική διανομή €1,00/μετοχή</span></a><a class="ti" href="/market-events/#ev785"><span class="t-h"><i class="t-k div"></i>BRIQ PROPERTIES<em>04.11</em></span><span class="t-m">Προμέρισμα €0,10/μετοχή</span></a><a class="ti" href="/market-events/#ev783"><span class="t-h"><i class="t-k div"></i>ΕΛΒΕ<em>30.10</em></span><span class="t-m">Διανομή €0,50/μετοχή</span></a><a class="ti" href="/market-events/#ev781"><span class="t-h"><i class="t-k amk"></i>CREDIABANK<em>27.10</em></span><span class="t-m">ΑΜΚ λόγω συγχώνευσης</span></a><a class="ti" href="/market-events/#ev782"><span class="t-h"><i class="t-k listing"></i>ΕΥΡΩΠΗ HOLDINGS<em>27.10</em></span><span class="t-m">Παύση λόγω συγχώνευσης</span></a><a class="ti" href="/market-events/#ev780"><span class="t-h"><i class="t-k div"></i>ΠΑΠΟΥΤΣΑΝΗΣ<em>26.10</em></span><span class="t-m">Προμέρισμα €0,0501/μετοχή</span></a><a class="ti" href="/market-events/#ev784"><span class="t-h"><i class="t-k div"></i>ALLWYN<em>21.10</em></span><span class="t-m">Προμέρισμα €0,20/μετοχή</span></a><a class="ti" href="/market-events/#ev778"><span class="t-h"><i class="t-k listing"></i>CAPITAL MARITIME FINANCE<em>20.10</em></span><span class="t-m">Εισαγωγή στην Κύρια Αγορά</span></a><a class="ti" href="/market-events/#ev775"><span class="t-h"><i class="t-k div"></i>ATTICA MEDIA GROUP<em>14.10</em></span><span class="t-m">Διανομή €0,02/μετοχή</span></a></div></div></div>  <div class="t-nav"><button type="button" data-i18n-aria="tape.prev" aria-label="Προηγούμενα">‹</button>   <button type="button" data-i18n-aria="tape.next" aria-label="Επόμενα">›</button></div></div></div></div>
+<div class="nums"><div class="hw"><div class="taperow">  <div class="t-lead"><span class="t-live"></span>   <span class="t-lt" id="ax-tlabel">Τελευταία γεγονότα</span>   <span class="t-lt2" id="ax-tlabel2">Γεγονότα</span>   <span class="t-ld" id="ax-tdate">26 Νοεμβρίου 2026</span></div>  <div class="mq" id="ax-tape"><div class="mq-t"><div class="mq-g"><a class="ti" href="/market-events/#ev790"><span class="t-h"><i class="t-k listing"></i>ΜΕΤΚΑ<em>26.11</em></span><span class="t-m">Εισαγωγή στην Κύρια Αγορά</span></a><a class="ti" href="/market-events/#ev795"><span class="t-h"><i class="t-k amk"></i>DOTSOFT<em>25.11</em></span><span class="t-m">ΑΜΚ €4.000.000 με κεφαλαιοποίηση μη διανεμηθέντων κερδών</span></a><a class="ti" href="/market-events/#ev794"><span class="t-h"><i class="t-k div"></i>SAFE BULKERS<em>24.11</em></span><span class="t-m">Μέρισμα $0,09/μετοχή</span></a><a class="ti" href="/market-events/#ev788"><span class="t-h"><i class="t-k div"></i>EUROBANK<em>23.11</em></span><span class="t-m">Προσωρινό μέρισμα €0,0599/μετοχή</span></a><a class="ti" href="/market-events/#ev789"><span class="t-h"><i class="t-k div"></i>TRASTOR<em>23.11</em></span><span class="t-m">Προσωρινό μέρισμα €0,02/μετοχή χωρίς παρακράτηση φόρου</span></a><a class="ti" href="/market-events/#ev786"><span class="t-h"><i class="t-k div"></i>ΕΘΝΙΚΗ ΤΡΑΠΕΖΑ ΤΗΣ ΕΛΛΑΔΟΣ<em>16.11</em></span><span class="t-m">Προσωρινό μέρισμα €0,2606/μετοχή</span></a><a class="ti" href="/market-events/#ev787"><span class="t-h"><i class="t-k div"></i>JUMBO<em>16.11</em></span><span class="t-m">Έκτακτη χρηματική διανομή €1,00/μετοχή</span></a><a class="ti" href="/market-events/#ev785"><span class="t-h"><i class="t-k div"></i>BRIQ PROPERTIES<em>04.11</em></span><span class="t-m">Προμέρισμα €0,10/μετοχή</span></a><a class="ti" href="/market-events/#ev783"><span class="t-h"><i class="t-k div"></i>ΕΛΒΕ<em>30.10</em></span><span class="t-m">Διανομή €0,50/μετοχή</span></a><a class="ti" href="/market-events/#ev781"><span class="t-h"><i class="t-k amk"></i>CREDIABANK<em>27.10</em></span><span class="t-m">ΑΜΚ λόγω συγχώνευσης</span></a><a class="ti" href="/market-events/#ev782"><span class="t-h"><i class="t-k listing"></i>ΕΥΡΩΠΗ HOLDINGS<em>27.10</em></span><span class="t-m">Παύση λόγω συγχώνευσης</span></a><a class="ti" href="/market-events/#ev780"><span class="t-h"><i class="t-k div"></i>ΠΑΠΟΥΤΣΑΝΗΣ<em>26.10</em></span><span class="t-m">Προμέρισμα €0,0501/μετοχή</span></a><a class="ti" href="/market-events/#ev784"><span class="t-h"><i class="t-k div"></i>ALLWYN<em>21.10</em></span><span class="t-m">Προμέρισμα €0,20/μετοχή</span></a><a class="ti" href="/market-events/#ev778"><span class="t-h"><i class="t-k listing"></i>CAPITAL MARITIME FINANCE<em>20.10</em></span><span class="t-m">Εισαγωγή στην Κύρια Αγορά</span></a><a class="ti" href="/market-events/#ev775"><span class="t-h"><i class="t-k div"></i>ATTICA MEDIA GROUP<em>14.10</em></span><span class="t-m">Διανομή €0,02/μετοχή</span></a></div></div></div>  <div class="t-nav"><button type="button" data-i18n-aria="tape.prev" aria-label="Προηγούμενα">‹</button>   <button type="button" data-i18n-aria="tape.next" aria-label="Επόμενα">›</button></div></div></div></div>
 
 <div class="k3below"><div class="hw"><div class="in2">
  <div class="hcenter">
@@ -686,6 +732,7 @@
    <div class="bh"><h2 data-i18n="home.xtitle">Ξένοι επενδυτές στο Χρηματιστήριο Αθηνών</h2></div>
    <div id="ax-xenoi"><h3 class="xh">Οκτώβριος 2026</h3><div class="xnums"><div class="xn1"><u>Συμμ/χή στην αγορά</u><b>69,67%</b><s>110,1 δισ. € από 158,0 δισ.</s></div><div class="xn1"><u>Μερίδιο στον τζίρο</u><b>73,55%</b><s>των αγορών · 71,70% πωλήσεων</s></div><div class="xn1"><u>Καθαρή ροή μήνα</u><b class="pos">+145,23</b><s>εκ. € · 11.507 ενεργοί επενδυτές</s></div><div class="xn1"><u>Σωρευτικά το 2026</u><b class="pos">+872,17</b><s>εκ. € καθαρές εισροές</s></div></div><div class="xcharts"><div class="xcol"><h3 class="xh">Επτά χρόνια <span class="lg"><i class="sw s1"></i>συμμετοχή<i class="sw s2"></i>μερίδιο τζίρου</span></h3><svg class="xch" viewBox="0 0 420 160" role="img" aria-label="Επτά χρόνια"><line class="gr" x1="30" y1="116.7" x2="406" y2="116.7"></line><text class="tk" x="25" y="119.8" text-anchor="end">50%</text><line class="gr" x1="30" y1="97.3" x2="406" y2="97.3"></line><text class="tk" x="25" y="100.4" text-anchor="end">55%</text><line class="gr" x1="30" y1="78.0" x2="406" y2="78.0"></line><text class="tk" x="25" y="81.1" text-anchor="end">60%</text><line class="gr" x1="30" y1="58.7" x2="406" y2="58.7"></line><text class="tk" x="25" y="61.8" text-anchor="end">65%</text><line class="gr" x1="30" y1="39.3" x2="406" y2="39.3"></line><text class="tk" x="25" y="42.4" text-anchor="end">70%</text><line class="gr" x1="30" y1="20.0" x2="406" y2="20.0"></line><text class="tk" x="25" y="23.1" text-anchor="end">75%</text><text class="tk" x="30.0" y="153" text-anchor="middle">2020</text><text class="tk" x="92.7" y="153" text-anchor="middle">2021</text><text class="tk" x="155.3" y="153" text-anchor="middle">2022</text><text class="tk" x="218.0" y="153" text-anchor="middle">2023</text><text class="tk" x="280.7" y="153" text-anchor="middle">2024</text><text class="tk" x="343.3" y="153" text-anchor="middle">2025</text><text class="tk" x="406.0" y="153" text-anchor="middle">2026</text><polyline class="ln s2" points="30.0,122.2 92.7,101.2 155.3,97.8 218.0,92.4 280.7,85.4 343.3,62.6 406.0,31.9"></polyline><circle class="pt s2" cx="30.0" cy="122.2" r="3.4"><title>2020 μερίδιο τζίρου: 48,57%</title></circle><circle class="pt s2" cx="92.7" cy="101.2" r="3.4"><title>2021 μερίδιο τζίρου: 54,01%</title></circle><circle class="pt s2" cx="155.3" cy="97.8" r="3.4"><title>2022 μερίδιο τζίρου: 54,88%</title></circle><circle class="pt s2" cx="218.0" cy="92.4" r="3.4"><title>2023 μερίδιο τζίρου: 56,28%</title></circle><circle class="pt s2" cx="280.7" cy="85.4" r="3.4"><title>2024 μερίδιο τζίρου: 58,08%</title></circle><circle class="pt s2" cx="343.3" cy="62.6" r="3.4"><title>2025 μερίδιο τζίρου: 63,98%</title></circle><circle class="pt s2" cx="406.0" cy="31.9" r="3.4"><title>2026 μερίδιο τζίρου: 71,93%</title></circle><polyline class="ln s1" points="30.0,68.6 92.7,68.5 155.3,64.0 218.0,61.1 280.7,57.2 343.3,46.5 406.0,40.6"></polyline><circle class="pt s1" cx="30.0" cy="68.6" r="3.4"><title>2020 συμμετοχή: 62,42%</title></circle><circle class="pt s1" cx="92.7" cy="68.5" r="3.4"><title>2021 συμμετοχή: 62,45%</title></circle><circle class="pt s1" cx="155.3" cy="64.0" r="3.4"><title>2022 συμμετοχή: 63,61%</title></circle><circle class="pt s1" cx="218.0" cy="61.1" r="3.4"><title>2023 συμμετοχή: 64,37%</title></circle><circle class="pt s1" cx="280.7" cy="57.2" r="3.4"><title>2024 συμμετοχή: 65,37%</title></circle><circle class="pt s1" cx="343.3" cy="46.5" r="3.4"><title>2025 συμμετοχή: 68,15%</title></circle><circle class="pt s1" cx="406.0" cy="40.6" r="3.4"><title>2026 συμμετοχή: 69,67%</title></circle><text class="vl s1" x="34.0" y="61.6" text-anchor="start">62,42%</text><text class="vl s2" x="34.0" y="135.2" text-anchor="start">48,57%</text><text class="vl s1" x="92.7" y="61.5" text-anchor="middle">62,45%</text><text class="vl s2" x="92.7" y="114.2" text-anchor="middle">54,01%</text><text class="vl s1" x="155.3" y="57.0" text-anchor="middle">63,61%</text><text class="vl s2" x="155.3" y="110.8" text-anchor="middle">54,88%</text><text class="vl s1" x="218.0" y="54.1" text-anchor="middle">64,37%</text><text class="vl s2" x="218.0" y="105.4" text-anchor="middle">56,28%</text><text class="vl s1" x="280.7" y="50.2" text-anchor="middle">65,37%</text><text class="vl s2" x="280.7" y="98.4" text-anchor="middle">58,08%</text><text class="vl s1" x="343.3" y="39.5" text-anchor="middle">68,15%</text><text class="vl s2" x="343.3" y="75.6" text-anchor="middle">63,98%</text><text class="vl s1" x="402.0" y="53.6" text-anchor="end">69,67%</text><text class="vl s2" x="402.0" y="24.9" text-anchor="end">71,93%</text></svg></div><div class="xcol"><h3 class="xh">Καθαρή ροή ανά μήνα, 2026 <span class="un">εκ. €</span> <span class="lg"><i class="sw pos"></i>εισροή<i class="sw neg"></i>εκροή</span></h3><div class="lrows"><div class="r" title="Ιαν 2026: +137,05 εκ. €"><span class="m">Ιαν</span><span class="t"><i class="b p" style="width:29.02%"></i><em class="v out p" style="left:calc(29.02% + 5px)">+137,05</em></span></div><div class="r" title="Φεβ 2026: -95,38 εκ. €"><span class="m">Φεβ</span><span class="t"><i class="b n" style="width:20.20%"></i><em class="v out n" style="left:calc(20.20% + 5px)">-95,38</em></span></div><div class="r" title="Μαρ 2026: -60,93 εκ. €"><span class="m">Μαρ</span><span class="t"><i class="b n" style="width:12.90%"></i><em class="v out n" style="left:calc(12.90% + 5px)">-60,93</em></span></div><div class="r" title="Απρ 2026: -80,87 εκ. €"><span class="m">Απρ</span><span class="t"><i class="b n" style="width:17.13%"></i><em class="v out n" style="left:calc(17.13% + 5px)">-80,87</em></span></div><div class="r" title="Μάι 2026: +305,70 εκ. €"><span class="m">Μάι</span><span class="t"><i class="b p" style="width:64.74%"></i><em class="v in" style="right:calc(35.26% + 5px)">+305,70</em></span></div><div class="r" title="Ιούν 2026: +158,27 εκ. €"><span class="m">Ιούν</span><span class="t"><i class="b p" style="width:33.52%"></i><em class="v out p" style="left:calc(33.52% + 5px)">+158,27</em></span></div><div class="r" title="Ιούλ 2026: -159,57 εκ. €"><span class="m">Ιούλ</span><span class="t"><i class="b n" style="width:33.79%"></i><em class="v out n" style="left:calc(33.79% + 5px)">-159,57</em></span></div><div class="r" title="Αύγ 2026: +50,45 εκ. €"><span class="m">Αύγ</span><span class="t"><i class="b p" style="width:10.68%"></i><em class="v out p" style="left:calc(10.68% + 5px)">+50,45</em></span></div><div class="r" title="Σεπ 2026: +472,22 εκ. €"><span class="m">Σεπ</span><span class="t"><i class="b p" style="width:100.00%"></i><em class="v in" style="right:calc(0.00% + 5px)">+472,22</em></span></div><div class="r" title="Οκτ 2026: +145,23 εκ. €"><span class="m">Οκτ</span><span class="t"><i class="b p" style="width:30.75%"></i><em class="v out p" style="left:calc(30.75% + 5px)">+145,23</em></span></div></div></div></div><div class="xfoot"><details class="xtab"><summary>Τα νούμερα σε πίνακα</summary><table><thead><tr><th>Έτος</th><th>Συμμ/χή στην αγορά</th><th>Μερίδιο στον τζίρο</th></tr></thead><tbody><tr><td>2020</td><td>62,42%</td><td>48,57%</td></tr><tr><td>2021</td><td>62,45%</td><td>54,01%</td></tr><tr><td>2022</td><td>63,61%</td><td>54,88%</td></tr><tr><td>2023</td><td>64,37%</td><td>56,28%</td></tr><tr><td>2024</td><td>65,37%</td><td>58,08%</td></tr><tr><td>2025</td><td>68,15%</td><td>63,98%</td></tr><tr><td>2026 <i>(10μ)</i></td><td>69,67%</td><td>71,93%</td></tr></tbody></table><table><thead><tr><th>Μήνας</th><th colspan="2">Καθαρή ροή</th></tr></thead><tbody><tr><td>Ιαν 2026</td><td colspan="2">+137,05 εκ. €</td></tr><tr><td>Φεβ 2026</td><td colspan="2">-95,38 εκ. €</td></tr><tr><td>Μαρ 2026</td><td colspan="2">-60,93 εκ. €</td></tr><tr><td>Απρ 2026</td><td colspan="2">-80,87 εκ. €</td></tr><tr><td>Μάι 2026</td><td colspan="2">+305,70 εκ. €</td></tr><tr><td>Ιούν 2026</td><td colspan="2">+158,27 εκ. €</td></tr><tr><td>Ιούλ 2026</td><td colspan="2">-159,57 εκ. €</td></tr><tr><td>Αύγ 2026</td><td colspan="2">+50,45 εκ. €</td></tr><tr><td>Σεπ 2026</td><td colspan="2">+472,22 εκ. €</td></tr><tr><td>Οκτ 2026</td><td colspan="2">+145,23 εκ. €</td></tr></tbody></table></details><span class="xsrc">Πηγή: Euronext Athens</span></div></div>
   </div><!-- /xeblk -->
+  <div class="agx" id="ax-world"><h2 class="pane-h">Η Ελλάδα και οι άλλες αγορές <a href="/methodology/#agores">πώς μετράμε →</a></h2><div class="ag-tabs" role="group" aria-label="Η Ελλάδα και οι άλλες αγορές"><button type="button" class="ag-t on" data-i="0" aria-pressed="true"><u>P/E</u><b>5η</b><s>/ 16</s></button><button type="button" class="ag-t" data-i="1" aria-pressed="false"><u>P/BV</u><b>5η</b><s>/ 16</s></button><button type="button" class="ag-t" data-i="2" aria-pressed="false"><u>EV/EBITDA</u><b>6η</b><s>/ 16</s></button><button type="button" class="ag-t" data-i="3" aria-pressed="false"><u>Μερ. απόδοση</u><b>3η</b><s>/ 16</s></button></div><div class="ag-sub">Θέση της Ελλάδας ανάμεσα σε 16 αγορές — 1η = φθηνότερη (στη μερισματική απόδοση: υψηλότερη)</div><div class="ag-hd"><span>#</span><span>Αγορά</span><span>P/E</span><span>Moody’s</span><span>Κινδ. χώρας</span></div><div class="ag-r"><span class="k">1</span><span class="c">Βραζιλία</span><span class="v">10,1</span><span class="m">Ba1</span><span class="p">3,10%</span></div><div class="ag-gap">⋯</div><div class="ag-r"><span class="k">3</span><span class="c">Πολωνία</span><span class="v">12,6</span><span class="m">A2</span><span class="p">1,05%</span></div><div class="ag-r"><span class="k">4</span><span class="c">Πορτογαλία</span><span class="v">12,8</span><span class="m">A3</span><span class="p">1,48%</span></div><div class="ag-r gr"><span class="k">5</span><span class="c">Ελλάδα</span><span class="v">12,9</span><span class="m">Baa3</span><span class="p">2,72%</span></div><div class="ag-r"><span class="k">6</span><span class="c">Ιαπωνία</span><span class="v">13,9</span><span class="m">A1</span><span class="p">0,87%</span></div><div class="ag-r"><span class="k">7</span><span class="c">Γαλλία</span><span class="v">16,4</span><span class="m">Aa3</span><span class="p">0,74%</span></div><div class="ag-gap">⋯</div><div class="ag-g">κόσμος 18,8</div><div class="ag-gap">⋯</div><div class="ag-r"><span class="k">16</span><span class="c">Κίνα</span><span class="v">40,7</span><span class="m">A1</span><span class="p">0,87%</span></div><button class="ag-more" type="button" aria-expanded="false">όλες οι 16 αγορές ▾</button><div class="mvnote">Διάμεσοι των εισηγμένων κάθε αγοράς (Ιανουάριος 2026)· η μερισματική απόδοση είναι σύνολο μερισμάτων ÷ σύνολο κεφαλαιοποίησης. «Κόσμος» = όλες οι εισηγμένες παγκοσμίως. Αξιολόγηση Moody’s και ασφάλιστρο κινδύνου χώρας: Ιούλιος 2026, χωρίς κατάταξη. Πηγή: Aswath Damodaran, NYU Stern.</div></div><!-- /agx §208 -->
  </div>
 
 </div></div>
@@ -811,6 +858,15 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
       xS4:'m € net inflows', xSrc:'Source: Euronext Athens',
       xTab:'The numbers in a table', xYear:'Year', xMonth:'Month', xNet:'Net flow',
       /* §175: χωρίς άξονα y, η μονάδα πρέπει να μπει στον τίτλο */
+      /* §208 — Η Ελλάδα και οι άλλες αγορές */
+      wTitle:'Greece and other markets', wHow:'methodology →',
+      wSub:function(n){return 'Greece’s position among '+n+' markets — 1st = cheapest (dividend yield: highest)';},
+      wM:['P/E','P/BV','EV/EBITDA','Div. yield'], wH:['P/E','P/BV','EV/EBITDA','Yield'],
+      wMkt:'Market', wMoody:'Moody’s', wCrp:'Country risk',
+      wGlob:function(v){return 'world '+v;},
+      wAll:function(n){return 'all '+n+' markets ▾';}, wLess:'fewer ▴',
+      wOrd:function(r){var j=r%10,k=r%100;return r+(j==1&&k!=11?'st':j==2&&k!=12?'nd':j==3&&k!=13?'rd':'th');},
+      wNote:function(a,b){return 'Medians of the listed companies of each market ('+a+'); dividend yield is total dividends ÷ total market cap. “World” covers all listed companies worldwide. Moody’s rating and country risk premium: '+b+', not ranked. Source: Aswath Damodaran, NYU Stern.';},
       xUnit:'m \u20ac'
     } : {
       meta:function(c,s,r){return '<b>'+c+'</b> εισηγμένες · <b>'+s+'</b> κλάδοι · <b>'+r+'</b> αριθμοδείκτες · κάλυψη από το <b>2020</b>';},
@@ -843,6 +899,15 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
       xS3:function(n){return 'εκ. € · '+n+' ενεργοί επενδυτές';},
       xS4:'εκ. € καθαρές εισροές', xSrc:'Πηγή: Euronext Athens',
       xTab:'Τα νούμερα σε πίνακα', xYear:'Έτος', xMonth:'Μήνας', xNet:'Καθαρή ροή',
+      /* §208 — Η Ελλάδα και οι άλλες αγορές */
+      wTitle:'Η Ελλάδα και οι άλλες αγορές', wHow:'πώς μετράμε →',
+      wSub:function(n){return 'Θέση της Ελλάδας ανάμεσα σε '+n+' αγορές — 1η = φθηνότερη (στη μερισματική απόδοση: υψηλότερη)';},
+      wM:['P/E','P/BV','EV/EBITDA','Μερ. απόδοση'], wH:['P/E','P/BV','EV/EBITDA','Απόδοση'],
+      wMkt:'Αγορά', wMoody:'Moody’s', wCrp:'Κινδ. χώρας',
+      wGlob:function(v){return 'κόσμος '+v;},
+      wAll:function(n){return 'όλες οι '+n+' αγορές ▾';}, wLess:'λιγότερες ▴',
+      wOrd:function(r){return r+'η';},
+      wNote:function(a,b){return 'Διάμεσοι των εισηγμένων κάθε αγοράς ('+a+')· η μερισματική απόδοση είναι σύνολο μερισμάτων ÷ σύνολο κεφαλαιοποίησης. «Κόσμος» = όλες οι εισηγμένες παγκοσμίως. Αξιολόγηση Moody’s και ασφάλιστρο κινδύνου χώρας: '+b+', χωρίς κατάταξη. Πηγή: Aswath Damodaran, NYU Stern.';},
       xUnit:'εκ. €'
     };
   }
@@ -1103,6 +1168,65 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
          + '<div class="xfoot">'+tab+'<span class="xsrc">'+t.xSrc+'</span></div>';
   }
 
+  /* §208 — «Η ΕΛΛΑΔΑ ΚΑΙ ΟΙ ΑΛΛΕΣ ΑΓΟΡΕΣ». Δεδομένα: H.agores (γέφυρα, από τον φάκελο
+     DAMODARAN με manifest εγκεκριμένων εκδόσεων). Κατάταξη ΑΝΤΑΓΩΝΙΣΜΟΥ πάνω στη
+     ΣΤΡΟΓΓΥΛΕΜΕΝΗ τιμή που βλέπει ο αναγνώστης (ίσες εμφανιζόμενες τιμές = ίδια θέση).
+     Moody's και κίνδυνος χώρας: πληροφορία, ΧΩΡΙΣ κατάταξη (απόφαση user 29/11/2026).
+     Η λίστα δείχνει 1η, Ελλάδα ±2, τελευταία και τη γραμμή «κόσμος» στη θέση της· το
+     κουμπί ανοίγει όλες. Τα κλικ δένονται ΚΑΘΕ φορά μετά το put() — το prerender ψήνει
+     μόνο HTML, οπότε στη φόρτωση το render() ξαναχτίζει και ξαναδένει. */
+  var WC=0, WALL=false;
+  var WMET=[{k:'pe',d:1,asc:1},{k:'pb',d:2,asc:1},{k:'ev',d:1,asc:1},{k:'dy',d:1,asc:0,pc:1}];
+  function wfmt(v,m){ return num(v,m.d)+(m.pc?'%':''); }
+  function wrank(R,m){
+    var L=R.slice().sort(function(a,b){ return m.asc ? a[m.k]-b[m.k] : b[m.k]-a[m.k]; });
+    var out=[], prev=null, pr=0;
+    for(var i=0;i<L.length;i++){ var v=Number(L[i][m.k]).toFixed(m.d); if(v!==prev){ pr=i+1; prev=v; } out.push({o:L[i],r:pr}); }
+    return out;
+  }
+  function wmon(iso){ return monthname((iso||'').slice(0,7)); }
+  function world(t){
+    var box=document.getElementById('ax-world'); if(!box) return;
+    var W=H&&H.agores;
+    if(!W||!W.rows||!W.rows.length){ box.style.display='none'; return; }
+    box.style.display='';
+    var R=W.rows, n=R.length, m=WMET[WC], L=wrank(R,m), gi=0, i;
+    for(i=0;i<L.length;i++) if(L[i].o.gr){ gi=i; break; }
+    var tabs='';
+    for(i=0;i<WMET.length;i++){
+      var Li=wrank(R,WMET[i]), g=null;
+      for(var j=0;j<Li.length;j++) if(Li[j].o.gr){ g=Li[j]; break; }
+      tabs+='<button type="button" class="ag-t'+(i===WC?' on':'')+'" data-i="'+i+'" aria-pressed="'+(i===WC)+'">'
+          + '<u>'+t.wM[i]+'</u><b>'+(g?t.wOrd(g.r):'—')+'</b><s>/ '+n+'</s></button>';
+    }
+    var gv=W.glob&&W.glob[m.k], seq=[], gl=(gv==null);
+    for(i=0;i<L.length;i++){
+      if(!gl && (m.asc ? L[i].o[m.k]>gv : L[i].o[m.k]<gv)){ seq.push({g:1}); gl=true; }
+      seq.push({x:L[i], vis: WALL || Math.abs(i-gi)<=2 || i===0 || i===L.length-1});
+    }
+    if(!gl) seq.push({g:1});
+    var rows='', gap=false;
+    for(i=0;i<seq.length;i++){
+      var e=seq[i];
+      if(e.g){ rows+='<div class="ag-g">'+esc(t.wGlob(wfmt(gv,m)))+'</div>'; gap=false; continue; }
+      if(!e.vis){ if(!gap){ rows+='<div class="ag-gap">⋯</div>'; gap=true; } continue; }
+      gap=false; var o=e.x.o;
+      rows+='<div class="ag-r'+(o.gr?' gr':'')+'"><span class="k">'+e.x.r+'</span><span class="c">'+esc(EN()?o.en:o.el)+'</span>'
+          + '<span class="v">'+wfmt(o[m.k],m)+'</span><span class="m">'+esc(o.moody)+'</span><span class="p">'+num(o.crp,2)+'%</span></div>';
+    }
+    put('ax-world',
+        '<h2 class="pane-h">'+t.wTitle+' <a href="/methodology/#agores">'+t.wHow+'</a></h2>'
+      + '<div class="ag-tabs" role="group" aria-label="'+esc(t.wTitle)+'">'+tabs+'</div>'
+      + '<div class="ag-sub">'+t.wSub(n)+'</div>'
+      + '<div class="ag-hd"><span>#</span><span>'+t.wMkt+'</span><span>'+t.wH[WC]+'</span><span>'+t.wMoody+'</span><span>'+t.wCrp+'</span></div>'
+      + rows
+      + '<button class="ag-more" type="button" aria-expanded="'+WALL+'">'+(WALL?t.wLess:t.wAll(n))+'</button>'
+      + '<div class="mvnote">'+esc(t.wNote(wmon(W.cs),wmon(W.crp)))+'</div>');
+    var bs=box.querySelectorAll('.ag-t');
+    for(i=0;i<bs.length;i++) bs[i].onclick=function(){ WC=+this.getAttribute('data-i'); world(T()); };
+    var mb=box.querySelector('.ag-more'); if(mb) mb.onclick=function(){ WALL=!WALL; world(T()); };
+  }
+
   function put(id,html){ var e=document.getElementById(id); if(e) e.innerHTML=html; }
   function txt(id,s){ var e=document.getElementById(id); if(e) e.textContent=s; }
 
@@ -1130,6 +1254,7 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
     put('ax-tops', shorts(t));
     var xh=xenoi(t); put('ax-xenoi', xh);
     var xb=document.querySelector('.xeblk'); if(xb) xb.style.display = xh ? '' : 'none';
+    world(t);
     mqdup();
   }
 
