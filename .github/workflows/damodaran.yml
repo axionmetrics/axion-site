@@ -1,0 +1,66 @@
+name: "Damodaran — έλεγχος νέας έκδοσης (Ιαν–Μαρ, Απρ, Ιουλ)"
+
+# Ελέγχει αν ο Damodaran έβγαλε νέα έκδοση των δεδομένων του μπλοκ «Η Ελλάδα και οι
+# άλλες αγορές». ΔΕΝ δημοσιεύει τίποτα: ανοίγει Issue (→ email) με πίνακα αλλαγών και
+# περιμένει «ΝΑΙ» στη συνεδρία. Γράφει ΜΟΝΟ το .github/monitor/damodaran_state.json.
+#
+# ΠΑΡΑΘΥΡΑ (απόφαση 29/11/2026 — όχι καθημερινός έλεγχος όλο τον χρόνο):
+#   πολλαπλασιαστές    : από 1/1, κάθε μέρα μέχρι να βρεθεί η έκδοση του έτους
+#   κίνδυνος χώρας     : Ιαν (ως Μάρτιο μέχρι να βρεθεί) · Απρίλιος · Ιούλιος
+# Εκτός εκκρεμότητας το script τερματίζει σε δευτερόλεπτα, ΧΩΡΙΣ σύνδεση στην πηγή.
+#
+# ΚΥΡΙΑ ΕΚΚΙΝΗΣΗ: ο Worker `axion-eod-trigger` του Cloudflare (workflow_dispatch, 19:xx
+# Αθήνας, μόνο τους μήνες 1,2,3,4,7). Το cron παρακάτω είναι ΔΙΧΤΥ ΑΣΦΑΛΕΙΑΣ, όπως στο
+# shorts.yml: καλύπτει σβησμένο Worker ή ληγμένο GH_TOKEN (λήγει 24/09/2027). Δύο εκτελέσεις
+# την ίδια μέρα δεν κάνουν ζημιά — η μνήμη κρατά τι βρέθηκε, και το concurrency τις βάζει σε σειρά.
+on:
+  schedule:
+    - cron: '20 7 * 1-4,7 *'      # 09:20/10:20 Αθήνας, μόνο στους μήνες των παραθύρων
+  workflow_dispatch: {}
+
+permissions:
+  contents: write    # commit της μνήμης
+  issues: write      # ειδοποίηση νέας έκδοσης / αποτυχίας
+
+concurrency:
+  group: damodaran
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # countrystats είναι .xls (BIFF → xlrd), το ctryprem .xlsx (openpyxl)
+      - name: Εγκατάσταση xlrd + openpyxl
+        run: pip install --quiet 'xlrd>=2.0,<3' 'openpyxl>=3.1,<4'
+
+      - name: Έλεγχος Damodaran
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python .github/scripts/damodaran_check.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit μνήμης (αν άλλαξε)
+        if: always()
+        run: |
+          F=.github/monitor/damodaran_state.json
+          [ -f "$F" ] || exit 0
+          git add "$F"
+          if git diff --cached --quiet; then echo "Καμία μεταβολή."; exit 0; fi
+          git config user.name  "axion-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "damodaran: μνήμη ελέγχου $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            git fetch origin ${{ github.ref_name }}
+            if git rebase origin/${{ github.ref_name }} && git push; then echo "OK pushed"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "retry $i ..."; sleep 5
+          done
+          echo "push failed after retries"; exit 1
