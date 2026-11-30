@@ -125,15 +125,39 @@ def to_num(v):
     try: return float(s)
     except ValueError: return None
 
+def to_price(v, mcap=None, shares=None):
+    """Τιμή κλεισίματος (30/11/2026). Το to_num θεωρεί «4.266» χιλιάδες (κανόνας 1–2 δεκαδικών,
+    σωστός για κεφαλαιοποίηση/πλήθος μετοχών) → έβγαζε 4266 σε 37 μετοχές με τιμή 3 δεκαδικών.
+    Σε τιμή ένας μόνος διαχωριστής είναι ΠΑΝΤΑ δεκαδικός. Δικλείδα: αν υπάρχουν κεφαλαιοποίηση
+    και μετοχές, κρατά την ερμηνεία που συμφωνεί (±1%) με κεφαλαιοποίηση/μετοχές."""
+    if v is None: return None
+    if isinstance(v,(int,float)): cands=[float(v)]
+    else:
+        s=re.sub(r'[^0-9,.\-]','',str(v).replace('\xa0','').replace(' ','').replace('€',''))
+        if not s: return None
+        cands=[]
+        if s.count('.')+s.count(',')==1:
+            try: cands.append(float(s.replace(',','.')))
+            except ValueError: pass
+        x=to_num(v)
+        if x is not None and x not in cands: cands.append(x)
+        if not cands: return None
+    if mcap and shares:
+        imp=mcap/shares
+        for c in cands:
+            if c and abs(c/imp-1)<=0.01: return c
+    return cands[0]
+
 def build_eu_map(arr):
     m={}
     for x in arr:
         sym=str(x.get('Symbol') or '').strip()
         if not sym: continue
         st=str(x.get('Trading Status') or '').split('|')[0].strip()
-        m[sym]={'mcap':to_num(x.get('Market Capitalisation')),
-                'close':to_num(x.get('Last Trading Close')),
-                'shares':to_num(x.get('Total Number Of Securities')),
+        mc=to_num(x.get('Market Capitalisation')); sh=to_num(x.get('Total Number Of Securities'))
+        m[sym]={'mcap':mc,
+                'close':to_price(x.get('Last Trading Close'),mc,sh),
+                'shares':sh,
                 'st':st,'isin':str(x.get('ISIN') or '').strip()}
     return m
 

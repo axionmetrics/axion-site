@@ -3,7 +3,7 @@
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "32b6eb419ed6",
+"fp": "0ee79aeb7aae",
 "lastmod": "2026-11-30"
 },
 "about/": {
@@ -11,15 +11,15 @@
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "43d8a8c5c84b",
+"fp": "9666cf28b710",
 "lastmod": "2026-11-30"
 },
 "company/": {
-"fp": "0889846e7996",
+"fp": "309066b8db8b",
 "lastmod": "2026-11-30"
 },
 "compare/": {
-"fp": "b2c507c19daa",
+"fp": "e84e1f076032",
 "lastmod": "2026-11-30"
 },
 "etaireia/admie-symmetochon/": {
@@ -47,8 +47,8 @@
 "lastmod": "2026-11-25"
 },
 "etaireia/alpha-bank/": {
-"fp": "6afe5cce9280",
-"lastmod": "2026-11-29"
+"fp": "4d98dc756523",
+"lastmod": "2026-11-30"
 },
 "etaireia/alpha-real-estate-services/": {
 "fp": "d20a286a7517",
@@ -135,8 +135,8 @@
 "lastmod": "2026-11-25"
 },
 "etaireia/coca-cola/": {
-"fp": "b02070c4e4b0",
-"lastmod": "2026-11-29"
+"fp": "c9342da88fe2",
+"lastmod": "2026-11-30"
 },
 "etaireia/cpi/": {
 "fp": "7d7daedc0092",
@@ -187,8 +187,8 @@
 "lastmod": "2026-11-29"
 },
 "etaireia/el-d-mouzakis/": {
-"fp": "67fc9f0b92bf",
-"lastmod": "2026-11-29"
+"fp": "11d0a578c6ec",
+"lastmod": "2026-11-30"
 },
 "etaireia/elastron/": {
 "fp": "f1b80952eb7a",
@@ -535,8 +535,8 @@
 "lastmod": "2026-11-29"
 },
 "etaireia/star-bulk-carriers/": {
-"fp": "84ddabbf902e",
-"lastmod": "2026-11-28"
+"fp": "b7a85cb43f25",
+"lastmod": "2026-11-30"
 },
 "etaireia/techniki-olympiaki/": {
 "fp": "78350794815f",
@@ -591,7 +591,7 @@
 "lastmod": "2026-11-29"
 },
 "index-reviews/": {
-"fp": "cbb06e620ba2",
+"fp": "9cf33b1a97b8",
 "lastmod": "2026-11-30"
 },
 "katataxeis/ev-ebitda/": {
@@ -663,7 +663,7 @@
 "lastmod": "2026-11-29"
 },
 "market-events/": {
-"fp": "44a39f745461",
+"fp": "aad03d375e7d",
 "lastmod": "2026-11-30"
 },
 "methodology/": {
@@ -671,11 +671,11 @@
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "6d9e36b27404",
+"fp": "81c79752f0c6",
 "lastmod": "2026-11-30"
 },
 "short-positions/": {
-"fp": "1dbee879e09e",
+"fp": "d580e5b697fa",
 "lastmod": "2026-11-30"
 },
 "terms/": {
