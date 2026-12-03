@@ -1,26 +1,26 @@
 {
-"generated": "2026-11-30",
+"generated": "2026-12-03",
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "0ee79aeb7aae",
-"lastmod": "2026-11-30"
+"fp": "a95d68708ed4",
+"lastmod": "2026-12-03"
 },
 "about/": {
 "fp": "0de0f0dc55c7",
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "9666cf28b710",
-"lastmod": "2026-11-30"
+"fp": "f35efeb13308",
+"lastmod": "2026-12-03"
 },
 "company/": {
-"fp": "309066b8db8b",
-"lastmod": "2026-11-30"
+"fp": "33a7ffe0b1b3",
+"lastmod": "2026-12-03"
 },
 "compare/": {
-"fp": "e84e1f076032",
-"lastmod": "2026-11-30"
+"fp": "0e7c1f5f0281",
+"lastmod": "2026-12-03"
 },
 "etaireia/admie-symmetochon/": {
 "fp": "ba9106f3f49a",
@@ -131,8 +131,8 @@
 "lastmod": "2026-11-29"
 },
 "etaireia/cnl-capital/": {
-"fp": "965a1f691ebb",
-"lastmod": "2026-11-25"
+"fp": "3376e5915299",
+"lastmod": "2026-12-03"
 },
 "etaireia/coca-cola/": {
 "fp": "c9342da88fe2",
@@ -255,8 +255,8 @@
 "lastmod": "2026-11-29"
 },
 "etaireia/filippos-nakas/": {
-"fp": "e7f05a7fce7f",
-"lastmod": "2026-11-29"
+"fp": "fcde7449c67a",
+"lastmod": "2026-12-03"
 },
 "etaireia/flexopack/": {
 "fp": "c0d87a103983",
@@ -591,8 +591,8 @@
 "lastmod": "2026-11-29"
 },
 "index-reviews/": {
-"fp": "9cf33b1a97b8",
-"lastmod": "2026-11-30"
+"fp": "0c825ff5ef72",
+"lastmod": "2026-12-03"
 },
 "katataxeis/ev-ebitda/": {
 "fp": "2c23ef9a6508",
@@ -663,20 +663,20 @@
 "lastmod": "2026-11-29"
 },
 "market-events/": {
-"fp": "aad03d375e7d",
-"lastmod": "2026-11-30"
+"fp": "eaf5ebd3778b",
+"lastmod": "2026-12-03"
 },
 "methodology/": {
 "fp": "53de171f9590",
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "81c79752f0c6",
-"lastmod": "2026-11-30"
+"fp": "dddf8aa631cf",
+"lastmod": "2026-12-03"
 },
 "short-positions/": {
-"fp": "d580e5b697fa",
-"lastmod": "2026-11-30"
+"fp": "76eb829570dc",
+"lastmod": "2026-12-03"
 },
 "terms/": {
 "fp": "2e21c5c1c57f",
