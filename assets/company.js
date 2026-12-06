@@ -14,6 +14,8 @@ AX_I18N.add({
  'co.hint.3y':{el:'3ετία', en:'3-year'},
  'co.ph.ratios':{el:'Αριθμοδείκτες', en:'Ratios'},
  'co.ph.traj':{el:'Τροχιά μεγεθών', en:'Key figures over time'},
+ 'co.tseg.a':{el:'Ετήσια', en:'Annual'},
+ 'co.tseg.h':{el:'6μηνα', en:'6M'},
  'co.leg.rev':{el:'Τζίρος', en:'Revenue'},
  'co.leg.ppi':{el:'PPI', en:'PPI'},
  'co.unit.meur2':{el:'(εκατ. €)', en:'(€M)'},
@@ -196,6 +198,11 @@ const AXI=(function(){ try{ var _L=(window.AXION&&window.AXION.companies&&window
 const SD=function(d){ return String(d==null?'':d).replace(/\/(\d\d)(\d\d)$/,'/<span class="cy">$1</span>$2'); };
 const HAS6=!!(AXI && !AXI.nodata && AXI.latest && AXI.latest.idx!=null && AX && AX.latest &&
   Number(AXI.latest.period)>Number(AX.latest.period));
+// §228 — ΣΥΡΤΑΡΙΑ ΙΣΤΟΡΙΚΟΥ 6ΜΗΝΟΥ. Πρώτη θέση της 6μηνης σειράς με οποιοδήποτε μέγεθος·
+// τα κενά εξάμηνα πριν από αυτήν (π.χ. εταιρεία που εισήχθη αργότερα) δεν γίνονται στήλες «—».
+const H6_START=(function(){ if(!AXI||!AXI.metrics) return 0; const M=AXI.metrics, n=(AXI.years||[]).length;
+  for(let i=0;i<n;i++){ if(['revenue','net_profit','total_debt','cash','mcap','loans','deposits'].some(k=>{const v=(M[k]||[])[i];return typeof v==='number'&&!isNaN(v);})) return i; }
+  return n; })();
 const IS_BANK = !!(AX && AX.s==='Τράπεζες');   // banks: EBITDA-family δεν εφαρμόζεται
 const NA_RATIO  = new Set(['ebitdam','evebitda','gm','cogs','selling','dio']);
 if(IS_BANK){var _ebl=document.getElementById('eb-leg'); if(_ebl)_ebl.innerHTML='<i style="background:#3f9e6a"></i>'+L('co.leg.ppi');}  // τράπεζες: 2η γραμμή = Κέρδη προ προβλέψεων (PPI) αντί EBITDA
@@ -514,14 +521,14 @@ function EB_WHY(k){
     return `<i class="d ${good?'u':'w'}">(${d>=0?'+':'−'}${Math.abs(d).toLocaleString(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1})}%)</i>`;
   };
   const val=(v,x)=>has(v)?(x?fX(v):fMil(v)):'—';
-  function cell(P,r){
+  function cell(P,r,hist){
     const sw=IS_BANK?BANK_SWAP[r.k]:null, k=sw?sw.k:r.k;
     let v=P.v(k), pv=P.p(k), mark='';
     // §190 — 3Μ/9Μ: όταν το δελτίο δίνει μόνο τα κέρδη μετά φόρων του ομίλου (όχι τα αναλογούντα
     // στη μητρική), δείχνεται αυτό το νούμερο ΜΕ υποσημείωση — ποτέ σιωπηλά στη θέση του άλλου.
     if(r.k==='net_profit'&&P.opt&&!has(v)&&has(P.v('pat'))){
       v=P.v('pat'); pv=P.p('pat');
-      mark=sup(fnIdx(L('co.per.fnp').replace('{p}',P.lab)+L('co.np.s.patq')));
+      mark=hist?'':sup(fnIdx(L('co.per.fnp').replace('{p}',P.lab)+L('co.np.s.patq')));
     }
     if(r.k==='ebitda'&&!sw&&P.series){
       const st=ebState(P.M,P.i);
@@ -537,31 +544,51 @@ function EB_WHY(k){
                  parts.push(L('co.eb.s.axv').replace('{v}',fMil(st.own)+EURSUF())); }
         }
         if(st.adj!=null) parts.push(L('co.eb.s.adj').replace('{v}',`${fMil(st.adj)}${EURSUF()}`));
-        if(parts.length) mark=sup(fnIdx(L('co.per.fnp').replace('{p}',P.lab)+parts.join(' ')));
+        if(parts.length) mark=hist?'':sup(fnIdx(L('co.per.fnp').replace('{p}',P.lab)+parts.join(' ')));
       }
     }
     if(r.k==='net_profit'&&P.series){
       const pat=(P.M.pat||[])[P.i];
-      if(has(v)&&has(pat)&&fMil(v)!==fMil(pat)) mark=sup(fnIdx(L('co.np.s.mi')));
+      if(has(v)&&has(pat)&&fMil(v)!==fMil(pat)) mark=hist?'':sup(fnIdx(L('co.np.s.mi')));
     }
-    const dd=(r.d&&P.lab)?dl(v,pv,r.up):'';
-    return `<td class="${P.cls}">${dd}<b class="v">${val(v,r.x)}</b>${mark}</td>`;
+    const dd=(r.d&&P.lab&&!P.first)?dl(v,pv,r.up):'';
+    const inner=`${dd}<b class="v">${val(v,r.x)}</b>${mark}`;
+    return hist?`<td class="${P.cls}"><div class="hw">${inner}</div></td>`:`<td class="${P.cls}">${inner}</td>`;
   }
   const nowCell=(P,r)=>{ if(!P.now) return ''; const v=r.now?P.now[r.k]:null;
     return `<td class="nw">${r.now&&has(v)?`<b class="now">${val(v,r.x)}</b>`:''}</td>`; };
   // κεφαλίδα (δύο σειρές)
   let h1=`<th class="l" rowspan="2">${L('co.per.fig')} <span class="u">${L('co.per.unit')}</span></th>`, h2='';
+  // §228 — συρτάρια ιστορικού, όπως στους αριθμοδείκτες: παλιές χρήσεις αριστερά του «Ετήσια»,
+  // παλιά 6μηνα αριστερά του «6Μ». Ίδια λογική κελιού (EBITDA §45, τράπεζες, μεταβολή)· οι
+  // υποσημειώσεις μένουν μόνο στις τρέχουσες στήλες. Η πρώτη στήλη δεν έχει μεταβολή (δεν
+  // υπάρχει προηγούμενη περίοδος στη βάση).
+  const mkHist=(C,g,s0,labf)=>{ const out=[]; if(!C||!C.latest||C.latest.idx==null) return out; const M=C.metrics||{};
+    for(let i=s0;i<C.latest.idx;i++){ const j=i; out.push({lab:labf(C.years[j]),y:C.years[j],M:M,i:j,series:true,first:j===s0,
+      v:k=>(M[k]||[])[j], p:k=>(M[k]||[])[j-1], cls:'hx hx-'+g+(j===s0?' hx0':'')}); }
+    return out; };
+  const HA=mkHist(AX,'a',0,y=>String(y));
+  const HH=HAS6?mkHist(AXI,'h',H6_START,y=>L('co.per.h1').replace('{y}',y)):[];
+  const hOf=P=>P.cls==='ya'?HA:(P.cls==='h1'?HH:[]);
+  const hth=H=>H.map(P=>`<th class="${P.cls}" rowspan="2"><div class="hw">${P.lab}</div></th>`).join('');
+  const glab=P=>{ const H=hOf(P); if(!H.length) return P.lab; const g=P.cls==='ya'?'a':'h';
+    return `<div class="gh"><span>${P.lab}</span><button class="drw drw-${g}" type="button" aria-expanded="false"><span class="ar">▸</span><span class="tx">${H[0].y}–${H[H.length-1].y}</span></button></div>`; };
   PS.forEach(P=>{
-    if(P.now){ h1+=`<th class="${P.cls} grp" colspan="2">${P.lab}</th>`;
+    h1+=hth(hOf(P));
+    if(P.now){ h1+=`<th class="${P.cls} grp" colspan="2">${glab(P)}</th>`;
                h2+=`<th class="${P.cls} sub2">${L('co.per.px').replace('{d}',SD(P.px))}</th><th class="nw sub2">${L('co.per.px').replace('{d}',SD(curD))}</th>`; }
-    else { h1+=`<th class="${P.cls} grp">${P.lab}</th>`; h2+=`<th class="${P.cls} sub2">${P.px?L('co.per.px').replace('{d}',SD(P.px)):''}</th>`; }
+    else { h1+=`<th class="${P.cls} grp">${glab(P)}</th>`; h2+=`<th class="${P.cls} sub2">${P.px?L('co.per.px').replace('{d}',SD(P.px)):''}</th>`; }
   });
   const lab=r=>{ const sw=IS_BANK?BANK_SWAP[r.k]:null; return sw?L(sw.l):L('co.m.'+r.k); };
   let body='';
   R.forEach((g,gi)=>g.forEach((r,ri)=>{
-    body+=`<tr${gi&&!ri?' class="gs"':''}><td class="l"><b>${lab(r)}</b></td>`+PS.map(P=>cell(P,r)+nowCell(P,r)).join('')+'</tr>';
+    body+=`<tr${gi&&!ri?' class="gs"':''}><td class="l"><b>${lab(r)}</b></td>`+PS.map(P=>hOf(P).map(H=>cell(H,r,true)).join('')+cell(P,r)+nowCell(P,r)).join('')+'</tr>';
   }));
-  host.innerHTML=`<table class="pt"><thead><tr>${h1}</tr><tr>${h2}</tr></thead><tbody>${body}</tbody></table>`;
+  host.innerHTML=`<table class="pt${HH.length?' has-hh':''}"><thead><tr>${h1}</tr><tr>${h2}</tr></thead><tbody>${body}</tbody></table>`;
+  const PT=host.querySelector('table.pt');
+  ['a','h'].forEach(g=>{ const b=PT.querySelector('.drw-'+g); if(!b) return; const t0=b.querySelector('.tx').textContent;
+    b.addEventListener('click',function(){ const o=PT.classList.toggle('open-'+g); b.setAttribute('aria-expanded',o);
+      b.querySelector('.tx').textContent=o?L('co.rt.close'):t0; }); });
   const fe=document.getElementById('per-fn');
   if(fe){ if(FNS.length){ fe.innerHTML=FNS.map((t,i)=>`<div class="fn"><span class="fnn">${i+1}</span><span class="fnt">${t}</span></div>`).join(''); fe.hidden=false; } else fe.hidden=true; }
   const ne=document.getElementById('per-note');
@@ -592,6 +619,20 @@ function trajGeom(){
 }
 const host=document.getElementById('host'),tip=document.getElementById('tip'),wrapEl=host.parentElement;
 const WIN=6; let trajStart=Math.max(0,((company.years&&company.years.length)||6)-WIN);
+// §228 — ΤΡΟΧΙΑ ΣΕ 6ΜΗΝΑ. Διακόπτης «Ετήσια | 6μηνα» πάνω από το γράφημα· στα 6μηνα ίδιο γράφημα
+// και ίδιος πίνακας από την 6μηνη εγγραφή (AXI): μεταβολή = έναντι του ίδιου εξαμήνου πέρσι, P/E = TTM.
+// Τα εταιρικά γεγονότα είναι ανά χρήση και δεν αντιστοιχίζονται σε εξάμηνο → η λωρίδα κρύβεται.
+// Εμφανίζεται όταν η 6μηνη σειρά έχει ≥2 περιόδους με τζίρο ή κέρδη (ανεξάρτητα από το HAS6).
+const T6_OK=!!(AXI&&!AXI.nodata&&AXI.metrics&&(AXI.years||[]).filter((y,i)=>{const M=AXI.metrics;
+  return [M.revenue,M.net_profit].some(a=>a&&typeof a[i]==='number'&&!isNaN(a[i]));}).length>=2);
+let TM='a';
+function trajSrc(){
+  if(TM==='h'&&T6_OK){ const M=AXI.metrics, n=AXI.years.length;
+    let last=n-1; while(last>0&&!['revenue','net_profit','total_debt'].some(k=>M[k]&&M[k][last]!=null)) last--;
+    return {h:true,years:AXI.years,metrics:M,npe:(AXI.ratios&&AXI.ratios.npe&&AXI.ratios.npe.series)||[],start:Math.max(0,last+1-WIN),
+            ylab:y=>L('co.per.h1').replace('{y}',y)}; }
+  return {h:false,years:company.years,metrics:company.metrics,npe:(AX&&AX.ratios&&AX.ratios.npe&&AX.ratios.npe.series)||[],start:Math.max(0,((company.years&&company.years.length)||6)-WIN),ylab:y=>y};
+}
 const xOf=i=>padL+INSET+(W-padL-padR-INSET)*(i/(WIN-1));
 
 function niceScale(minv,maxv){
@@ -669,9 +710,10 @@ function metricRow(svg,name,arr,fmtV,color,top,goodUp,showPct){
 
 function draw(){
   trajGeom();
-  const revF=(company.metrics.revenue||[]).map(v=>(v==null?null:v/1e6));
-  const ebF=(company.metrics.ebitda||[]).map(v=>(v==null?null:v/1e6));
-  const ppiF=(company.metrics.ppi||[]).map(v=>(v==null?null:v/1e6));   // τράπεζες: Κέρδη προ προβλέψεων
+  const SRC=trajSrc(); trajStart=SRC.start;
+  const revF=(SRC.metrics.revenue||[]).map(v=>(v==null?null:v/1e6));
+  const ebF=(SRC.metrics.ebitda||[]).map(v=>(v==null?null:v/1e6));
+  const ppiF=(SRC.metrics.ppi||[]).map(v=>(v==null?null:v/1e6));   // τράπεζες: Κέρδη προ προβλέψεων
   const s=trajStart;
   const secF=IS_BANK?ppiF:ebF;   // 2η γραμμή γραφήματος: PPI για τράπεζες, EBITDA για τις υπόλοιπες
   const rev=revF.slice(s,s+WIN), eb=(IS_BANK && !ppiF.some(v=>v!=null&&v!==0) ? [] : secF).slice(s,s+WIN);
@@ -687,7 +729,7 @@ function draw(){
     svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,stroke:'#eaf1f8','stroke-width':1}));
     const tl=el('text',{x:padL-(MOB?5:10),y:y+(MOB?3:4),'text-anchor':'end','font-family':"'Ubuntu Mono'",'font-size':(MOB?9:10),fill:'#8199b3'}); tl.textContent=(v==null||isNaN(v))?'—':v.toLocaleString(LOC()); svg.appendChild(tl);
   });
-  const evl=el('text',{x:MOB?2:3,y:MOB?9:evLaneY+4,'font-family':"'Open Sans'",'font-size':(MOB?8.5:9),'font-weight':700,fill:'#6b8199'}); evl.textContent=L('co.chart.events'); svg.appendChild(evl);
+  const evl=SRC.h?null:el('text',{x:MOB?2:3,y:MOB?9:evLaneY+4,'font-family':"'Open Sans'",'font-size':(MOB?8.5:9),'font-weight':700,fill:'#6b8199'}); if(evl){ evl.textContent=L('co.chart.events'); svg.appendChild(evl); }
 
   const defs=el('defs',{});
   [['grev',REV_C],['geb',EB_C]].forEach(([id,c])=>{
@@ -707,12 +749,12 @@ function draw(){
 
   // axis baseline + year numbers close to axis
   svg.appendChild(el('line',{x1:padL,y1:zeroY,x2:W-padR,y2:zeroY,stroke:(yMin<0?'#b8c6d8':'#cfdcea'),'stroke-width':(yMin<0?1.4:1)}));
-  company.years.slice(s,s+WIN).forEach((yr,li)=>{ const t=el('text',{x:xOf(li),y:yearY,'text-anchor':'middle','font-family':"'Ubuntu Mono'",'font-size':(MOB?10:11),fill:'#6b8199'});
-    t.textContent=yr; svg.appendChild(t); });
+  SRC.years.slice(s,s+WIN).forEach((yr,li)=>{ const t=el('text',{x:xOf(li),y:yearY,'text-anchor':'middle','font-family':"'Ubuntu Mono'",'font-size':(MOB?10:11),fill:(SRC.h?'#1f7a55':'#6b8199')});
+    t.textContent=SRC.ylab(yr); svg.appendChild(t); });
   // «Αλλαγή οντότητας» — διακριτικό κάθετο σημάδι στο έτος τομής (τα αριστερά αφορούν την παλιά οντότητα)
   (function(){
     var ech=(AX&&AX.echange); if(!ech||!ech.year) return;
-    var yrs=company.years.slice(s,s+WIN); var mi=yrs.indexOf(ech.year), mx=null;
+    var yrs=SRC.years.slice(s,s+WIN); var mi=yrs.indexOf(ech.year), mx=null;
     if(mi>0) mx=(xOf(mi-1)+xOf(mi))/2;                       // ανάμεσα στο προηγ. έτος και στο έτος αλλαγής
     else if(mi===0) mx=xOf(0)-INSET*0.55;                    // αρχή παραθύρου
     else if(ech.year>yrs[yrs.length-1]) mx=MOB?W-3:(xOf(WIN-1)+(W-padR))/2;  // πέρα από το παράθυρο → δεξί άκρο
@@ -725,23 +767,23 @@ function draw(){
   svg.appendChild(el('line',{x1:0,y1:ROWS_TOP-7,x2:W,y2:ROWS_TOP-7,stroke:'#8299b3','stroke-width':1.8}));
 
   // secondary metrics as lines below the axis
-  const np=company.metrics.net_profit.map(v=>v==null?null:v/1e6);
-  const f0=v=>{if(v==null||isNaN(v))return '—';const a=Math.abs(v),d=a<100?2:a<1000?1:0;return v.toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});}, fx=v=>(v==null||isNaN(v))?'—':v.toLocaleString(LOC(),{maximumFractionDigits:1});
+  const np=(SRC.metrics.net_profit||[]).map(v=>v==null?null:v/1e6);
+  const f0=v=>{if(v==null||isNaN(v))return '—';const a=Math.abs(v),d=a<100?2:a<1000?1:0;return v.toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});}, fx=v=>(v==null||isNaN(v))?'—':v.toLocaleString(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1});
   metricRow(svg,L('co.chart.netprofit'), np, f0, '#cf7f00', ROWS_TOP, true, true);
   if(IS_BANK){ // τράπεζες: ο «συν. δανεισμός» (πάντα 0) αντικαθίσταται με τον δείκτη ΜΕΑ (NPE %)
     const fpct=v=>(v==null||isNaN(v))?'—':v.toLocaleString(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-    metricRow(svg,L('co.chart.npe'), (AX&&AX.ratios&&AX.ratios.npe&&AX.ratios.npe.series)||[], fpct, '#8fc4ee', ROWS_TOP+ROW_H, false, false);
+    metricRow(svg,L('co.chart.npe'), SRC.npe, fpct, '#8fc4ee', ROWS_TOP+ROW_H, false, false);
   } else {
-    metricRow(svg,L('co.chart.totaldebt'), company.metrics.total_debt.map(v=>v==null?null:v/1e6), f0, '#8fc4ee', ROWS_TOP+ROW_H, false, true);
+    metricRow(svg,L('co.chart.totaldebt'), (SRC.metrics.total_debt||[]).map(v=>v==null?null:v/1e6), f0, '#8fc4ee', ROWS_TOP+ROW_H, false, true);
   }
-  metricRow(svg,L('co.chart.netdebt'), company.metrics.net_debt.map(v=>v==null?null:v/1e6), f0, '#2b4a6b', ROWS_TOP+2*ROW_H, false, true);
-  metricRow(svg,'P/E', company.metrics.pe, fx, '#57a5df', ROWS_TOP+3*ROW_H, true, false);
-  metricRow(svg,'P/BV', company.metrics.pbv, fx, '#2f80c2', ROWS_TOP+4*ROW_H, true, false);
+  metricRow(svg,L('co.chart.netdebt'), (SRC.metrics.net_debt||[]).map(v=>v==null?null:v/1e6), f0, '#2b4a6b', ROWS_TOP+2*ROW_H, false, true);
+  metricRow(svg,SRC.h?'P/E TTM':'P/E', SRC.metrics.pe||[], fx, '#57a5df', ROWS_TOP+3*ROW_H, true, false);
+  metricRow(svg,'P/BV', SRC.metrics.pbv||[], fx, '#2f80c2', ROWS_TOP+4*ROW_H, true, false);
 
   // events on TOP lane, connectors down to revenue points
-  const byYear={}; EVENTS.forEach(e=>{(byYear[e.year]=byYear[e.year]||[]).push(e);});
+  const byYear={}; if(!SRC.h) EVENTS.forEach(e=>{(byYear[e.year]=byYear[e.year]||[]).push(e);});
   Object.entries(byYear).forEach(([yr,list])=>{
-    const gi=company.years.indexOf(+yr); if(gi<0) return;
+    const gi=SRC.years.indexOf(+yr); if(gi<0) return;
     const li=gi-s; if(li<0||li>=WIN) return;
     const x=xOf(li), single=list.length===1;
     const ry=(rev[li]==null)?null:yOf(rev[li]);   // τρέχον έτος (κενά μεγέθη) → χωρίς σημείο εσόδων
@@ -787,6 +829,14 @@ function draw(){
     svg.appendChild(ptLabel(xOf(i),yOf(v),v,yoy(secF,s+i),place)); });
   host.appendChild(svg);
 }
+(function(){ if(!T6_OK) return; const lg=document.querySelector('.a-traj .mlegend'); if(!lg) return;
+  const sg=document.createElement('span'); sg.className='tseg'; sg.setAttribute('role','group');
+  sg.innerHTML=`<button type="button" data-m="a" class="on" aria-pressed="true">${L('co.tseg.a')}</button><button type="button" data-m="h" aria-pressed="false">${L('co.tseg.h')}</button>`;
+  lg.appendChild(sg);
+  sg.querySelectorAll('button').forEach(b=>b.addEventListener('click',function(){ if(TM===b.dataset.m) return; TM=b.dataset.m;
+    sg.querySelectorAll('button').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+    tip.classList.remove('on'); draw(); }));
+})();
 draw();
 (function(){ var lastW=Math.round(host.clientWidth||0), tmr=null;
   window.addEventListener('resize',function(){ clearTimeout(tmr); tmr=setTimeout(function(){
@@ -968,6 +1018,8 @@ const CATEN={'Κερδοφορία':'Profitability','Ρευστότητα':'Liqu
 (function(){
   const nY=YEARS.length, HI=YEARS.slice(0,nY-1), yl=YEARS[nY-1];
   const i6=HAS6?AXI.latest.idx:null, y6=HAS6?AXI.latest.period:null;
+  // §228 — συρτάρι παλιών 6μήνων αριστερά της στήλης «6Μ», ίδιο με το συρτάρι των χρήσεων
+  const HI6=[]; if(HAS6) for(let i=H6_START;i<i6;i++) HI6.push(i);
   const HALF=new Set(['roa','roe','roic','eps','atr','etr']);
   const OPEN0=new Set(['Κερδοφορία']);
   const note=(t)=>`<span class="na" title="${esc(t)}">—<sup class="ast">*</sup></span>`;
@@ -979,12 +1031,13 @@ const CATEN={'Κερδοφορία':'Profitability','Ρευστότητα':'Liqu
     return v==null?dash:fmtU(v,it.unit);
   }
   const secCell=(s,na,u)=>(s==null&&na)?note(secNaText(na)):(s==null?dash:fmtU(s,u));
-  const btn=HI.length?`<button class="drw" type="button" aria-expanded="false" aria-controls="rt"><span class="ar">▸</span><span class="tx">${HI[0]}–${HI[HI.length-1]}</span></button>`:'';
-  const ncols=1+HI.length+2+(HAS6?2:0);
+  const btn=HI.length?`<button class="drw drw-a" type="button" aria-expanded="false" aria-controls="rt"><span class="ar">▸</span><span class="tx">${HI[0]}–${HI[HI.length-1]}</span></button>`:'';
+  const ncols=1+HI.length+2+(HAS6?2+HI6.length:0);
   let head=`<tr><th class="l"><div class="lh"><span>${L('co.rt.ratio')}</span>${btn}</div></th>`
-    +HI.map(y=>`<th class="hx"><div class="hw">${y}</div></th>`).join('')
+    +HI.map(y=>`<th class="hx hx-a"><div class="hw">${y}</div></th>`).join('')
     +`<th class="ya"><span class="yl">${L('co.per.annual').replace('{y}',yl)}</span></th><th class="kl">${L('co.rt.sector')}</th>`
-    +(HAS6?`<th class="h1">${L('co.per.h1').replace('{y}',y6)}</th><th class="kl h1">${L('co.rt.sector')}</th>`:'')+'</tr>';
+    +(HAS6?HI6.map((i,j)=>`<th class="hx hx-h${j?'':' hx0'}"><div class="hw">${L('co.per.h1').replace('{y}',AXI.years[i])}</div></th>`).join('')
+      +`<th class="h1">${HI6.length?`<div class="h6h"><span>${L('co.per.h1').replace('{y}',y6)}</span><button class="drw drw-h" type="button" aria-expanded="false" aria-controls="rt"><span class="ar">▸</span><span class="tx">${AXI.years[HI6[0]]}–${AXI.years[HI6[HI6.length-1]]}</span></button></div>`:L('co.per.h1').replace('{y}',y6)}</th><th class="kl h1">${L('co.rt.sector')}</th>`:'')+'</tr>';
   const bodies=RATIOS.map(c=>{
     const cn=EN()?(CATEN[c.cat]||c.cat):c.cat, cn2=EN()?c.cat:(CATEN[c.cat]||'');
     const nShow=c.items.length, open=OPEN0.has(c.cat);
@@ -993,7 +1046,7 @@ const CATEN={'Κερδοφορία':'Profitability','Ρευστότητα':'Liqu
       const nm=bo?(EN()?bo.en:bo.el):(EN()?it.en:it.label);
       if(IS_BANK&&NA_RATIO.has(it.slug))
         return `<tr><td class="l"><b>${nm}</b></td><td class="c-na" colspan="${ncols-1}">${L('co.na.banks')}</td></tr>`;
-      const hx=HI.map((y,i)=>`<td class="hx"><div class="hw">${aCell(it,i)}</div></td>`).join('');
+      const hx=HI.map((y,i)=>`<td class="hx hx-a"><div class="hw">${aCell(it,i)}</div></td>`).join('');
       let six='';
       if(HAS6){
         const r6=(AXI.ratios&&AXI.ratios[it.slug])||{};
@@ -1001,7 +1054,10 @@ const CATEN={'Κερδοφορία':'Profitability','Ρευστότητα':'Liqu
         const v6=isDiv?null:(r6.series||[])[i6];
         let c6=v6==null?(isDiv?dash:(bynAt(it.slug,nY-1)?note(bynText()):dash)):fmtU(v6,it.unit);
         if(v6!=null&&HALF.has(it.slug)) c6+=` <sup class="hf" title="${esc(L('co.rt.half'))}">½</sup>`;
-        six=`<td class="h1"><b class="v">${c6}</b></td><td class="kl h1">${isDiv?dash:secCell(r6.sector,r6.secna,it.unit)}</td>`;
+        const hx6=HI6.map((i,j)=>{ const v=isDiv?null:(r6.series||[])[i];
+          const c=v==null?dash:fmtU(v,it.unit)+(HALF.has(it.slug)?` <sup class="hf" title="${esc(L('co.rt.half'))}">½</sup>`:'');
+          return `<td class="hx hx-h${j?'':' hx0'}"><div class="hw">${c}</div></td>`; }).join('');
+        six=hx6+`<td class="h1"><b class="v">${c6}</b></td><td class="kl h1">${isDiv?dash:secCell(r6.sector,r6.secna,it.unit)}</td>`;
       }
       return `<tr><td class="l"><b>${nm}</b></td>${hx}<td class="ya"><b class="v">${aCell(it,nY-1)}</b></td><td class="kl">${secCell(it.sector,it.secna,it.unit)}</td>${six}</tr>`;
     }).join('');
@@ -1009,9 +1065,12 @@ const CATEN={'Κερδοφορία':'Profitability','Ρευστότητα':'Liqu
   }).join('');
   ratiosEl.innerHTML=`<table class="rt" id="rt"><thead>${head}</thead>${bodies}</table>`;
   const T=document.getElementById('rt');
-  const b=T.querySelector('.drw');
+  const b=T.querySelector('.drw-a');
   if(b) b.addEventListener('click',function(){ const o=T.classList.toggle('open'); b.setAttribute('aria-expanded',o);
     b.querySelector('.tx').textContent=o?L('co.rt.close'):`${HI[0]}–${HI[HI.length-1]}`; });
+  const b6=T.querySelector('.drw-h');
+  if(b6) b6.addEventListener('click',function(){ const o=T.classList.toggle('open6'); b6.setAttribute('aria-expanded',o);
+    b6.querySelector('.tx').textContent=o?L('co.rt.close'):`${AXI.years[HI6[0]]}–${AXI.years[HI6[HI6.length-1]]}`; });
   T.querySelectorAll('tr.cat').forEach(function(r){
     function t(){ const s=r.parentElement.classList.toggle('shut'); r.setAttribute('aria-expanded',!s); }
     r.addEventListener('click',t);

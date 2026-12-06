@@ -604,6 +604,26 @@ table.pt{border-collapse:collapse;font-variant-numeric:tabular-nums;width:auto;m
 .pt .d.u{color:#1f8a55}.pt .d.w{color:#c6452f}.pt .d.n{color:#b4c0cf}
 .pt sup.fnm{font-size:9px;font-weight:800;color:#2f80c2;margin-left:2px}
 .pt tr.gs td{border-top:6px solid #f6f9fd}
+/* §228 — συρτάρια ιστορικού στα «Μεγέθη περιόδου» (ίδια μηχανική με το .rt) */
+.pt th.grp .gh{display:flex;align-items:center;justify-content:center;gap:8px}
+.pt .drw .ar{display:inline-block;transition:transform .35s ease;font-size:11px}
+.pt.open-a .drw-a .ar,.pt.open-h .drw-h .ar{transform:rotate(180deg)}
+.pt th.h1 .drw,.rt th.h1 .drw{border-color:#bfe0cd;background:#eef8f3;color:#1f7a55}
+.pt th.h1 .drw:hover,.rt th.h1 .drw:hover{background:#dcf1e6}
+.pt .hx{padding:0;border-left:0;min-width:0}
+.pt th.hx{vertical-align:bottom}
+.pt .hw{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease,padding .35s ease;padding:5px 0}
+.pt th.hx .hw{padding:8px 0}
+.pt.open-a .hx-a .hw,.pt.open-h .hx-h .hw{max-width:150px;opacity:1;padding:5px 10px}
+.pt.open-a th.hx-a .hw,.pt.open-h th.hx-h .hw{padding:8px 10px}
+.pt td.hx-a{background:#f7fafd}.pt th.hx-a{color:#2f80c2;background:#f7fbff}
+.pt td.hx-h{background:#f5fbf8;border-bottom-color:#e3f1e9}.pt th.hx-h{color:#1f7a55;background:#f5fbf8}
+.pt .hx b.v{font-size:13px;font-weight:700;color:#4a5a70}
+.pt .hx i.d{font-size:10.5px}
+.pt.has-hh .h1{border-left:0}
+.pt .hx-h.hx0{border-left:20px solid #fff}
+.pt.open-a .hx-a.hx0{box-shadow:inset 2px 0 0 #d7e3ef}
+.pt.open-h .hx-h.hx0{box-shadow:inset 2px 0 0 #bfe0cd}
 .per-fn{margin:10px 0 0;display:flex;flex-direction:column;gap:5px;max-width:900px}
 .per-fn .fn{display:flex;gap:8px;font-size:11.5px;line-height:1.5;color:#3d4f68}
 .per-fn .fnn{flex:none;font-size:10px;font-weight:800;color:#2f80c2;min-width:12px}
@@ -634,13 +654,13 @@ table.rt{border-collapse:collapse;font-variant-numeric:tabular-nums;width:auto;m
 .drw:hover{background:#e6f1fb}
 .drw:focus-visible{outline:2px solid #2f80c2;outline-offset:2px}
 .drw .ar{display:inline-block;transition:transform .35s ease;font-size:11px}
-.rt.open .drw .ar{transform:rotate(180deg)}
+.rt.open .drw-a .ar,.rt.open6 .drw-h .ar{transform:rotate(180deg)}
 .rt .hx{padding:0;background:#f7fafd}
 .rt th.hx{background:#f7fbff}
 .rt .hw{max-width:0;opacity:0;overflow:hidden;transition:max-width .35s ease,opacity .25s ease,padding .35s ease;padding:5px 0}
 .rt th.hx .hw{padding:8px 0}
-.rt.open .hw{max-width:90px;opacity:1;padding:5px 10px}
-.rt.open th.hx .hw{padding:8px 10px}
+.rt.open .hx-a .hw,.rt.open6 .hx-h .hw{max-width:90px;opacity:1;padding:5px 10px}
+.rt.open th.hx-a .hw,.rt.open6 th.hx-h .hw{padding:8px 10px}
 .rt.open th.hx:first-of-type,.rt.open td.hx:nth-child(2){box-shadow:inset 2px 0 0 #d7e3ef}
 .rt td.hx .hw{color:#4a5a70;font-weight:600}
 .rt th.ya,.rt td.ya{border-left:1px solid #e3ebf3}
@@ -650,6 +670,10 @@ table.rt{border-collapse:collapse;font-variant-numeric:tabular-nums;width:auto;m
 .rt td.h1{border-bottom-color:#d3e8dc}
 .rt b.v{font-size:15px;font-weight:800}
 .rt th.kl,.rt td.kl{padding-left:10px;color:#7d8ca1}
+/* §228 — συρτάρι παλιών 6μήνων */
+.rt th.h1 .h6h{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.rt td.hx-h{background:#f5fbf8}.rt th.hx-h{color:#1f7a55;background:#f5fbf8}
+.rt.open6 .hx-h.hx0{box-shadow:inset 2px 0 0 #bfe0cd}
 .rt th.kl{font-size:9.5px;color:#8a99ad}
 .rt td.kl{font-size:12px;font-weight:600}
 .rt td.ya,.rt td.h1{padding-right:4px}
@@ -791,3 +815,10 @@ table.rt{border-collapse:collapse;font-variant-numeric:tabular-nums;width:auto;m
   background:var(--orange);vertical-align:1px;animation:axPx 2.4s cubic-bezier(.2,.6,.3,1) infinite}
 @keyframes axPx{0%{box-shadow:0 0 0 0 rgba(224,134,0,.55)}70%{box-shadow:0 0 0 6.6px rgba(224,134,0,0)}100%{box-shadow:0 0 0 0 rgba(224,134,0,0)}}
 @media(prefers-reduced-motion:reduce){.pt th.nw.sub2::before{animation:none}}
+
+/* §228 — διακόπτης «Ετήσια | 6μηνα» στην Τροχιά μεγεθών */
+.a-traj .mlegend .tseg{margin-left:auto;display:inline-flex;border:1px solid #dbe5ef;border-radius:8px;padding:2px;background:#f6f9fd}
+.a-traj .mlegend .tseg button{all:unset;cursor:pointer;font-family:var(--disp);font-size:11.5px;font-weight:700;color:#5b6b82;padding:4px 11px;border-radius:6px;line-height:1.2}
+.a-traj .mlegend .tseg button.on{background:#2f80c2;color:#fff}
+.a-traj .mlegend .tseg button[data-m="h"].on{background:#1f7a55}
+.a-traj .mlegend .tseg button:focus-visible{outline:2px solid #2f80c2;outline-offset:1px}
