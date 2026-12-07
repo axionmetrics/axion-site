@@ -1,4 +1,4 @@
-/* Axion Metrics — ημερομηνίες δημοσίευσης + μεγέθη εξαμήνου (§136). Παράγεται από το build_site_data.py στις 2026-12-06.
+/* Axion Metrics — ημερομηνίες δημοσίευσης + μεγέθη εξαμήνου (§136). Παράγεται από το build_site_data.py στις 2026-12-07.
    ΜΗΝ το επεξεργάζεσαι με το χέρι. Φορτώνεται ΜΕΤΑ το core.js. */
 (function(A,D){ if(!A) return; A.publications=D.publications; A.qres=D.qres||null;
  var L=A.companies&&A.companies.interim; if(!L) return;
