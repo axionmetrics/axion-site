@@ -734,6 +734,21 @@
  .nwd,.dv .dv-d,.r3 .sbi em{font-family:var(--f-disp);font-size:11px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
  /* υποσημειώσεις */
  .mvnote,.xsrc{font-family:var(--f-text);font-size:10.5px;font-weight:400;color:var(--faint);line-height:1.5}
+
+ /* §240 — ΣΤΑΘΕΡΗ ΚΕΦΑΛΙΔΑ ΑΡΙΘΜΗΣ (επιλογή «Α» από mockup): κεφαλίδα, λωρίδα γεγονότων και μενού
+    «Εταιρείες · Κλάδοι · Αγορά» μένουν πάνω· ο τίτλος (.k3below) περνά από κάτω και ξαναφαίνεται στην κορυφή.
+    Τα ύψη τα μετρά το script στο τέλος της σελίδας (--k3h/--numsh), γιατί αλλάζουν με το πλάτος.
+    Κινητό: μετά τον τίτλο η κεφαλίδα συμπτύσσεται σε σκέτο «AM» (.k3.compact)· το ύψος που χάνει
+    επιστρέφει ως margin-bottom, ώστε το περιεχόμενο να ΜΗΝ πηδάει. */
+ .k3,.nums,.navbar2{position:sticky}
+ .k3{top:0;z-index:53}
+ .nums{top:var(--k3h,62px);z-index:52}
+ .navbar2{top:calc(var(--k3h,62px) + var(--numsh,53px));z-index:51;transition:box-shadow .2s}
+ .navbar2.stuck{box-shadow:0 2px 8px rgba(10,25,45,.18)}
+ @media(max-width:560px){
+   .k3.compact .navh,.k3.compact .lockh .rule,.k3.compact .lockh>span:last-child{display:none}
+   .k3.compact .bar{min-height:0;padding:10px 0}
+ }
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1470,6 +1485,40 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
 
   render();
   try{ document.addEventListener('axion:langchange', render); }catch(e){}
+})();
+</script>
+<script>
+/* §240 — σταθερή κεφαλίδα αρχικής: ύψη, σύμπτυξη κινητού, σκιά μενού */
+(function(){
+  var k3=document.querySelector('.k3'), nums=document.querySelector('.nums'),
+      nav=document.querySelector('.navbar2'), below=document.querySelector('.k3below');
+  if(!k3||!nums||!nav||!below) return;
+  var root=document.documentElement, full=0, on=false, raf=0;
+  function measure(){
+    var was=k3.classList.contains('compact');
+    k3.classList.remove('compact'); k3.style.marginBottom='';
+    full=k3.offsetHeight;
+    root.style.setProperty('--numsh',nums.offsetHeight+'px');
+    apply(was);
+  }
+  function apply(c){
+    k3.classList.toggle('compact',c);
+    var h=k3.offsetHeight;
+    k3.style.marginBottom=(c&&full>h)?(full-h)+'px':'';
+    root.style.setProperty('--k3h',h+'px');
+  }
+  function check(){
+    raf=0;
+    var past=below.getBoundingClientRect().bottom<=full+nums.offsetHeight;
+    if(past!==on){ on=past; apply(past); }
+    nav.classList.toggle('stuck',past);
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(check); }
+  measure(); check();
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ measure(); check(); });
+  addEventListener('load',function(){ measure(); check(); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ measure(); check(); });
 })();
 </script>
 </body></html>
