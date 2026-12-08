@@ -3,7 +3,7 @@
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "61f44246b697",
+"fp": "5fc668745f4e",
 "lastmod": "2026-12-08"
 },
 "about/": {
@@ -11,15 +11,15 @@
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "6d900906f258",
+"fp": "fb9aa60f2430",
 "lastmod": "2026-12-08"
 },
 "company/": {
-"fp": "953751d9c2b8",
+"fp": "60bc63d4a5c5",
 "lastmod": "2026-12-08"
 },
 "compare/": {
-"fp": "5b5010bcc9c0",
+"fp": "2a7b3d256408",
 "lastmod": "2026-12-08"
 },
 "etaireia/admie-symmetochon/": {
@@ -39,7 +39,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/allwyn/": {
-"fp": "90502cb8ad9b",
+"fp": "90492f3e2f8b",
 "lastmod": "2026-12-08"
 },
 "etaireia/alpha-asset-management/": {
@@ -103,11 +103,11 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/ballys-intralot/": {
-"fp": "00ddf4145e0f",
+"fp": "14bc3f899735",
 "lastmod": "2026-12-08"
 },
 "etaireia/biokarpet/": {
-"fp": "c68a5d07aa39",
+"fp": "bd44f9ed0f55",
 "lastmod": "2026-12-08"
 },
 "etaireia/briq-properties/": {
@@ -135,7 +135,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/coca-cola/": {
-"fp": "a496504aa5d5",
+"fp": "3efc60f79218",
 "lastmod": "2026-12-08"
 },
 "etaireia/cpi/": {
@@ -163,7 +163,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/dimokritos/": {
-"fp": "4f56f40f2e7f",
+"fp": "f8319b3ab00e",
 "lastmod": "2026-12-08"
 },
 "etaireia/domiki-kritis/": {
@@ -179,7 +179,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/dromeas/": {
-"fp": "edea68b18126",
+"fp": "2255aac043ba",
 "lastmod": "2026-12-08"
 },
 "etaireia/eins/": {
@@ -215,7 +215,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/elve/": {
-"fp": "b0ca9ba73280",
+"fp": "9826aea9f2a3",
 "lastmod": "2026-12-08"
 },
 "etaireia/ethniki-trapeza-tis-ellados/": {
@@ -243,7 +243,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/evrofarma/": {
-"fp": "10525b875a0a",
+"fp": "c1daba3418fe",
 "lastmod": "2026-12-08"
 },
 "etaireia/evropi-holdings/": {
@@ -319,7 +319,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/kapnoviomichania-karelia/": {
-"fp": "44197b239ad4",
+"fp": "461b1e2386f7",
 "lastmod": "2026-12-08"
 },
 "etaireia/kekrops/": {
@@ -327,11 +327,11 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/klostoufantourgia-navpaktou/": {
-"fp": "b323b23d30d8",
+"fp": "5441699a0f63",
 "lastmod": "2026-12-08"
 },
 "etaireia/kri-kri/": {
-"fp": "3df4a26ed943",
+"fp": "ef35c18e5bec",
 "lastmod": "2026-12-08"
 },
 "etaireia/lamda-development/": {
@@ -339,11 +339,11 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/lampsa/": {
-"fp": "bf195e0c0716",
+"fp": "d45d41a7217b",
 "lastmod": "2026-12-08"
 },
 "etaireia/lanakam/": {
-"fp": "d56bc65ec362",
+"fp": "840ba7b43a41",
 "lastmod": "2026-12-08"
 },
 "etaireia/lavipharm/": {
@@ -359,7 +359,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/loulis-food-ingredients/": {
-"fp": "edc420035859",
+"fp": "e89709ddd356",
 "lastmod": "2026-12-08"
 },
 "etaireia/marfin-investment-group/": {
@@ -375,7 +375,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/mediterra/": {
-"fp": "fc86f8a6d87f",
+"fp": "dbc1b15616b3",
 "lastmod": "2026-12-08"
 },
 "etaireia/metka/": {
@@ -391,7 +391,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/minerva/": {
-"fp": "423713957116",
+"fp": "8081ee49447c",
 "lastmod": "2026-12-08"
 },
 "etaireia/motodynamiki/": {
@@ -415,7 +415,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/omilos-iatrikou-athinon/": {
-"fp": "da290b06815a",
+"fp": "0cba8b020f2d",
 "lastmod": "2026-12-08"
 },
 "etaireia/omilos-plastika-thrakis/": {
@@ -423,7 +423,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/onyx-touristiki/": {
-"fp": "ace91dbfcaf3",
+"fp": "b42b5c8038ed",
 "lastmod": "2026-12-08"
 },
 "etaireia/optima-bank/": {
@@ -455,7 +455,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/papoutsanis/": {
-"fp": "2f822328ddc8",
+"fp": "ee3e3f00da64",
 "lastmod": "2026-12-08"
 },
 "etaireia/performance-technologies/": {
@@ -519,11 +519,11 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/sarantis/": {
-"fp": "ace91820d202",
+"fp": "c0440ff3f4d7",
 "lastmod": "2026-12-08"
 },
 "etaireia/sarantopoulos/": {
-"fp": "b478e9b2693a",
+"fp": "d572d6f45f06",
 "lastmod": "2026-12-08"
 },
 "etaireia/sidma/": {
@@ -563,7 +563,7 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/tria-alfa/": {
-"fp": "0486167f7579",
+"fp": "986a7ad9c34c",
 "lastmod": "2026-12-08"
 },
 "etaireia/unibios/": {
@@ -591,83 +591,83 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/y-knot-invest/": {
-"fp": "32c0b6983471",
+"fp": "746c8857800d",
 "lastmod": "2026-12-08"
 },
 "index-reviews/": {
-"fp": "80ec9879f091",
+"fp": "eafc3567d982",
 "lastmod": "2026-12-08"
 },
 "katataxeis/ev-ebitda/": {
-"fp": "d6a4989863a4",
+"fp": "bf1cc9d67866",
 "lastmod": "2026-12-08"
 },
 "katataxeis/katharos-daneismos-ebitda/": {
-"fp": "bfa027f65bac",
+"fp": "3989353bd439",
 "lastmod": "2026-12-08"
 },
 "katataxeis/merismatiki-apodosi/": {
-"fp": "79def2071c0b",
+"fp": "b75d592aecc1",
 "lastmod": "2026-12-08"
 },
 "katataxeis/p-bv/": {
-"fp": "5a82f8b10a62",
+"fp": "bcc061587118",
 "lastmod": "2026-12-08"
 },
 "katataxeis/p-e/": {
-"fp": "65ec72e761f0",
+"fp": "2c1fb450650c",
 "lastmod": "2026-12-08"
 },
 "katataxeis/roe/": {
-"fp": "3ff7feada1a0",
+"fp": "a312541be8cc",
 "lastmod": "2026-12-08"
 },
 "klados/akinita/": {
-"fp": "e03b985d7bde",
+"fp": "f4f291e08f22",
 "lastmod": "2026-12-08"
 },
 "klados/chrimatooikonomika/": {
-"fp": "c667d3efddfc",
+"fp": "a7d516a60b6f",
 "lastmod": "2026-12-08"
 },
 "klados/emporio-dianomi/": {
-"fp": "bcbba7546951",
+"fp": "a61b2f13ec31",
 "lastmod": "2026-12-08"
 },
 "klados/energeia-koinis-ofeleias/": {
-"fp": "db6a5f3f38b4",
+"fp": "7a7ac3adc554",
 "lastmod": "2026-12-08"
 },
 "klados/holding/": {
-"fp": "48fe6c8a1d52",
+"fp": "0c5919a18a9a",
 "lastmod": "2026-12-08"
 },
 "klados/katanalotika-agatha/": {
-"fp": "78150f5b71cd",
+"fp": "e141502ab508",
 "lastmod": "2026-12-08"
 },
 "klados/kataskeves-ypodomes-metafores/": {
-"fp": "f2ce64bf9999",
+"fp": "9d6f8c586689",
 "lastmod": "2026-12-08"
 },
 "klados/navtilia/": {
-"fp": "ea1462f65174",
+"fp": "415e285b8db9",
 "lastmod": "2026-12-08"
 },
 "klados/technologia-mme-tilepikoinonies/": {
-"fp": "0f0a74649a44",
+"fp": "5e6b95b49669",
 "lastmod": "2026-12-08"
 },
 "klados/trapezes/": {
-"fp": "fcfc1f6842ec",
-"lastmod": "2026-12-06"
+"fp": "fd8b3d8cf12a",
+"lastmod": "2026-12-08"
 },
 "klados/viomichania-vasika-ylika/": {
-"fp": "ea2636b6b2bc",
+"fp": "1bb9dc601dfa",
 "lastmod": "2026-12-08"
 },
 "market-events/": {
-"fp": "068fef626899",
+"fp": "4bfbcdeadf15",
 "lastmod": "2026-12-08"
 },
 "methodology/": {
@@ -675,11 +675,11 @@
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "79e2ede70e55",
+"fp": "73a2ddbd3f21",
 "lastmod": "2026-12-08"
 },
 "short-positions/": {
-"fp": "139eed78ce13",
+"fp": "9ba36c1a357d",
 "lastmod": "2026-12-08"
 },
 "terms/": {
