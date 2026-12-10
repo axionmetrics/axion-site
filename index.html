@@ -298,7 +298,7 @@
  /* §199 — ΤΕΛΕΥΤΑΙΑ ΜΕΤΑΒΟΛΗ κάτω από το όνομα: αγορά · μεταβολή (π.μ.) · ημ/νία.
     Χρώματα ΙΔΙΑ με τη σελίδα /short-positions/: αύξηση short = κόκκινο, μείωση = πράσινο. */
  .shb .sbl{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:3px}
- .shb .shn{font-size:10.5px;color:#9aa7b8;margin-top:3px;font-style:italic;line-height:1.35}.shb .sbi{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+ .shb .shn{font-size:10.5px;color:#9aa7b8;margin-top:3px;font-style:italic;line-height:1.35}.shb .sbi.fr{animation:axShFr 1.6s ease-in-out infinite}@keyframes axShFr{0%,100%{opacity:1}50%{opacity:.2}}@media (prefers-reduced-motion:reduce){.shb .sbi.fr{animation:none}}.shb .sbi{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
  .shb .sbi .mk{font-size:8px}
  /* §200 — στην κάρτα short τα σήματα ATH/LON ΧΩΡΙΣ background: μόνο χρωματιστό κείμενο */
  .shb .mk{background:none;padding:0;border-radius:0}
@@ -1131,11 +1131,16 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
       return {d:d,c:Math.round(c*1000)/1000,dec:3}; }
     function lonLast(h){ if(!h||!h.length) return null;
       return {d:h[0][0],c:h.length>1?Math.round((h[0][1]-h[1][1])*1000)/1000:null,dec:2}; }
+    /* §242 — νέα αλλαγή θέσης (έως 3 ημερολογιακές ημέρες από την ημ/νία της, με την ημ/νία του επισκέπτη):
+       η γραμμή αλλαγής (π.χ. «LON +0,20 07.12») σβήνει και ανάβει απαλά — μόνο η αγορά που άλλαξε. */
+    function fresh(x){ if(!x||!x.d) return false; var p=x.d.split('-'), n=new Date(),
+        a=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(+p[0],p[1]-1,+p[2]))/864e5);
+      return a>=0&&a<=3; }
     function chg(mk,lab,x){ if(!x) return ''; var c=x.c, v;
       if(c==null) v='<span class="cx nw">'+t.shNew+'</span>';
       else if(Math.abs(c)<0.0005) v='<span class="cx nw">'+num(0,x.dec)+'</span>';
       else v='<span class="cx '+(c>0?'up':'dn')+'">'+(c>0?'+':'\u2212')+num(Math.abs(c),x.dec)+'</span>';
-      return '<span class="sbi"><i class="mk '+mk+'">'+lab+'</i>'+v+'<em>'+dm(x.d)+'</em></span>'; }
+      return '<span class="sbi'+(fresh(x)?' fr':'')+'"><i class="mk '+mk+'">'+lab+'</i>'+v+'<em>'+dm(x.d)+'</em></span>'; }
     function amt(pct,tkk){ var c=C[tkk]; if(!c||!c.mcap) return '';
       return '<u>'+num(pct/100*c.mcap/1e6,2)+(EN()?' m €':' εκ. €')+'</u>'; }
     /* §237 — ΣΥΝΟΛΑ: ATH = Σ θέσεων Επιτροπής, LON = Σ αθροισμάτων FCA (ποσοστό × κεφαλαιοποίηση).
