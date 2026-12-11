@@ -3,7 +3,7 @@
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "f99b9c5a5f2c",
+"fp": "822a4fb44ccb",
 "lastmod": "2026-12-11"
 },
 "about/": {
@@ -623,48 +623,48 @@
 "lastmod": "2026-12-08"
 },
 "klados/akinita/": {
-"fp": "f4f291e08f22",
-"lastmod": "2026-12-08"
+"fp": "eb2448defbc1",
+"lastmod": "2026-12-11"
 },
 "klados/chrimatooikonomika/": {
-"fp": "a7d516a60b6f",
-"lastmod": "2026-12-08"
+"fp": "a4a3b24c3788",
+"lastmod": "2026-12-11"
 },
 "klados/emporio-dianomi/": {
-"fp": "a61b2f13ec31",
-"lastmod": "2026-12-08"
+"fp": "4f5fdb81f119",
+"lastmod": "2026-12-11"
 },
 "klados/energeia-koinis-ofeleias/": {
-"fp": "7a7ac3adc554",
-"lastmod": "2026-12-08"
+"fp": "86b5bf8179d5",
+"lastmod": "2026-12-11"
 },
 "klados/holding/": {
-"fp": "0c5919a18a9a",
-"lastmod": "2026-12-08"
+"fp": "77c531275dac",
+"lastmod": "2026-12-11"
 },
 "klados/katanalotika-agatha/": {
-"fp": "e141502ab508",
-"lastmod": "2026-12-08"
+"fp": "1d86dd9920d1",
+"lastmod": "2026-12-11"
 },
 "klados/kataskeves-ypodomes-metafores/": {
-"fp": "9d6f8c586689",
-"lastmod": "2026-12-08"
+"fp": "86000f0dd6c2",
+"lastmod": "2026-12-11"
 },
 "klados/navtilia/": {
-"fp": "415e285b8db9",
-"lastmod": "2026-12-08"
+"fp": "436cbd4592cb",
+"lastmod": "2026-12-11"
 },
 "klados/technologia-mme-tilepikoinonies/": {
-"fp": "5e6b95b49669",
-"lastmod": "2026-12-08"
+"fp": "e64827b2b8dd",
+"lastmod": "2026-12-11"
 },
 "klados/trapezes/": {
-"fp": "fd8b3d8cf12a",
-"lastmod": "2026-12-08"
+"fp": "ff800251e3ff",
+"lastmod": "2026-12-11"
 },
 "klados/viomichania-vasika-ylika/": {
-"fp": "1bb9dc601dfa",
-"lastmod": "2026-12-08"
+"fp": "36628b10ed76",
+"lastmod": "2026-12-11"
 },
 "market-events/": {
 "fp": "6c8805f8349a",
@@ -679,7 +679,7 @@
 "lastmod": "2026-12-11"
 },
 "short-positions/": {
-"fp": "538e138b38b3",
+"fp": "2d72f22d9ea2",
 "lastmod": "2026-12-11"
 },
 "terms/": {

@@ -46,7 +46,11 @@
  .chip.on{background:#33425c;border-color:#33425c;color:#fff}
 
  .secbox{background:var(--phead);border-radius:14px;padding:18px 21px 16px;margin-top:14px;width:fit-content;max-width:100%}
- .secbox h1{font-family:Inter,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#fff;font-size:21px;line-height:1.05}
+ .secbox h1{font-family:Inter,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#fff;font-size:21px;line-height:1.05;display:inline-block;vertical-align:middle}
+ /* §247 — η περίοδος των μεγεθών: ετικέτα χρήσης δίπλα στο όνομα + γραμμή πάνω από τον πίνακα */
+ .ybadge{display:inline-block;vertical-align:middle;margin-left:12px;font:800 11px Inter,sans-serif;letter-spacing:.06em;color:#223c66;background:#e7c873;border-radius:4px;padding:3px 8px;white-space:nowrap}
+ .cl-cap{font-family:'Open Sans',sans-serif;font-size:12px;color:#5b6b82;margin:14px 2px -6px;line-height:1.45}
+ .cl-cap b{color:#2d3f5e;font-weight:700}
  .tiles{display:flex;flex-wrap:wrap;margin-top:16px}
  .tiles .s{display:flex;flex-direction:column;padding:2px 24px}
  .tiles .s:first-child{padding-left:0}
@@ -217,9 +221,10 @@
  <div class="cl-metbar"><div class="cl-metpick" id="clMet"></div></div>
 
  <div class="secbox">
-  <h1 id="title"></h1>
+  <h1 id="title"></h1><span class="ybadge" id="secYear" hidden></span>
   <div class="tiles" id="tiles"></div>
  </div>
+ <div class="cl-cap" id="clCap" hidden></div>
  <div class="cl-tablewrap"><table class="cl-table"><thead id="clHead"></thead><tbody id="clBody"></tbody></table></div>
 
 
@@ -273,7 +278,9 @@ AX_I18N.add({
  'sm.met.roe':{el:'ROE', en:'ROE'}, 'sm.met.dy':{el:'Μερισματική απόδοση', en:'Dividend yield'},
  'sm.met.nde':{el:'Καθαρός δανεισμός / EBITDA', en:'Net debt / EBITDA'},
  'sm.met.gm':{el:'Μικτό περιθώριο', en:'Gross margin'}, 'sm.met.nm':{el:'Καθαρό περιθώριο', en:'Net margin'},
- 'sm.met.cr':{el:'Γενική ρευστότητα', en:'Current ratio'}, 'sm.met.roa':{el:'ROA', en:'ROA'}
+ 'sm.met.cr':{el:'Γενική ρευστότητα', en:'Current ratio'}, 'sm.met.roa':{el:'ROA', en:'ROA'},
+ 'sm.per.badge':{el:'ΧΡΗΣΗ {y}', en:'FY {y}'},
+ 'sm.per.cap':{el:'Δείκτες χρήσης <b>{y}</b> · P/E, P/BV, EV/EBITDA και μερισματική απόδοση με τις τιμές της <b>31/12/{y}</b>', en:'FY <b>{y}</b> ratios · P/E, P/BV, EV/EBITDA and dividend yield at <b>31/12/{y}</b> prices'}
 });
 function L(k){return AX_I18N.t(k);}
 function SEC(n){return AX_I18N.sector(n);}
@@ -369,8 +376,18 @@ function tiles(){
 
 
 
+/* §247 — ποια χρήση δείχνει η σελίδα: η στήλη του στιγμιότυπου `rows` (meta.rowsPeriod.annual, από το master).
+   Οι αποτιμήσεις (P/E, P/BV, EV/EBITDA, μερισματική, κεφαλαιοποίηση) είναι με την τιμή κλεισίματος της χρήσης. */
+function secPer(){
+ const M=(window.AXION&&window.AXION.meta)||{}, y=(M.rowsPeriod&&M.rowsPeriod.annual)||'';
+ const b=document.getElementById('secYear'), c=document.getElementById('clCap'); if(!b||!c) return;
+ if(!y){ b.hidden=true; c.hidden=true; return; }
+ b.textContent=L('sm.per.badge').replace('{y}',y); b.hidden=false;
+ c.innerHTML=L('sm.per.cap').replace(/\{y\}/g,y); c.hidden=false;
+}
 function render(){
  document.getElementById('title').textContent=SEC(sector);
+ secPer();
  // §127 — ΜΟΝΟ στις ψημένες σελίδες /klados/<slug>/. Στο σκέτο `/sector/` ο κλάδος
  // πέφτει στον πρώτο του καταλόγου και η σελίδα δήλωνε canonical το
  // `/klados/katanalotika-agatha/`. Αν ο χρήστης αλλάξει κλάδο από τον επιλογέα, το
