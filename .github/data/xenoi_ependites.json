@@ -2,7 +2,7 @@
  "source": "AxiaNUMBERS — Securities Market (Euronext Athens)",
  "source_url": "https://athens.euronext.com/en/market-data/data-services/statistics/reports-monthly?field_mig_category_target_id=4",
  "basis": "συμμετοχή = assets under custody στο ΕΛΚΑΤ · αγορές/πωλήσεις = % του μηνιαίου τζίρου",
- "generated": "2026-12-08",
+ "generated": "2026-12-11",
  "from": "2020-01",
  "months": [
   {
@@ -1281,6 +1281,22 @@
    "mkt_val_m": 158027.04,
    "cover_ok": true,
    "issue": 277
+  },
+  {
+   "period": "2026-11",
+   "eu_format": false,
+   "buys_m": 5764.29,
+   "buys_pct": 74.46,
+   "sells_m": 5755.82,
+   "sells_pct": 74.35,
+   "net_m": 8.47,
+   "net_ytd_m": 880.64,
+   "part_n": 11587,
+   "part_val_m": 106885.8,
+   "part_pct": 69.21,
+   "mkt_val_m": 154437.87,
+   "cover_ok": true,
+   "issue": 278
   }
  ],
  "years": [
@@ -1352,14 +1368,14 @@
   },
   {
    "year": 2026,
-   "months": 10,
-   "last": "2026-10",
-   "part_pct_end": 69.67,
-   "part_pct_avg": 69.09,
-   "buys_pct_avg": 71.93,
-   "sells_pct_avg": 70.98,
-   "net_m": 872.17,
-   "net_ytd_m_reported": 872.17
+   "months": 11,
+   "last": "2026-11",
+   "part_pct_end": 69.21,
+   "part_pct_avg": 69.1,
+   "buys_pct_avg": 72.16,
+   "sells_pct_avg": 71.29,
+   "net_m": 880.64,
+   "net_ytd_m_reported": 880.64
   }
  ],
  "missing": [],
