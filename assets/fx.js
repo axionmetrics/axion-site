@@ -1,4 +1,4 @@
 /* Axion Metrics — ισοτιμίες ΕΚΤ (§160). Παράγεται ΑΥΤΟΜΑΤΑ από το
    .github/scripts/fx_rates.py. ΜΗΝ το επεξεργάζεσαι με το χέρι.
    ΦΟΡΑ: ξένο νόμισμα ανά 1 ευρώ → ευρώ = ξένο / ισοτιμία */
-window.AXION_FX = {"updated":"2026-12-11T07:29:21Z","source":"ECB reference rates (EXR D.<CUR>.EUR.SP00.A)","rule":"ξένο νόμισμα ανά 1 ευρώ → ευρώ = ξένο / ισοτιμία","latest":{"USD":{"rate":1.0855,"date":"2026-12-10"}}};
+window.AXION_FX = {"updated":"2026-12-12T07:25:13Z","source":"ECB reference rates (EXR D.<CUR>.EUR.SP00.A)","rule":"ξένο νόμισμα ανά 1 ευρώ → ευρώ = ξένο / ισοτιμία","latest":{"USD":{"rate":1.082,"date":"2026-12-11"}}};
