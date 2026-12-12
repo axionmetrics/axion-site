@@ -1,26 +1,26 @@
 {
-"generated": "2026-12-11",
+"generated": "2026-12-12",
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "822a4fb44ccb",
-"lastmod": "2026-12-11"
+"fp": "537962a95d0a",
+"lastmod": "2026-12-12"
 },
 "about/": {
 "fp": "0de0f0dc55c7",
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "b99ccade4ac5",
-"lastmod": "2026-12-11"
+"fp": "dddc1ea0e536",
+"lastmod": "2026-12-12"
 },
 "company/": {
-"fp": "a0daa6b0d32f",
-"lastmod": "2026-12-11"
+"fp": "daf8de82889f",
+"lastmod": "2026-12-12"
 },
 "compare/": {
-"fp": "ccca3657ef95",
-"lastmod": "2026-12-11"
+"fp": "4da01240c7a2",
+"lastmod": "2026-12-12"
 },
 "etaireia/admie-symmetochon/": {
 "fp": "88e368c4ba59",
@@ -531,8 +531,8 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/softweb/": {
-"fp": "232eb39b125c",
-"lastmod": "2026-12-06"
+"fp": "7b469167ff06",
+"lastmod": "2026-12-12"
 },
 "etaireia/space-hellas/": {
 "fp": "869d4b02bf25",
@@ -567,8 +567,8 @@
 "lastmod": "2026-12-08"
 },
 "etaireia/unibios/": {
-"fp": "8e5486efa087",
-"lastmod": "2026-12-06"
+"fp": "3099bdc5a711",
+"lastmod": "2026-12-12"
 },
 "etaireia/verallis/": {
 "fp": "dbd13d0586e9",
@@ -595,8 +595,8 @@
 "lastmod": "2026-12-08"
 },
 "index-reviews/": {
-"fp": "84e56be3f310",
-"lastmod": "2026-12-11"
+"fp": "252e4fe568a9",
+"lastmod": "2026-12-12"
 },
 "katataxeis/ev-ebitda/": {
 "fp": "bf1cc9d67866",
@@ -667,20 +667,20 @@
 "lastmod": "2026-12-11"
 },
 "market-events/": {
-"fp": "6c8805f8349a",
-"lastmod": "2026-12-11"
+"fp": "d09744c1aff7",
+"lastmod": "2026-12-12"
 },
 "methodology/": {
 "fp": "53de171f9590",
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "60dcdc2977db",
-"lastmod": "2026-12-11"
+"fp": "462f84e06b47",
+"lastmod": "2026-12-12"
 },
 "short-positions/": {
-"fp": "2d72f22d9ea2",
-"lastmod": "2026-12-11"
+"fp": "b38e5ddffdd5",
+"lastmod": "2026-12-12"
 },
 "terms/": {
 "fp": "2e21c5c1c57f",
