@@ -1,26 +1,26 @@
 {
-"generated": "2026-12-12",
+"generated": "2026-12-15",
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "537962a95d0a",
-"lastmod": "2026-12-12"
+"fp": "f13decafd89c",
+"lastmod": "2026-12-15"
 },
 "about/": {
 "fp": "0de0f0dc55c7",
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "dddc1ea0e536",
-"lastmod": "2026-12-12"
+"fp": "b7ac7f2304b5",
+"lastmod": "2026-12-15"
 },
 "company/": {
-"fp": "daf8de82889f",
-"lastmod": "2026-12-12"
+"fp": "bdee6e71aa1a",
+"lastmod": "2026-12-15"
 },
 "compare/": {
-"fp": "4da01240c7a2",
-"lastmod": "2026-12-12"
+"fp": "08dcf794fbbf",
+"lastmod": "2026-12-15"
 },
 "etaireia/admie-symmetochon/": {
 "fp": "88e368c4ba59",
@@ -223,8 +223,8 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/eurobank/": {
-"fp": "3e1e85979aef",
-"lastmod": "2026-12-06"
+"fp": "1924af26779f",
+"lastmod": "2026-12-15"
 },
 "etaireia/euronext-athens/": {
 "fp": "f6e4d305cf03",
@@ -403,8 +403,8 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/mple-kedros/": {
-"fp": "bf656340b0f1",
-"lastmod": "2026-12-06"
+"fp": "563273985b4e",
+"lastmod": "2026-12-15"
 },
 "etaireia/noval-property/": {
 "fp": "a429d62594ee",
@@ -595,8 +595,8 @@
 "lastmod": "2026-12-08"
 },
 "index-reviews/": {
-"fp": "252e4fe568a9",
-"lastmod": "2026-12-12"
+"fp": "0a6cb9e5b0e2",
+"lastmod": "2026-12-15"
 },
 "katataxeis/ev-ebitda/": {
 "fp": "bf1cc9d67866",
@@ -667,20 +667,20 @@
 "lastmod": "2026-12-11"
 },
 "market-events/": {
-"fp": "d09744c1aff7",
-"lastmod": "2026-12-12"
+"fp": "68390f536599",
+"lastmod": "2026-12-15"
 },
 "methodology/": {
 "fp": "53de171f9590",
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "462f84e06b47",
-"lastmod": "2026-12-12"
+"fp": "b895450b7db0",
+"lastmod": "2026-12-15"
 },
 "short-positions/": {
-"fp": "b38e5ddffdd5",
-"lastmod": "2026-12-12"
+"fp": "6ae0c5b37e5f",
+"lastmod": "2026-12-15"
 },
 "terms/": {
 "fp": "2e21c5c1c57f",
