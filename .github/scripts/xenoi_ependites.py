@@ -64,13 +64,17 @@ import urllib.request, urllib.parse
 
 # Η έκδοση τυπώνεται σε κάθε τρέξιμο, ώστε το log του Action να λέει ΜΟΝΟ του
 # ποια εκδοχή έτρεξε. (03/11/2026: έτρεξαν κατά λάθος δύο παλιότερες.)
-VERSION = "2026-11-03d"
+VERSION = "2026-12-15a"
 
 BASE = "https://athens.euronext.com"
 LIST = BASE + "/en/market-data/data-services/statistics/reports-monthly"
 CATEGORY_AXIA_SECURITIES = 4          # field_mig_category_target_id
 PAGES = 16                            # 0..15 (Σεπ 2026 -> Ιαν 2007)
 FROM_PERIOD = "2020-01"               # κάλυψη Axion
+# §250 — κατηγορίες εγχώριων επενδυτών (θεσμικοί / ιδιώτες). Η αρχική τις δείχνει
+# ΜΟΝΟ για το τρέχον έτος, οπότε ξαναδιαβάζονται μόνο οι μήνες από εδώ και μετά
+# που δεν τις έχουν ακόμα — όχι όλο το backfill.
+CAT_FROM = "2026-01"
 
 HERE  = os.path.dirname(os.path.abspath(__file__))
 OUT   = os.path.normpath(os.path.join(HERE, "..", "data", "xenoi_ependites.json"))
@@ -196,6 +200,84 @@ def period_of(text, eu):
     return None
 
 
+# §250 — ΚΑΤΗΓΟΡΙΕΣ ΕΓΧΩΡΙΩΝ ΕΠΕΝΔΥΤΩΝ από τον ΙΔΙΟ πίνακα «Analysis of the Monthly
+# Trading Activity in Total of Listed Equities … per Investors Category».
+#   ιδιώτες  = Households (εγχώριοι)
+#   θεσμικοί = Insurance Corporations + Pension funds + Money Market Funds +
+#              Non-MMF Investment Funds + Deposit-taking corporations +
+#              Other Financial Intermediaries (εγχώριοι)
+#   λοιποί   = Domestic Investors (σύνολο) − ιδιώτες − θεσμικοί
+#              (μη χρηματοπιστωτικές εταιρείες, Δημόσιο, ασφαλιστικά ταμεία, omnibus)
+# Τα ονόματα γραμμών ΣΠΑΝΕ σε δύο γραμμές σε κάποια τεύχη («Other Financial
+# Intermediaries, except insurance corporations &» / αριθμοί / «pension funds»,
+# ή όνομα σε δύο γραμμές ΚΑΙ αριθμοί στην τρίτη) — γι' αυτό η ετικέτα που δεν έχει
+# αριθμούς κρατιέται και κολλά στην επόμενη γραμμή που έχει μόνο αριθμούς.
+# ΜΗ ΚΡΙΣΙΜΟ: αν κάτι δεν βγει, ο μήνας κρατά τα στοιχεία των ξένων χωρίς "cat"
+# και ο λόγος γράφεται στο "cat_failed" — ΔΕΝ απορρίπτεται ο μήνας.
+CAT_INST = ("insurancecorporations", "pensionfunds", "moneymarketfunds(mmfs)",
+            "non-mmfinvestmentfunds", "deposit-takingcorporations",
+            "otherfinancialintermediaries")
+CAT_ROW = re.compile(r"^\s*(.*?)\s*(?<![\d,.])(\d[\d,]*)\s+([\d.]+)%\s+(" + NUM_US + r")\s+([\d.]+)%\s+"
+                     r"(\d[\d,]*)\s+([\d.]+)%\s+(" + NUM_US + r")\s+([\d.]+)%(?:\s+(" + NUM_US + r")\s+(" + NUM_US + r"))?\s*$")
+
+
+def categories_of(text):
+    """-> {'hh':{buy,sell,net,ytd}, 'inst':{...}, 'oth':{...}} για τους ΕΓΧΩΡΙΟΥΣ.
+    Μόνο νέα διάταξη (αμερικανική γραφή). Σπάει με ValueError αν κάτι λείπει."""
+    if euro_format(text):
+        raise ValueError("κατηγορίες: παλιά διάταξη (ευρωπαϊκή γραφή) — δεν υποστηρίζεται")
+    key = re.sub(r"\s+", "", TABLES["trade_total"][0]).lower()
+    lines = text.splitlines()
+    starts = [i for i, ln in enumerate(lines)
+              if key in re.sub(r"\s+", "", ln).lower() and "...." not in ln]
+    if not starts:
+        raise ValueError("κατηγορίες: δεν βρέθηκε ο πίνακας συναλλαγών ανά κατηγορία")
+    f = lambda x: float(x.replace(",", "")) if x else None
+    rows, side, pend = {}, None, ""
+    for ln in lines[starts[-1] + 1:]:
+        flat = re.sub(r"\s+", "", ln).lower()
+        if flat.startswith("note"):
+            break
+        m = CAT_ROW.match(ln)
+        if not m:
+            if ln.strip():
+                pend = (pend + " " + ln.strip()).strip()
+            continue
+        name = (m.group(1).strip() or pend)
+        pend = ""
+        nf = re.sub(r"\s+", "", name).lower()
+        if re.match(r"^[i\u0399\u03b9]\.domesticinvestors", nf):
+            side = "D"; rows["D:TOTAL"] = m
+        elif re.match(r"^[i\u0399\u03b9][i\u0399\u03b9]\.foreigninvestors", nf):
+            side = "F"; rows["F:TOTAL"] = m
+        elif nf.startswith("total"):
+            rows["TOTAL"] = m
+        elif side and not nf.startswith(("domesticinvestors-", "foreigninvestors-")):
+            for k in ("households",) + CAT_INST:
+                if nf.startswith(k):
+                    rows.setdefault("%s:%s" % (side, k), m)
+    need = ["D:TOTAL", "F:TOTAL", "TOTAL", "D:households"] + ["D:" + k for k in CAT_INST]
+    miss = [k for k in need if k not in rows]
+    if miss:
+        raise ValueError("κατηγορίες: λείπουν γραμμές %s" % miss)
+    val = lambda m: {"buy": f(m.group(4)), "sell": f(m.group(8)),
+                     "net": f(m.group(10)), "ytd": f(m.group(11))}
+    V = {k: val(m) for k, m in rows.items()}
+    for k, v in V.items():
+        if k != "TOTAL" and v["net"] is not None and abs(v["buy"] - v["sell"] - v["net"]) > 0.06:
+            raise ValueError("κατηγορίες: %s αγορές-πωλήσεις != net" % k)
+    T = V["TOTAL"]
+    for fld in ("buy", "sell"):
+        if abs(V["D:TOTAL"][fld] + V["F:TOTAL"][fld] - T[fld]) > 0.06:
+            raise ValueError("κατηγορίες: εγχώριοι+ξένοι != σύνολο (%s)" % fld)
+    out = {"hh": V["D:households"]}
+    out["inst"] = {fld: round(sum(V["D:" + k][fld] for k in CAT_INST), 2)
+                   for fld in ("buy", "sell", "net", "ytd")}
+    out["oth"] = {fld: round(V["D:TOTAL"][fld] - out["hh"][fld] - out["inst"][fld], 2)
+                  for fld in ("buy", "sell", "net", "ytd")}
+    return out
+
+
 def parse_text(text, period):
     """Εξαγωγή + επαλήθευση. Σπάει με ValueError αν κάτι δεν βγαίνει."""
     eu = euro_format(text)
@@ -259,6 +341,11 @@ def parse_text(text, period):
     r["cover_ok"] = (inside == period)
     if inside and not r["cover_ok"]:
         r["cover"] = inside
+    # §250 — κατηγορίες εγχώριων: μη κρίσιμο, δεν απορρίπτει τον μήνα
+    try:
+        r["cat"] = categories_of(text)
+    except Exception as ex:
+        r["cat_err"] = str(ex)[:160]
     return r
 
 
@@ -501,7 +588,9 @@ def main():
         return
 
     have = {} if a.refresh else load_existing()
-    todo = [r for r in inv if r["period"] not in have]
+    # §250: ξαναδιαβάζονται και οι μήνες από CAT_FROM που δεν έχουν ακόμα "cat"
+    todo = [r for r in inv if r["period"] not in have
+            or (r["period"] >= CAT_FROM and "cat" not in have[r["period"]])]
     print("ήδη στο JSON: %d · προς λήψη: %d" % (len(have), len(todo)))
 
     os.makedirs(a.cache, exist_ok=True)
@@ -519,9 +608,11 @@ def main():
             row = parse_text(pdf_text(dst), r["period"])
             row["issue"] = r["issue"]
             have[r["period"]] = row
-            print("  %s  συμμετοχή %.2f%%  αγορές %.2f%%  πωλήσεις %.2f%%  net %+.2f"
+            print("  %s  συμμετοχή %.2f%%  αγορές %.2f%%  πωλήσεις %.2f%%  net %+.2f%s"
                   % (r["period"], row["part_pct"], row["buys_pct"],
-                     row["sells_pct"], row["net_m"]))
+                     row["sells_pct"], row["net_m"],
+                     ("  · θεσμικοί %+.2f · ιδιώτες %+.2f" % (row["cat"]["inst"]["net"], row["cat"]["hh"]["net"]))
+                     if "cat" in row else "  · κατηγορίες: —"))
         except Exception as ex:
             failed.append({"period": r["period"], "issue": r["issue"],
                            "why": str(ex)[:160]})
@@ -531,6 +622,10 @@ def main():
     months = sorted(have.values(), key=lambda r: r["period"])
     breaks = check_series(months)
     covers = [r["period"] for r in months if not r.get("cover_ok")]
+    cat_failed = [{"period": r["period"], "why": r["cat_err"]} for r in months
+                  if r["period"] >= CAT_FROM and "cat" not in r and r.get("cat_err")]
+    for c in cat_failed:
+        print("  ΚΑΤΗΓΟΡΙΕΣ %s: %s" % (c["period"], c["why"]), file=sys.stderr)
     for b in breaks:
         print("  ΑΣΥΝΕΧΕΙΑ %s: %s" % (b["period"], b["why"]), file=sys.stderr)
     if covers:
@@ -551,6 +646,8 @@ def main():
             "failed": failed,
             "ytd_breaks": breaks,
             "cover_mismatch": covers,
+            "cat_from": CAT_FROM,
+            "cat_failed": cat_failed,
         }, fh, ensure_ascii=False, indent=1)
     print("γράφτηκε %s — %d μήνες (%s -> %s), %d αποτυχίες, "
           "%d ασυνέχειες net YtD, %d με εξώφυλλο != τίτλο"

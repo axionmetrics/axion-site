@@ -2,7 +2,7 @@
  "source": "AxiaNUMBERS — Securities Market (Euronext Athens)",
  "source_url": "https://athens.euronext.com/en/market-data/data-services/statistics/reports-monthly?field_mig_category_target_id=4",
  "basis": "συμμετοχή = assets under custody στο ΕΛΚΑΤ · αγορές/πωλήσεις = % του μηνιαίου τζίρου",
- "generated": "2026-12-11",
+ "generated": "2026-12-15",
  "from": "2020-01",
  "months": [
   {
@@ -1133,6 +1133,7 @@
   },
   {
    "period": "2026-01",
+   "eu_format": false,
    "buys_m": 6174.62,
    "buys_pct": 74.6,
    "sells_m": 6037.56,
@@ -1144,10 +1145,31 @@
    "part_pct": 68.54,
    "mkt_val_m": 131110.29,
    "cover_ok": false,
+   "cat": {
+    "hh": {
+     "buy": 823.3,
+     "sell": 964.61,
+     "net": -141.31,
+     "ytd": -141.31
+    },
+    "inst": {
+     "buy": 1218.36,
+     "sell": 1227.48,
+     "net": -9.11,
+     "ytd": -9.11
+    },
+    "oth": {
+     "buy": 61.2,
+     "sell": 47.82,
+     "net": 13.37,
+     "ytd": 13.37
+    }
+   },
    "issue": 268
   },
   {
    "period": "2026-02",
+   "eu_format": false,
    "buys_m": 4820.79,
    "buys_pct": 69.0,
    "sells_m": 4916.17,
@@ -1159,10 +1181,31 @@
    "part_pct": 68.27,
    "mkt_val_m": 127022.36,
    "cover_ok": false,
+   "cat": {
+    "hh": {
+     "buy": 880.12,
+     "sell": 810.98,
+     "net": 69.14,
+     "ytd": -72.17
+    },
+    "inst": {
+     "buy": 1203.21,
+     "sell": 1165.39,
+     "net": 37.84,
+     "ytd": 28.74
+    },
+    "oth": {
+     "buy": 82.59,
+     "sell": 94.17,
+     "net": -11.6,
+     "ytd": 1.75
+    }
+   },
    "issue": 269
   },
   {
    "period": "2026-03",
+   "eu_format": false,
    "buys_m": 4765.85,
    "buys_pct": 67.24,
    "sells_m": 4826.78,
@@ -1174,10 +1217,31 @@
    "part_pct": 69.38,
    "mkt_val_m": 121926.38,
    "cover_ok": false,
+   "cat": {
+    "hh": {
+     "buy": 880.89,
+     "sell": 927.72,
+     "net": -46.83,
+     "ytd": -119.01
+    },
+    "inst": {
+     "buy": 1211.2,
+     "sell": 1296.99,
+     "net": -85.79,
+     "ytd": -57.06
+    },
+    "oth": {
+     "buy": 229.75,
+     "sell": 36.2,
+     "net": 193.55,
+     "ytd": 195.32
+    }
+   },
    "issue": 270
   },
   {
    "period": "2026-04",
+   "eu_format": false,
    "buys_m": 3582.19,
    "buys_pct": 68.02,
    "sells_m": 3663.06,
@@ -1189,10 +1253,31 @@
    "part_pct": 68.83,
    "mkt_val_m": 129294.69,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 701.77,
+     "sell": 650.09,
+     "net": 51.67,
+     "ytd": -67.33
+    },
+    "inst": {
+     "buy": 931.84,
+     "sell": 915.66,
+     "net": 16.17,
+     "ytd": -40.89
+    },
+    "oth": {
+     "buy": 50.61,
+     "sell": 37.6,
+     "net": 13.03,
+     "ytd": 208.34
+    }
+   },
    "issue": 271
   },
   {
    "period": "2026-05",
+   "eu_format": false,
    "buys_m": 5045.21,
    "buys_pct": 73.8,
    "sells_m": 4739.51,
@@ -1204,10 +1289,31 @@
    "part_pct": 68.53,
    "mkt_val_m": 145305.67,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 678.09,
+     "sell": 784.09,
+     "net": -105.99,
+     "ytd": -173.33
+    },
+    "inst": {
+     "buy": 1049.89,
+     "sell": 1020.31,
+     "net": 29.59,
+     "ytd": -11.29
+    },
+    "oth": {
+     "buy": 62.98,
+     "sell": 292.26,
+     "net": -229.3,
+     "ytd": -20.96
+    }
+   },
    "issue": 272
   },
   {
    "period": "2026-06",
+   "eu_format": false,
    "buys_m": 4456.55,
    "buys_pct": 70.59,
    "sells_m": 4298.28,
@@ -1219,10 +1325,31 @@
    "part_pct": 68.6,
    "mkt_val_m": 149598.62,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 695.29,
+     "sell": 725.75,
+     "net": -30.45,
+     "ytd": -203.78
+    },
+    "inst": {
+     "buy": 1105.42,
+     "sell": 1083.86,
+     "net": 21.57,
+     "ytd": 10.25
+    },
+    "oth": {
+     "buy": 56.45,
+     "sell": 205.82,
+     "net": -149.39,
+     "ytd": -170.32
+    }
+   },
    "issue": 273
   },
   {
    "period": "2026-07",
+   "eu_format": false,
    "buys_m": 5288.35,
    "buys_pct": 70.26,
    "sells_m": 5447.92,
@@ -1234,10 +1361,31 @@
    "part_pct": 69.5,
    "mkt_val_m": 154540.05,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 876.35,
+     "sell": 873.96,
+     "net": 2.39,
+     "ytd": -201.39
+    },
+    "inst": {
+     "buy": 1267.68,
+     "sell": 1147.38,
+     "net": 120.3,
+     "ytd": 130.56
+    },
+    "oth": {
+     "buy": 94.6,
+     "sell": 57.71,
+     "net": 36.88,
+     "ytd": -133.45
+    }
+   },
    "issue": 274
   },
   {
    "period": "2026-08",
+   "eu_format": false,
    "buys_m": 4087.05,
    "buys_pct": 70.85,
    "sells_m": 4036.6,
@@ -1249,10 +1397,31 @@
    "part_pct": 69.48,
    "mkt_val_m": 161368.44,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 580.27,
+     "sell": 747.46,
+     "net": -167.19,
+     "ytd": -368.58
+    },
+    "inst": {
+     "buy": 1010.85,
+     "sell": 945.45,
+     "net": 65.38,
+     "ytd": 195.95
+    },
+    "oth": {
+     "buy": 90.31,
+     "sell": 38.97,
+     "net": 51.36,
+     "ytd": -82.09
+    }
+   },
    "issue": 275
   },
   {
    "period": "2026-09",
+   "eu_format": false,
    "buys_m": 9769.74,
    "buys_pct": 81.36,
    "sells_m": 9297.52,
@@ -1264,6 +1433,26 @@
    "part_pct": 70.06,
    "mkt_val_m": 165308.5,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 739.51,
+     "sell": 972.83,
+     "net": -233.32,
+     "ytd": -601.9
+    },
+    "inst": {
+     "buy": 1375.79,
+     "sell": 1663.07,
+     "net": -287.29,
+     "ytd": -91.32
+    },
+    "oth": {
+     "buy": 123.54,
+     "sell": 75.16,
+     "net": 48.39,
+     "ytd": -33.73
+    }
+   },
    "issue": 276
   },
   {
@@ -1280,6 +1469,26 @@
    "part_pct": 69.67,
    "mkt_val_m": 158027.04,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 720.61,
+     "sell": 796.72,
+     "net": -76.11,
+     "ytd": -678.01
+    },
+    "inst": {
+     "buy": 1220.27,
+     "sell": 1387.11,
+     "net": -166.85,
+     "ytd": -258.16
+    },
+    "oth": {
+     "buy": 142.16,
+     "sell": 44.44,
+     "net": 97.73,
+     "ytd": 64.0
+    }
+   },
    "issue": 277
   },
   {
@@ -1296,6 +1505,26 @@
    "part_pct": 69.21,
    "mkt_val_m": 154437.87,
    "cover_ok": true,
+   "cat": {
+    "hh": {
+     "buy": 654.15,
+     "sell": 712.86,
+     "net": -58.71,
+     "ytd": -736.72
+    },
+    "inst": {
+     "buy": 1216.47,
+     "sell": 1221.42,
+     "net": -4.95,
+     "ytd": -263.13
+    },
+    "oth": {
+     "buy": 106.6,
+     "sell": 51.4,
+     "net": 55.19,
+     "ytd": 119.21
+    }
+   },
    "issue": 278
   }
  ],
@@ -1327,7 +1556,7 @@
    "months": 12,
    "last": "2022-12",
    "part_pct_end": 63.61,
-   "part_pct_avg": 63.7,
+   "part_pct_avg": 63.71,
    "buys_pct_avg": 54.88,
    "sells_pct_avg": 54.59,
    "net_m": 11.35,
@@ -1361,7 +1590,7 @@
    "last": "2025-12",
    "part_pct_end": 68.15,
    "part_pct_avg": 68.22,
-   "buys_pct_avg": 63.98,
+   "buys_pct_avg": 63.97,
    "sells_pct_avg": 63.79,
    "net_m": 17.15,
    "net_ytd_m_reported": 17.17
@@ -1399,5 +1628,7 @@
   "2026-01",
   "2026-02",
   "2026-03"
- ]
+ ],
+ "cat_from": "2026-01",
+ "cat_failed": []
 }
