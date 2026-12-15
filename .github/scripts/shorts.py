@@ -24,6 +24,7 @@ robots : hcmc.gr → «User-Agent: * / Disallow:» (επιτρέπει τα πά
 
 Έξοδος : assets/shorts.js   (το site)
          .github/shorts/_state.json        (τελευταία επεξεργασμένη έκδοση)
+         .github/shorts/closed.json        (§252 — ημ/νία κλεισίματος θέσεων, ΣΥΣΣΩΡΕΥΤΙΚΟ)
          .github/shorts/fca_history.json   (§143 — ΣΥΣΣΩΡΕΥΤΙΚΟ ιστορικό FCA: ANSP + ονομαστικό ≤10/07/2026)
 Δεύτερη πηγή (§140): FCA — https://www.fca.org.uk/publication/documents/aggregated-current-net-short-positions.csv
          Στήλες: Name of Company · ISIN · Aggregated net short position (%) · Position date (dd/mm/yyyy).
@@ -101,7 +102,18 @@ FCA_CUR_RAW = None
 ESMA_ON  = True
 ESMA_URL = 'https://registers.esma.europa.eu/solr/esma_registers_mifid_shsexs/select'
 DEC       = 5            # δεκαδικά που κρατάμε από την πηγή (βλ. ΑΚΡΙΒΕΙΑ στο docstring)
-FMT       = 5            # έκδοση μορφής εξόδου. ΑΥΞΗΣΕ ΤΟ όταν αλλάζει ο τρόπος που γράφονται
+# ── §252 — ΚΛΕΙΣΙΜΟ ΘΕΣΗΣ (δικό μας αρχείο, ΣΥΣΣΩΡΕΥΤΙΚΟ) ─────────────────────
+# Η Επιτροπή ΔΕΝ δημοσιεύει πότε κλείνει μια θέση όταν το fund απλώς φεύγει από τις «Τρέχουσες»
+# χωρίς γνωστοποίηση κάτω από 0,5% (π.χ. JANE STREET στην ΑΛΦΑ: τελευταία γραμμή 30/11 με 0,51471,
+# ανοιχτή στις εκδόσεις 01/12 και 02/12, εκτός στην έκδοση 04/12). Χωρίς αυτή την ημερομηνία
+# το ΣΥΝΟΛΟ short μιας εταιρείας στο παρελθόν δεν υπολογίζεται (το γράφημα της αρχικής).
+# Κρατάμε `.github/shorts/closed.json`: {tk: {fund: [ημ/νίες]}} = η ΠΡΩΤΗ έκδοση της Επιτροπής
+# (pub) στην οποία το fund δεν είναι πια ανοιχτό, σε σύγκριση με το προηγούμενο assets/shorts.js.
+# `from` = από πότε υπάρχει η καταγραφή (08/10/2026 = το παλαιότερο shorts.js στο git, από
+# εκεί έγινε το backfill). Fund κλειστό χωρίς ημ/νία ⇒ έκλεισε ΠΡΙΝ το `from`.
+CLOSED = os.path.join(ARCH, 'closed.json')
+CD_FROM = '2026-10-08'
+FMT       = 6            # έκδοση μορφής εξόδου. ΑΥΞΗΣΕ ΤΟ όταν αλλάζει ο τρόπος που γράφονται
                          # τα δεδομένα: αναγκάζει πλήρη ανακατασκευή ακόμη κι αν η πηγή είναι ίδια.
 
 def log(*a): print(*a, flush=True)
@@ -546,9 +558,32 @@ def main():
 
     by, unmatched, dups = build(cur_rows, hist_rows, pub, isin, load_aliases())
 
+    # §252 — κλείσιμο θέσης: ανοιχτή στο προηγούμενο shorts.js, όχι πια ανοιχτή τώρα → ημ/νία = pub.
+    try: closed=json.load(io.open(CLOSED, encoding='utf-8'))
+    except Exception: closed={}
+    closed.setdefault('from', CD_FROM); closed.setdefault('by', {})
+    prev_open=None
+    try:
+        old=io.open(OUTJS, encoding='utf-8').read()
+        i=old.index('window.AXION_SHORTS = ')+len('window.AXION_SHORTS = ')
+        ob=json.loads(old[i:old.rindex(';')]).get('by') or {}
+        prev_open={(tk,f['f']) for tk,b in ob.items() for f in (b.get('funds') or []) if f.get('open')}
+    except Exception as e:
+        log('κλείσιμο θέσεων: δεν διαβάζεται το προηγούμενο shorts.js — καμία καταγραφή αυτή τη φορά —', e)
+    if prev_open is not None:
+        now_open={(tk,f['f']) for tk,b in by.items() for f in b['funds'] if f['open']}
+        for tk,fn in sorted(prev_open-now_open):
+            L=closed['by'].setdefault(tk, {}).setdefault(fn, [])
+            if pub not in L:
+                L.append(pub); log('κλείσιμο θέσης: %s · %s · %s'%(tk, fn, pub))
+    for tk,b in by.items():
+        for f in b['funds']:
+            cds=(closed['by'].get(tk) or {}).get(f['f'])
+            if cds: f['cd']=sorted(cds)
+
     payload={'pub':pub,'src':src_date,'sha':sha,
              'built':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-             'threshold':THRESHOLD,'by':by}
+             'threshold':THRESHOLD,'cd_from':closed['from'],'by':by}
     # §140 — ΔΙΠΛΑ, όχι ανακατεμένα: άλλο καθεστώς, άλλο κατώφλι, χωρίς ονόματα κατόχων.
     if fca_block: payload['fca']=fca_block
     # §143 — ιστορικό FCA: ANSP σειρά (`hist`) + ονομαστικές θέσεις έως 10/07/2026 (`legacy`).
@@ -565,6 +600,7 @@ def main():
     # §142.2 — ποιες μετοχές ΔΕΝ υπάγονται καν στο ελληνικό καθεστώς. Το site το λέει
     # ρητά στη σελίδα τους αντί να δείχνει άδεια στήλη.
     if exempt: payload['exempt']=exempt
+    io.open(CLOSED,'w',encoding='utf-8').write(json.dumps(closed, ensure_ascii=False, indent=1, sort_keys=True))
     io.open(OUTJS,'w',encoding='utf-8').write(
         '/* Axion Metrics — short θέσεις. ΠΑΡΑΓΕΤΑΙ ΑΥΤΟΜΑΤΑ από .github/scripts/shorts.py\n'
         '   · ονομαστικές θέσεις ≥0,5%%: Επιτροπή Κεφαλαιαγοράς (έκδοση %s)\n'

@@ -520,9 +520,14 @@ AX_I18N.add({
    ev.forEach(function(e){ cur[e[1]]=e[2]; var s=0; for(var k in cur) s+=cur[k];
      if(pts.length&&pts[pts.length-1][0]===e[0]) pts[pts.length-1][1]=s; else pts.push([e[0],s]); });
    return sparkSvg(pts,TH); }
- function sparkLon(h){
-   var pts=(h||[]).filter(function(r){return typeof r[1]==='number';}).map(function(r){return [dnum(r[0]),r[1]];})
-     .sort(function(a,b){return a[0]-b[0];});
+ /* §252 — ΑΛΥΣΙΔΑ FCA: ιστορικές τιμές κατά σειρά αντικατάστασης (h) + η τρέχουσα. Κάθε τιμή ισχύει από την
+    αντικατάσταση της προηγούμενης. Γραμμές χωρίς h εκτός της τρέχουσας μένουν έξω (δεν πέρασαν ποτέ στο ιστορικό της FCA). */
+ function lonChain(h){ return (h||[]).filter(function(e){ return e[2]&&typeof e[1]==='number'; }).sort(function(x,y){
+     return x[2]<y[2]?-1:x[2]>y[2]?1:(x[0]<y[0]?-1:x[0]>y[0]?1:0); }); }
+ function sparkLon(h,cur){
+   var ch=lonChain(h), pts=[];
+   ch.forEach(function(e,k){ pts.push([dnum(k?ch[k-1][2]:e[0]),e[1]]); });
+   if(ch.length&&cur!=null) pts.push([dnum(ch[ch.length-1][2]),cur]);
    return sparkSvg(pts,(SH.fca&&SH.fca.threshold)||0.2,true); }
  /* §246 — ίδιος υπολογισμός με την αρχική (athLast του index.html): τελευταία ημ/νία γνωστοποίησης της εταιρείας και
     καθαρή μεταβολή εκείνης της ημέρας = Σ(νέα θέση − προηγούμενη θέση) των fund που γνωστοποίησαν τότε, με θέση κάτω από το όριο = 0.
@@ -708,9 +713,12 @@ AX_I18N.add({
    var F=(SH&&SH.fca)||null; if(!F||!F.rows) return [];
    return Object.keys(F.rows).map(function(tk){
      var r=F.rows[tk], I=INFO[tk]||{}, h=(F.hist&&F.hist[tk])||[], mc=mcap(tk);
-     var prev=(h.length>1&&typeof h[1][1]==='number')?h[1][1]:null;
-     return {tk:tk,nm:I.name||r.co||tk,sec:I.s||'',p:r.p,d:r.d,
-             chg:(prev==null?null:Math.round((r.p-prev)*100)/100),
+     /* §252 — μεταβολή = τρέχουσα − η ιστορική τιμή με την πιο πρόσφατη ημ/νία αντικατάστασης· ημ/νία = εκείνη η
+        αντικατάσταση (ίδιος κανόνας με την αρχική). ΟΧΙ h[1]: η σειρά κατά ημ/νία θέσης μπερδεύεται όταν η τρέχουσα
+        έχει παλαιότερη ημ/νία θέσης από ιστορική που αντικατέστησε (METLEN 12/2026). */
+     var ch=lonChain(h), pv=ch.length?ch[ch.length-1]:null;
+     return {tk:tk,nm:I.name||r.co||tk,sec:I.s||'',p:r.p,d:(pv?pv[2]:r.d),
+             chg:(pv==null?null:Math.round((r.p-pv[1])*100)/100),
              exp:(mc!=null?mc*r.p/100:null),hist:h,
              inGr:!!(SH.by&&SH.by[tk]),ex:(SH.exempt&&SH.exempt[tk])||null};
    }).sort(function(a,b){return (b.exp||0)-(a.exp||0)||b.p-a.p;});
@@ -744,7 +752,7 @@ AX_I18N.add({
            :'<span class="'+(c.chg>0?'up':'dn')+'">'+(c.chg>0?'+':'−')+dec(Math.abs(c.chg).toFixed(2))+'</span>')))+'</td>'
        +'<td class="p op" data-l="'+L('sp.c.pos')+'">'+pct2(c.p)+'</td>'
        +'<td class="eu" data-l="'+L('sp.c.exp')+'">'+eur(c.exp)+'</td>'
-       +'<td class="lst hide-s sk">'+sparkLon(c.hist)+ukHist(c.hist)+'</td></tr>';
+       +'<td class="lst hide-s sk">'+sparkLon(c.hist,c.p)+ukHist(c.hist)+'</td></tr>';
    }).join('');
    var exp=R.reduce(function(a,c){return a+(c.exp||0);},0),
        anyE=R.some(function(c){return c.exp!=null;});
