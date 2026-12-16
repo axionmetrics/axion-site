@@ -1,0 +1,63 @@
+name: "Χρηματικές διανομές — επερχόμενες (Δευ–Παρ 08:35 & 19:25 Αθήνας)"
+
+# §254 — Ενημερώνει το assets/divcal.js (block «Χρηματικές διανομές → Επερχόμενες» της αρχικής)
+# από το Οικονομικό ημερολόγιο του Euronext Athens, τις Χρηματικές διανομές (ποσό από την αποκοπή)
+# και τις ανακοινώσεις των εκδοτών (ποσό πριν την αποκοπή — διαβάζεται και το συνημμένο PDF).
+#
+# ⚠ Γράφει ΜΟΝΟ το assets/divcal.js — ΠΟΤΕ το master, το data.js ή το home.js.
+#   Το script γράφει το αρχείο μόνο όταν αλλάζει το περιεχόμενο → καμία αλλαγή = κανένα commit.
+#
+#   cron (UTC)    θερινή (+3)   χειμερινή (+2)
+#   35 5          08:35         07:35     (πριν το άνοιγμα: αποκοπές της ημέρας)
+#   25 16         19:25         18:25     (μετά το κλείσιμο: νέες ανακοινώσεις της ημέρας)
+on:
+  schedule:
+    - cron: '35 5 * * 1-5'
+    - cron: '25 16 * * 1-5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dist-calendar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # beautifulsoup4: parser των Χρηματικών διανομών (ίδιος με το euronext_monitor.py)
+      # pdfminer.six : κείμενο των συνημμένων PDF των ανακοινώσεων
+      - name: Εγκατάσταση εξαρτήσεων
+        run: pip install --quiet 'beautifulsoup4>=4.12,<5' 'pdfminer.six>=20231228'
+
+      - name: Επερχόμενες διανομές
+        run: python .github/scripts/dist_calendar.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit & push (divcal.js)
+        run: |
+          git add assets/divcal.js 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Καμία αλλαγή — δεν έγινε commit."
+          else
+            git config user.name  "axion-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "divcal: επερχόμενες χρηματικές διανομές $(date -u +%Y-%m-%d)"
+            for i in 1 2 3 4 5; do
+              git fetch origin ${{ github.ref_name }}
+              if git rebase origin/${{ github.ref_name }} && git push; then
+                echo "OK pushed"; exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              echo "retry $i ..."; sleep 5
+            done
+            echo "push failed after retries"; exit 1
+          fi
