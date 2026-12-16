@@ -195,13 +195,13 @@
  /* (Ε) μεγαλύτερη ετικέτα στα pills Πωλήσεις / EBITDA / Καθαρά κέρδη */
  .sc-l{font-size:13px}
  /* (ΣΤ) τα αποτελέσματα εξαμήνου ως ενιαίο block */
- .resblk{background:#fff;border:1px solid var(--line2);border-radius:16px;padding:18px 20px 20px}
- .resblk .bh{margin-bottom:14px}
+ /* §256 — χωρίς εξωτερικό πλαίσιο (απόφαση user 16/12/2026, παραλλαγή «Α»): μένουν τα πλαίσια των pills (.sc/.pt)
+    και η γραμμή κάτω από την κεφαλίδα· η κεφαλίδα στο κέντρο. Το block πιάνει όλο το πλάτος της στήλης. */
+ .resblk{background:transparent;border:0;border-radius:0;padding:0 0 14px}
  .resblk .sc,.resblk .pt{background:var(--p2)}
  @media(max-width:560px){
    .dv-d{width:48px;font-size:12px}
    .k3 .bar{min-height:120px}
-   .resblk{padding:14px 14px 16px;border-radius:14px}
  }
 
  /* ═══ BLOCK ΑΠΟΤΕΛΕΣΜΑΤΩΝ — ΣΤΑΘΜΙΣΜΕΝΑ ΜΕ ΓΕΓΟΝΟΤΑ (Γ) ═════════════════ */
@@ -733,11 +733,11 @@
  .ag-t b{font-size:16px}
  @container (max-width:440px){ .ag-t{min-width:calc(50% - 5px)} }
  /* κάρτες */
- .resblk,.nwblk,.pane,.tp,.xeblk,.agx{border-radius:14px;border:1px solid var(--line2);background:#fff}
- .resblk,.nwblk,.xeblk{padding:0 14px 14px}
- .resblk .bh,.nwblk .bh,.xeblk .bh{margin:0 -14px 12px;padding:12px 14px;border-bottom:1px solid var(--line2);
+ .nwblk,.pane,.tp,.xeblk,.agx{border-radius:14px;border:1px solid var(--line2);background:#fff}
+ .nwblk,.xeblk{padding:0 14px 14px}
+ .nwblk .bh,.xeblk .bh{margin:0 -14px 12px;padding:12px 14px;border-bottom:1px solid var(--line2);
    display:flex;justify-content:space-between;align-items:baseline;text-align:left}
- .resblk .bh.ctr{justify-content:flex-start}
+ .resblk .bh{margin:0 0 12px;padding:12px 14px;border-bottom:1px solid var(--line2);display:flex;justify-content:center;align-items:baseline;text-align:center}
  .pane-h,.tp-h,.agx .pane-h{padding:12px 14px;background:transparent;border-bottom:1px solid var(--line2)}
  .bh h2,.pane-h,.tp-h{font-family:var(--f-disp);font-size:17px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
  .bh a,.pane-h a,.tp-h a{font-family:var(--f-text);font-size:11px;font-weight:600;color:var(--cyan);text-transform:none;letter-spacing:0}
