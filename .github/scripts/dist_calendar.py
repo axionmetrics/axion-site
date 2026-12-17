@@ -6,6 +6,9 @@
 Γράφει το assets/divcal.js (window.AXION_DIVCAL) για το block «Χρηματικές διανομές» της
 αρχικής: κάθε διανομή εταιρείας της κάλυψης με ημ/νία αποκοπής ή πληρωμής από ΣΗΜΕΡΑ
 (ώρα Αθήνας) και μετά. ΔΕΝ αγγίζει το master ούτε το data.js.
+§259 (απόφαση user 17/12/2026): μια διανομή βγαίνει από τις επερχόμενες ΜΟΝΟ όταν περάσει στις
+πραγματοποιηθείσες (πληρώθηκε ΚΑΙ έχει καταχωρηθεί στο master → home.divk της γέφυρας). Γι' αυτό το
+αρχείο κρατά και τις διανομές των τελευταίων KEEP_DAYS ημερών· το φιλτράρισμα το κάνει η αρχική.
 
 Πηγές (όλες Euronext Athens):
   1) Οικονομικό ημερολόγιο (fin-cal-api, κατηγορία «Dividends»): αποκοπή / δικαιούχοι /
@@ -32,6 +35,8 @@ ROOT    = os.path.normpath(os.path.join(HERE, "..", ".."))
 CIDMAP  = os.path.join(HERE, "euronext_cid_map.json")
 OUTJS   = os.path.join(ROOT, "assets", "divcal.js")
 MONTHS_AHEAD = 4          # τρέχων μήνας + 3 επόμενοι
+MONTHS_BACK  = 2          # §259: και οι 2 προηγούμενοι (αποκοπή τον προηγούμενο μήνα, πληρωμή τώρα)
+KEEP_DAYS    = 45         # §259: κρατάμε διανομές με τελευταία ημ/νία έως 45 ημέρες πίσω
 ANN_PAGES    = 4          # σελίδες ανακοινώσεων ανά εκδότη (12 γραμμές/σελίδα)
 ANN_BACK     = 150        # ημέρες πριν την αποκοπή που ψάχνουμε ανακοίνωση
 
@@ -142,6 +147,7 @@ def parse_amount(ftxt):
         pos = max((x.start() for x in re.finditer(r"μικτ|μεικτ", clause)), default=-1)
         if neg > pos: continue
         if re.match(r"\s*(?:εκατ|χιλ|δισ|εκ\.)", after): continue
+        if re.match(r"\s*(?:ανα μετοχη?)?\s*\(?\s*καθαρ", after): continue   # «€0,22 ανά μετοχή (καθαρό)»
         g = bool(re.search(r"μικτ|μεικτ", clause))
         fin = bool(re.search(r"οριστικ|πλεον|τελικ|αναπροσαρμ", clause))
         cands.append((v.replace(".", ","), g, fin))
@@ -244,10 +250,13 @@ def main():
     td = today_athens()
     cm = json.load(open(CIDMAP, encoding="utf-8"))
     cid2tk = {str(v): k for k, v in cm["by_tk"].items()}
-    G = {}
+    # §259: ομαδοποίηση ανά (εκδότης, είδος) ΧΡΟΝΙΚΑ — κάθε «ex-date» ανοίγει νέα διανομή, οι
+    # «record»/«payment» μπαίνουν στην πιο πρόσφατη διανομή του ίδιου εκδότη/είδους με αποκοπή ≤ αυτών.
+    R = {}
     y, mo = td.year, td.month
-    for i in range(MONTHS_AHEAD):
-        ym = "%04d-%02d" % (y + (mo - 1 + i) // 12, (mo - 1 + i) % 12 + 1)
+    for i in range(-MONTHS_BACK, MONTHS_AHEAD):
+        k = (mo - 1 + i)
+        ym = "%04d-%02d" % (y + k // 12, k % 12 + 1)
         rows = cal_month(ym)
         log("ημερολόγιο", ym, len(rows), "εγγραφές")
         for cid, date, title, cat in rows:
@@ -255,11 +264,16 @@ def main():
             if not kind or not role or cid not in cid2tk: continue
             try: d = dmy(date)
             except Exception: continue
-            g = G.setdefault((cid, kind), {"cid": cid, "tk": cid2tk[cid], "k": kind})
-            # δύο διανομές ίδιου είδους στο παράθυρο → κρατάμε την πλησιέστερη στο σήμερα που δεν έχει περάσει
-            if role in g and g[role] >= td and d >= g[role]: continue
-            g[role] = d
-    items = [g for g in G.values() if (g.get("ex") and g["ex"] >= td) or (g.get("pay") and g["pay"] > td)]
+            R.setdefault((cid, kind), set()).add((d, {"ex": 0, "rec": 1, "pay": 2}[role], role))
+    groups = []
+    for (cid, kind), ev in R.items():
+        cur = None
+        for d, _o, role in sorted(ev):
+            if role == "ex" or cur is None or role in cur:
+                cur = {"cid": cid, "tk": cid2tk[cid], "k": kind}; groups.append(cur)
+            cur[role] = d
+    lim = td - datetime.timedelta(days=KEEP_DAYS)
+    items = [g for g in groups if max(g[r] for r in ("ex", "rec", "pay") if r in g) >= lim]
     cash = cash_amounts(); cache = {}
     for g in items:
         g["amt"] = ""; g["src"] = ""; g["url"] = ""
@@ -269,6 +283,14 @@ def main():
             v, url, why = amount_from_announcements(g["cid"], g["ex"], cache)
             if v: g["amt"], g["src"], g["url"] = v, "ann", url
             log("  %-10s %-14s αποκοπή %s → %s (%s)" % (g["tk"], g["k"], g["ex"], v or "—", why))
+    # §259: διανομή που κατά το ημερολόγιο ΟΛΟΚΛΗΡΩΘΗΚΕ (όλες οι ημ/νίες πριν από σήμερα) αλλά δεν
+    # υπάρχει στις Χρηματικές διανομές του Euronext → ανεπιβεβαίωτη εγγραφή ημερολογίου, δεν κρατιέται.
+    def _last(g): return max(g[r] for r in ("ex", "rec", "pay") if r in g)
+    for g in items:
+        if _last(g) < td and g["src"] != "euronext":
+            log("  [εκτός] %-10s %-14s αποκοπή %s πληρωμή %s — ολοκληρωμένη χωρίς εγγραφή στις Χρηματικές διανομές"
+                % (g["tk"], g["k"], g.get("ex") or "—", g.get("pay") or "—"))
+    items = [g for g in items if not (_last(g) < td and g["src"] != "euronext")]
     items.sort(key=lambda g: (min(x for x in (g.get("ex"), g.get("pay")) if x and x >= td)
                               if any(x and x >= td for x in (g.get("ex"), g.get("pay"))) else td, g["tk"]))
     out = [{"tk": g["tk"], "k": g["k"],
