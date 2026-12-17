@@ -1,26 +1,26 @@
 {
-"generated": "2026-12-16",
+"generated": "2026-12-17",
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "167cea59479f",
-"lastmod": "2026-12-16"
+"fp": "55434d650080",
+"lastmod": "2026-12-17"
 },
 "about/": {
 "fp": "0de0f0dc55c7",
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "47503f40b2aa",
-"lastmod": "2026-12-16"
+"fp": "bb252f1a3b1d",
+"lastmod": "2026-12-17"
 },
 "company/": {
-"fp": "9ccb446f343f",
-"lastmod": "2026-12-16"
+"fp": "2478ff779eb0",
+"lastmod": "2026-12-17"
 },
 "compare/": {
-"fp": "dd9c2faf2ca5",
-"lastmod": "2026-12-16"
+"fp": "493726749958",
+"lastmod": "2026-12-17"
 },
 "etaireia/admie-symmetochon/": {
 "fp": "88e368c4ba59",
@@ -555,8 +555,8 @@
 "lastmod": "2026-12-06"
 },
 "etaireia/trade-estates/": {
-"fp": "fe583b1a41b0",
-"lastmod": "2026-12-06"
+"fp": "2c043edff17e",
+"lastmod": "2026-12-17"
 },
 "etaireia/trastor/": {
 "fp": "66fff8b92563",
@@ -595,8 +595,8 @@
 "lastmod": "2026-12-08"
 },
 "index-reviews/": {
-"fp": "cc6fe7a36785",
-"lastmod": "2026-12-16"
+"fp": "4acedd45c927",
+"lastmod": "2026-12-17"
 },
 "katataxeis/ev-ebitda/": {
 "fp": "bf1cc9d67866",
@@ -667,20 +667,20 @@
 "lastmod": "2026-12-11"
 },
 "market-events/": {
-"fp": "fa2e640f7e57",
-"lastmod": "2026-12-16"
+"fp": "dcba7e5dd83d",
+"lastmod": "2026-12-17"
 },
 "methodology/": {
 "fp": "53de171f9590",
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "75157afc4daa",
-"lastmod": "2026-12-16"
+"fp": "3e59623f9a45",
+"lastmod": "2026-12-17"
 },
 "short-positions/": {
-"fp": "89d0df06b6b0",
-"lastmod": "2026-12-16"
+"fp": "1be9590f7b27",
+"lastmod": "2026-12-17"
 },
 "terms/": {
 "fp": "2e21c5c1c57f",
