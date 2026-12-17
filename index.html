@@ -463,9 +463,12 @@
     (η σταθερή ετικέτα τρώει ~200px, τα βελάκια ~70px, τα περιθώρια τα λοιπά).
     Διαδρομή 2.983px · μέση είδηση 199px (εύρος 157-253px, γι' αυτό η διάσχιση
     δίνεται ως μέση τιμή ±5%).
-    ΕΠΙΛΟΓΗ ΤΟΥ USER: **15 δευτερόλεπτα ορατή** → --sp **41,5s** (71,9 px/s,
-    νέα είδηση κάθε 2,8s, πραγματικό εύρος 14,4-15,8s). Δοκιμάστηκαν 20s και
-    18s· 26,7s (παλιό 75s) ήταν πολύ αργό. */
+    ΕΠΙΛΟΓΗ ΤΟΥ USER: **15 δευτερόλεπτα ορατή** στο desktop = **71,9 px/s**. Δοκιμάστηκαν 20s και
+    18s· 26,7s (παλιό 75s) ήταν πολύ αργό.
+    §265 (17/12/2026): η ΤΑΧΥΤΗΤΑ (px/s) είναι το σταθερό μέγεθος — το --sp το υπολογίζει η mqspeed()
+    = πλάτος ενός αντιγράφου ÷ ταχύτητα, ώστε η ταχύτητα να μη μεταβάλλεται με το μήκος των ειδήσεων.
+    Desktop/tablet 71,9 px/s · ΚΙΝΗΤΟ (≤560px) 40 px/s, πιο αργά (απόφαση user «να μειώσουμε μόνο στο
+    κινητό την ταχύτητα»). Το 41,5s μένει μόνο ως εφεδρεία χωρίς JavaScript. */
  .mq-t.ready{animation:mqx var(--sp,41.5s) linear infinite}
  .mq:hover .mq-t,.mq:focus-within .mq-t{animation-play-state:paused}
  .mq-g{display:flex;flex:none}
@@ -962,7 +965,7 @@
  </div>
 </div></div></div>
 <!-- (1) ΤΑΙΝΙΑ ΓΕΓΟΝΟΤΩΝ: λευκή, κολλητά κάτω από το όριο του μπλε. -->
-<div class="nums"><div class="hw"><div class="taperow">  <div class="t-lead"><span class="t-live"></span>   <span class="t-lt" id="ax-tlabel">Τελευταία γεγονότα</span>   <span class="t-lt2" id="ax-tlabel2">Γεγονότα</span>   <span class="t-ld" id="ax-tdate">2 Δεκεμβρίου 2026</span></div>  <div class="mq" id="ax-tape"><div class="mq-t"><div class="mq-g"><a class="ti" href="/market-events/#ev815"><span class="t-h"><i class="t-k div"></i>TRADE ESTATES<em>16.12</em></span><span class="t-m">Προσωρινό μέρισμα €0,0702/μετοχή χωρίς παρακράτηση</span></a><a class="ti" href="/market-events/#ev813"><span class="t-h"><i class="t-k amk"></i>EUROBANK<em>15.12</em></span><span class="t-m">ΑΜΚ με ιδιωτική τοποθέτηση</span></a><a class="ti" href="/market-events/#ev814"><span class="t-h"><i class="t-k div"></i>PRODEA INVESTMENTS<em>15.12</em></span><span class="t-m">Προσωρινό μέρισμα €0,2268/μετοχή</span></a><a class="ti" href="/market-events/#ev812"><span class="t-h"><i class="t-k div"></i>ΜΠΛΕ ΚΕΔΡΟΣ<em>14.12</em></span><span class="t-m">Προσωρινό μέρισμα €0,124/μετοχή χωρίς παρακράτηση</span></a><a class="ti" href="/market-events/#ev811"><span class="t-h"><i class="t-k amk"></i>SOFTWEB<em>11.12</em></span><span class="t-m">ΑΜΚ @ €2,60, αναλογία 1:10, πλήρης κάλυψη</span></a><a class="ti" href="/market-events/#ev810"><span class="t-h"><i class="t-k amk"></i>UNIBIOS<em>10.12</em></span><span class="t-m">Επιστροφή κεφαλαίου €0,025/μετοχή</span></a><a class="ti" href="/market-events/#ev809"><span class="t-h"><i class="t-k listing"></i>ΔΗΜΟΚΡΙΤΟΣ<em>07.12</em></span><span class="t-m">Εισαγωγή στην EN.A. Growth</span></a><a class="ti" href="/market-events/#ev807"><span class="t-h"><i class="t-k div"></i>CNL CAPITAL<em>02.12</em></span><span class="t-m">Προσωρινό μέρισμα €0,15/μετοχή χωρίς παρακράτηση φόρου</span></a><a class="ti" href="/market-events/#ev806"><span class="t-h"><i class="t-k amk"></i>ΕΛ.Δ.ΜΟΥΖΑΚΗΣ<em>01.12</em></span><span class="t-m">Μείωση μετοχικού κεφαλαίου με μείωση ονομαστικής αξίας €0,50 → €0,41 για συμψηφισμό ζημιών €3.453.008,58, χωρίς καταβολή στους μετόχους</span></a><a class="ti" href="/market-events/#ev808"><span class="t-h"><i class="t-k div"></i>ΦΙΛΙΠΠΟΣ ΝΑΚΑΣ<em>01.12</em></span><span class="t-m">Μέρισμα χρήσης 01/07/2025–30/06/2026 €0,28/μετοχή μικτό</span></a><a class="ti" href="/market-events/#ev803"><span class="t-h"><i class="t-k amk"></i>COCA COLA<em>30.11</em></span><span class="t-m">Έκδοση 21.027.676 νέων μετοχών ως μέρος του τιμήματος για την εξαγορά της πλειοψηφίας της Coca-Cola Beverages Africa</span></a><a class="ti" href="/market-events/#ev804"><span class="t-h"><i class="t-k div"></i>STAR BULK CARRIERS<em>30.11</em></span><span class="t-m">Μέρισμα $1,00/μετοχή</span></a><a class="ti" href="/market-events/#ev805"><span class="t-h"><i class="t-k div"></i>ALPHA BANK<em>30.11</em></span><span class="t-m">Προσωρινό μέρισμα €0,0556/μετοχή</span></a><a class="ti" href="/market-events/#ev790"><span class="t-h"><i class="t-k listing"></i>ΜΕΤΚΑ<em>26.11</em></span><span class="t-m">Εισαγωγή στην Κύρια Αγορά</span></a><a class="ti" href="/market-events/#ev795"><span class="t-h"><i class="t-k amk"></i>DOTSOFT<em>25.11</em></span><span class="t-m">ΑΜΚ €4.000.000 με κεφαλαιοποίηση μη διανεμηθέντων κερδών</span></a></div></div></div>  <div class="t-nav"><button type="button" data-i18n-aria="tape.prev" aria-label="Προηγούμενα">‹</button>   <button type="button" data-i18n-aria="tape.next" aria-label="Επόμενα">›</button></div></div></div></div>
+<div class="nums"><div class="hw"><div class="taperow">  <div class="t-lead"><span class="t-live"></span>   <span class="t-lt" id="ax-tlabel">Τελευταία γεγονότα</span>   <span class="t-lt2" id="ax-tlabel2">Γεγονότα</span>   <span class="t-ld" id="ax-tdate">2 Δεκεμβρίου 2026</span></div>  <div class="mq" id="ax-tape"><div class="mq-t"><div class="mq-g"><a class="ti" href="/market-events/#ev815"><span class="t-h"><i class="t-k div"></i>TRADE ESTATES<em>16.12</em></span><span class="t-m">Προμέρισμα €0,0702</span></a><a class="ti" href="/market-events/#ev813"><span class="t-h"><i class="t-k amk"></i>EUROBANK<em>15.12</em></span><span class="t-m">ΑΜΚ με ιδιωτική τοποθέτηση</span></a><a class="ti" href="/market-events/#ev814"><span class="t-h"><i class="t-k div"></i>PRODEA INVESTMENTS<em>15.12</em></span><span class="t-m">Προμέρισμα €0,2268</span></a><a class="ti" href="/market-events/#ev812"><span class="t-h"><i class="t-k div"></i>ΜΠΛΕ ΚΕΔΡΟΣ<em>14.12</em></span><span class="t-m">Προμέρισμα €0,124</span></a><a class="ti" href="/market-events/#ev811"><span class="t-h"><i class="t-k amk"></i>SOFTWEB<em>11.12</em></span><span class="t-m">ΑΜΚ @ €2,60</span></a><a class="ti" href="/market-events/#ev810"><span class="t-h"><i class="t-k amk"></i>UNIBIOS<em>10.12</em></span><span class="t-m">Επιστροφή κεφαλαίου €0,025</span></a><a class="ti" href="/market-events/#ev809"><span class="t-h"><i class="t-k listing"></i>ΔΗΜΟΚΡΙΤΟΣ<em>07.12</em></span><span class="t-m">Εισαγωγή στην EN.A. Growth</span></a><a class="ti" href="/market-events/#ev807"><span class="t-h"><i class="t-k div"></i>CNL CAPITAL<em>02.12</em></span><span class="t-m">Προμέρισμα €0,15</span></a><a class="ti" href="/market-events/#ev806"><span class="t-h"><i class="t-k amk"></i>ΕΛ.Δ.ΜΟΥΖΑΚΗΣ<em>01.12</em></span><span class="t-m">Μείωση ον. αξίας €0,50 → €0,41</span></a><a class="ti" href="/market-events/#ev808"><span class="t-h"><i class="t-k div"></i>ΦΙΛΙΠΠΟΣ ΝΑΚΑΣ<em>01.12</em></span><span class="t-m">Μέρισμα €0,28</span></a><a class="ti" href="/market-events/#ev803"><span class="t-h"><i class="t-k amk"></i>COCA COLA<em>30.11</em></span><span class="t-m">Έκδοση 21.027.676 νέων μετοχών</span></a><a class="ti" href="/market-events/#ev804"><span class="t-h"><i class="t-k div"></i>STAR BULK CARRIERS<em>30.11</em></span><span class="t-m">Μέρισμα $1,00</span></a><a class="ti" href="/market-events/#ev805"><span class="t-h"><i class="t-k div"></i>ALPHA BANK<em>30.11</em></span><span class="t-m">Προμέρισμα €0,0556</span></a><a class="ti" href="/market-events/#ev790"><span class="t-h"><i class="t-k listing"></i>ΜΕΤΚΑ<em>26.11</em></span><span class="t-m">Εισαγωγή στην Κύρια Αγορά</span></a><a class="ti" href="/market-events/#ev795"><span class="t-h"><i class="t-k amk"></i>DOTSOFT<em>25.11</em></span><span class="t-m">ΑΜΚ €4.000.000 με κεφαλαιοποίηση</span></a></div></div></div>  <div class="t-nav"><button type="button" data-i18n-aria="tape.prev" aria-label="Προηγούμενα">‹</button>   <button type="button" data-i18n-aria="tape.next" aria-label="Επόμενα">›</button></div></div></div></div>
 
 <div class="k3below"><div class="hw"><div class="in2">
  <div class="hcenter">
@@ -1081,7 +1084,22 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
     s=s.replace(/\s+Euronext\s+Athens\s*$/,'');
     /* «Προμέρισμα χρήσης 2026 €X» → «Προμέρισμα €X» */
     s=s.replace(/^(Προσωρινό\s+μέρισμα|Προμέρισμα|Μέρισμα)\s+χρήσης\s+\d{4}\s+/,'$1 ');
+    /* §265 (απόφαση user 17/12/2026: «η περιγραφή του γεγονότος είναι πολύ συνοπτική», κινητό ΚΑΙ desktop):
+       η λωρίδα κρατά ΠΡΑΞΗ + ΠΟΣΟ/ΤΙΜΗ και τίποτε άλλο. */
+    s=s.split(/\s*·\s*|,\s+/)[0];                                   /* μόνο το πρώτο σκέλος («…, αναλογία 1:10» / «… · σύνολο …») */
+    s=s.replace(/^Μέρισμα\s+χρήσης\s+\S+\s+(?=[€$])/,'Μέρισμα ');      /* «Μέρισμα χρήσης 01/07/2025–30/06/2026 €0,28» */
+    s=s.replace(/^Προσωρινό\s+μέρισμα/,'Προμέρισμα');
+    s=s.replace(/\/μετοχή/g,'');
+    s=s.replace(/\s+χωρίς\s+παρακράτηση.*$/,'');
+    s=s.replace(/\s+(μικτ|μεικτ|καθαρ)[άόή]?$/,'');
+    s=s.replace(/\s+(για|ως|λόγω)\s+.*$/,'');                          /* σκοπός/αιτιολόγηση */
+    s=s.replace(/^Μείωση\s+μετοχικού\s+κεφαλαίου\s+με\s+μείωση\s+ονομαστικής\s+αξίας/,'Μείωση ον. αξίας');
+    s=s.replace(/^Αύξηση\s+μετοχικού\s+κεφαλαίου\s+με\s+αύξηση\s+ονομαστικής\s+αξίας/,'Αύξηση ον. αξίας');
+    s=s.replace(/\s+με\s+κεφαλαιοποίηση\s+.*$/,' με κεφαλαιοποίηση');
+    s=s.replace(/\s+νέων\s+μετοχών$/,' νέες μετοχές').replace(/^Έκδοση\s+([\d.]+)\s+νέες μετοχές$/,'Έκδοση $1 νέων μετοχών');
     s=s.replace(/\s*[,·]\s*$/,'').trim();
+    /* δίχτυ ασφαλείας: πάνω από 44 χαρακτήρες κόβεται στην τελευταία λέξη + «…» */
+    if(s.length>44){ var c=s.slice(0,44); c=c.slice(0,Math.max(c.lastIndexOf(' '),20)); s=c.replace(/[\s,·—–-]+$/,'')+'…'; }
     return s;
   }
 
@@ -1832,6 +1850,18 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
       var c=g.cloneNode(true); c.setAttribute('aria-hidden','true');
       T2[i].appendChild(c); T2[i].className+=' ready';
     }
+    mqspeed();
+    if(window.__mqS) return; window.__mqS=1;
+    var to=0; addEventListener('resize',function(){ clearTimeout(to); to=setTimeout(mqspeed,200); });
+    try{ document.fonts.ready.then(mqspeed); }catch(_){}
+  }
+  /* §265 — σταθερή ταχύτητα λωρίδας: desktop 71,9 px/s, κινητό (≤560px) 40 px/s */
+  var MQ_V=71.9, MQ_VM=40;
+  function mqspeed(){
+    var mob=false; try{ mob=window.matchMedia('(max-width:560px)').matches; }catch(e){}
+    var v=mob?MQ_VM:MQ_V, T2=document.querySelectorAll('.mq-t.ready');
+    for(var i=0;i<T2.length;i++){ var g=T2[i].firstElementChild, w=g?g.getBoundingClientRect().width:0;
+      if(w>0){ var d=(w/v).toFixed(2)+'s'; if(T2[i].style.getPropertyValue('--sp')!==d) T2[i].style.setProperty('--sp',d); } }
   }
 
   /* ───────────────── ΒΕΛΑΚΙΑ ΤΗΣ ΛΩΡΙΔΑΣ ─────────────────────────────
