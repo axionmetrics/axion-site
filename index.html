@@ -1210,9 +1210,12 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
        ποσό από Χρηματικές διανομές ή, πριν την αποκοπή, από την ανακοίνωση του εκδότη) — κάθε διανομή με
        αποκοπή από ΣΗΜΕΡΑ ή πληρωμή ΜΕΤΑ από σήμερα (ημ/νία Αθήνας του επισκέπτη).
      ΔΕΞΙΑ «Πραγματοποιηθείσες» = home.divs (γέφυρα/master: μερίσματα ΚΑΙ επιστροφές κεφαλαίου, §259), έως 8.
-     §259 (απόφαση user 17/12/2026): μια διανομή βγαίνει από τις επερχόμενες ΜΟΝΟ όταν περάσει στις
-       πραγματοποιηθείσες = πληρώθηκε (πληρωμή ≤ σήμερα) ΚΑΙ υπάρχει στο master (home.divk, ίδιο σύμβολο,
-       ημ/νία ±3 ημέρες). Ως τότε μένει αριστερά· κάθε διανομή εμφανίζεται σε ΕΝΑ μόνο μέρος.
+     §259/§260 (αποφάσεις user 17/12/2026): στις πραγματοποιηθείσες ΜΟΝΟ όσες ΕΧΟΥΝ ΠΛΗΡΩΘΕΙ· όσες έκαναν
+       αποκοπή αλλά δεν έχουν πληρωθεί μένουν στις επερχόμενες. Μια διανομή περνά δεξιά ΜΟΝΟ όταν (α) υπάρχει στο
+       master (home.divk: ίδιο σύμβολο, ημ/νία ±3 ημέρες) ΚΑΙ (β) πληρώθηκε: πληρωμή ≤ σήμερα — ημ/νία πληρωμής
+       από το master, αλλιώς από το ημερολόγιο· '-' = παλαιά εγγραφή (πριν 1/11/2026) ήδη πληρωμένη, '' = άγνωστη
+       → ΟΧΙ πληρωμένη. Απλήρωτες του master χωρίς εγγραφή στο ημερολόγιο (π.χ. ξένοι εκδότες) μπαίνουν κι αυτές
+       στις επερχόμενες. Κάθε διανομή εμφανίζεται σε ΕΝΑ μόνο μέρος.
      Λίστες με κύλιση και πάντα ορατή μπάρα (§231/§232, ίδιο nwSync με τα Νέα αποτελέσματα). */
   function SCR(h){ return '<div class="nwlw"><div class="nwl" tabindex="0">'+h+'</div><div class="nwsb" aria-hidden="true"><i></i></div></div>'; }
   function athToday(){ try{ var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()), o={};
@@ -1224,13 +1227,21 @@ try{AX_I18N.add({"f.about":{"el":"Περί","en":"About the project"},"f.bot":{"
     var a=dec.length>4?num(v,4):num(v,Math.max(2,dec.length)); return {a:a,x:dec.length>4?String(raw):''}; }
   function divs(t){
     var L=H.divs||[], DC=(window.AXION_DIVCAL&&window.AXION_DIVCAL.items)||[], td=athToday();
-    var K=H.divk||L.map(function(p){ return p.tk+'|'+p.d; });
+    var M=H.divk?H.divk.map(function(a){ return {tk:a[0],d:a[1],pay:a[2],k:a[3],amt:a[4]}; })
+                 :L.map(function(p){ return {tk:p.tk,d:p.d,pay:p.pay==null?'-':p.pay}; });
     function near(tk,d,tk2,d2){ return tk===tk2&&!!d&&!!d2&&Math.abs(Date.parse(d)-Date.parse(d2))<=3*864e5; }
     function ref(u){ return u.ex||u.rec||u.pay; }
-    function inM(u){ return K.some(function(k){ var x=k.split('|'); return near(u.tk,ref(u),x[0],x[1]); }); }
-    function paid(u){ return u.pay?u.pay<=td:!!(u.ex&&u.ex<td); }
-    var UP=DC.filter(function(u){ return !(paid(u)&&inM(u)); });
-    L=L.filter(function(p){ return !UP.some(function(u){ return near(u.tk,ref(u),p.tk,p.d); }); }).slice(0,8);
+    function isPaid(pay){ return pay==='-'||(!!pay&&pay<=td); }
+    function payOf(mp,cp){ return (mp&&mp!=='-')?mp:(cp||mp); }   /* master πρώτα, μετά ημερολόγιο */
+    function mOf(u){ for(var i=0;i<M.length;i++) if(near(u.tk,ref(u),M[i].tk,M[i].d)) return M[i]; return null; }
+    function cOf(tk,d){ for(var i=0;i<DC.length;i++) if(near(DC[i].tk,ref(DC[i]),tk,d)) return DC[i]; return null; }
+    var UP=DC.filter(function(u){ var m=mOf(u); return !(m&&isPaid(payOf(m.pay,u.pay))); });
+    M.forEach(function(m){ if(!cOf(m.tk,m.d)&&!isPaid(m.pay))
+      UP.push({tk:m.tk,k:m.k||'dividend',ex:m.d,rec:'',pay:(m.pay&&m.pay!=='-')?m.pay:'',amt:m.amt||'',src:'',url:''}); });
+    function nx(u){ var x=[u.ex,u.pay].filter(function(v){ return v&&v>=td; }).sort(); return x[0]||td; }
+    UP.sort(function(a,b){ var x=nx(a),y=nx(b); return x<y?-1:x>y?1:(a.tk<b.tk?-1:a.tk>b.tk?1:0); });
+    L=L.filter(function(p){ var c=cOf(p.tk,p.d);
+        return isPaid(payOf(p.pay==null?'-':p.pay,c&&c.pay)) && !UP.some(function(u){ return near(u.tk,ref(u),p.tk,p.d); }); }).slice(0,8);
     if(!L.length&&!UP.length) return '';
     function dd2(d,lab){ if(!d) return '<span class="up-d n">—</span>';
       return '<span class="up-d'+(d<td?' past':(d===td?' today':''))+'" title="'+lab+' '+dm(d)+'.'+d.slice(0,4)+'">'+dm(d)+'</span>'; }
