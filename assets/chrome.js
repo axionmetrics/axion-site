@@ -157,7 +157,7 @@
     για διαδρομή 2.983px). Η ΔΙΑΡΚΕΙΑ μένει υπολογισμένη από το πλάτος (§119.3). */
  var EV_PREV={el:'Προηγούμενα',en:'Previous'},
      EV_NEXT={el:'Επόμενα',en:'Next'};
- var EV_N=15, EV_PXS=71.9;
+ var EV_N=15, EV_PXS=71.9, EV_PXS_M=40;   /* §268: κινητό (≤560px) 40 px/s, όπως η αρχική (§265) */
  var MON_EL=['Ιανουαρίου','Φεβρουαρίου','Μαρτίου','Απριλίου','Μαΐου','Ιουνίου',
               'Ιουλίου','Αυγούστου','Σεπτεμβρίου','Οκτωβρίου','Νοεμβρίου','Δεκεμβρίου'];
  var MON_EN=['January','February','March','April','May','June','July','August',
@@ -192,7 +192,20 @@
    s=s.replace(/\s+από\s+(το|την)\s+Euronext[^,]*$/,'');
    s=s.replace(/\s+Euronext\s+Athens\s*$/,'');
    s=s.replace(/^(Προσωρινό\s+μέρισμα|Προμέρισμα|Μέρισμα)\s+χρήσης\s+\d{4}\s+/,'$1 ');
+   /* §265/§268 — ΠΟΛΥ συνοπτική: πράξη + ποσό/τιμή (ίδιοι κανόνες με τη brief() της αρχικής) */
+   s=s.split(/\s*·\s*|,\s+/)[0];
+   s=s.replace(/^Μέρισμα\s+χρήσης\s+\S+\s+(?=[€$])/,'Μέρισμα ');
+   s=s.replace(/^Προσωρινό\s+μέρισμα/,'Προμέρισμα');
+   s=s.replace(/\/μετοχή/g,'');
+   s=s.replace(/\s+χωρίς\s+παρακράτηση.*$/,'');
+   s=s.replace(/\s+(μικτ|μεικτ|καθαρ)[άόή]?$/,'');
+   s=s.replace(/\s+(για|ως|λόγω)\s+.*$/,'');
+   s=s.replace(/^Μείωση\s+μετοχικού\s+κεφαλαίου\s+με\s+μείωση\s+ονομαστικής\s+αξίας/,'Μείωση ον. αξίας');
+   s=s.replace(/^Αύξηση\s+μετοχικού\s+κεφαλαίου\s+με\s+αύξηση\s+ονομαστικής\s+αξίας/,'Αύξηση ον. αξίας');
+   s=s.replace(/\s+με\s+κεφαλαιοποίηση\s+.*$/,' με κεφαλαιοποίηση');
+   s=s.replace(/\s+νέων\s+μετοχών$/,' νέες μετοχές').replace(/^Έκδοση\s+([\d.]+)\s+νέες μετοχές$/,'Έκδοση $1 νέων μετοχών');
    s=s.replace(/\s*[,·]\s*$/,'').trim();
+   if(s.length>44){ var c=s.slice(0,44); c=c.slice(0,Math.max(c.lastIndexOf(' '),20)); s=c.replace(/[\s,·—–-]+$/,'')+'…'; }
    return s;
  }
  /* Η ΔΙΑΡΚΕΙΑ υπολογίζεται από το ΠΡΑΓΜΑΤΙΚΟ πλάτος του περιεχομένου, όχι σταθερή:
@@ -200,7 +213,8 @@
     από μια μέρα με σύντομα. Έτσι τα px/s μένουν σταθερά. */
  function evDur(el){
    var tr=el.querySelector('.track'); if(!tr) return;
-   var d=(tr.scrollWidth/2)/EV_PXS;
+   var mob=false; try{ mob=window.matchMedia('(max-width:560px)').matches; }catch(_){}
+   var d=(tr.scrollWidth/2)/(mob?EV_PXS_M:EV_PXS);
    if(d>0) el.style.setProperty('--amev-dur', d.toFixed(1)+'s');
  }
  function renderEvents(){
@@ -229,6 +243,8 @@
    evDur(el); setScrollPad(); evArrows(el);
    // οι γραμματοσειρές φορτώνουν αργότερα και αλλάζουν το πλάτος -> ξαναμέτρηση
    try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ evDur(el); setScrollPad(); }); }catch(_){}
+   if(!window.__amevR){ window.__amevR=1; var to=0;
+     window.addEventListener('resize',function(){ clearTimeout(to); to=setTimeout(function(){ var e2=document.getElementById('amev'); if(e2) evDur(e2); },200); }); }
  }
  /* ΒΕΛΑΚΙΑ — ΣΚΡΟΛΑΡΙΣΜΑ ΤΟΥ ΧΡΟΝΟΥ ΤΗΣ ΚΙΝΗΣΗΣ, όχι ανάληψη της θέσης από JS:
     ΚΡΑΤΗΜΑ (§170, 05/11/2026): όσο κρατάς πατημένο ένα βελάκι, η λωρίδα
