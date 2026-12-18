@@ -3,7 +3,7 @@
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "869ecb8dc35d",
+"fp": "180e94a95185",
 "lastmod": "2026-12-18"
 },
 "about/": {
@@ -11,15 +11,15 @@
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "06488f82ac66",
+"fp": "3eb77f05f6a0",
 "lastmod": "2026-12-18"
 },
 "company/": {
-"fp": "17333305da03",
+"fp": "5b3786414f8f",
 "lastmod": "2026-12-18"
 },
 "compare/": {
-"fp": "74bd2c6a5e29",
+"fp": "c400139e94b6",
 "lastmod": "2026-12-18"
 },
 "etaireia/admie-symmetochon/": {
@@ -95,7 +95,7 @@
 "lastmod": "2026-12-18"
 },
 "etaireia/avax-group/": {
-"fp": "96d83207f971",
+"fp": "1d3dba28b121",
 "lastmod": "2026-12-18"
 },
 "etaireia/ave/": {
@@ -199,7 +199,7 @@
 "lastmod": "2026-12-18"
 },
 "etaireia/elin/": {
-"fp": "19da51536ae7",
+"fp": "d71e21aa09e1",
 "lastmod": "2026-12-18"
 },
 "etaireia/ellaktor/": {
@@ -319,7 +319,7 @@
 "lastmod": "2026-12-18"
 },
 "etaireia/kapnoviomichania-karelia/": {
-"fp": "bb1c23b63c28",
+"fp": "3d3601153256",
 "lastmod": "2026-12-18"
 },
 "etaireia/kekrops/": {
@@ -595,7 +595,7 @@
 "lastmod": "2026-12-18"
 },
 "index-reviews/": {
-"fp": "d45a010844f8",
+"fp": "f2c891feeb1d",
 "lastmod": "2026-12-18"
 },
 "katataxeis/ev-ebitda/": {
@@ -667,7 +667,7 @@
 "lastmod": "2026-12-18"
 },
 "market-events/": {
-"fp": "d34d2fe15810",
+"fp": "2ca5adf4dd3e",
 "lastmod": "2026-12-18"
 },
 "methodology/": {
@@ -675,11 +675,11 @@
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "10cfede63e79",
+"fp": "2f98db3ad045",
 "lastmod": "2026-12-18"
 },
 "short-positions/": {
-"fp": "dc69f939e600",
+"fp": "7f27c2bcbdad",
 "lastmod": "2026-12-18"
 },
 "terms/": {
