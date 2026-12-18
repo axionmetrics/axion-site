@@ -49,8 +49,7 @@
  .hero .s .l{font-size:10.5px;color:#8a95a6;margin-top:5px;white-space:nowrap}
  @media(max-width:640px){ .hero .hero-in{padding:20px 20px} .hero .s{padding:2px 13px} }
 
- .resbar{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
- .cnt{font-size:13.5px;font-weight:700}
+ .resbar{display:flex;align-items:center;justify-content:flex-end;margin:22px 2px 12px} /* §271: χωρίς «Ν κλάδοι · Ν εταιρείες» — μένει μόνο η ταξινόμηση, δεξιά */
  .sortsel{font-family:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:#fff;
    border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
 
@@ -125,7 +124,6 @@
   </section>
 
  <div class="resbar">
-  <span class="cnt" id="cnt">11 κλάδοι · 132 εταιρείες</span>
   <select class="sortsel" id="sort" onchange="render()">
    <option value="n" data-i18n="sectors.sort.n">Πλήθος εταιρειών</option>
    <option value="name" data-i18n="sectors.sort.name">Αλφαβητικά</option>
@@ -287,8 +285,6 @@ AX_I18N.add({
  'sum.totmcap':{el:'Συν. κεφαλαιοποίηση', en:'Total market cap'},
  'sum.medpe':{el:'Διάμεση P/E', en:'Median P/E'},
  'sum.avggrowth':{el:'Διάμεση ανάπτυξη τζίρου', en:'Median revenue growth'},
- 'word.sectors':{el:'κλάδοι', en:'sectors'},
- 'word.companies':{el:'εταιρείες', en:'companies'},
  'word.semesters':{el:'εξάμηνα', en:'semesters'},
  'unit.meur':{el:' εκ. €', en:' €M'}
 });
@@ -370,8 +366,7 @@ function render(){
  if(s==='name') arr.sort((a,b)=>SEC(a.name).localeCompare(SEC(b.name),curLang()==='en'?'en':'el'));
  else arr.sort((a,b)=>b[s]-a[s]);
  document.getElementById('grid').innerHTML=arr.map(card).join('');
- document.getElementById('cnt').textContent=`${SECTORS.length} ${L('word.sectors')} · ${DATA.length} ${L('word.companies')}`;
-}
+ }
 
 function summary(){
  const totM=DATA.reduce((a,r)=>a+r.mcap,0);
