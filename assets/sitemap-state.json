@@ -1,686 +1,686 @@
 {
-"generated": "2026-12-17",
+"generated": "2026-12-18",
 "note": "Το γράφει η γέφυρα (§163). Αποτύπωμα περιεχομένου ανά διεύθυνση, ώστε το lastmod του sitemap να ανανεώνεται μόνο σε πραγματική αλλαγή.",
 "pages": {
 "": {
-"fp": "a57623fc9731",
-"lastmod": "2026-12-17"
+"fp": "869ecb8dc35d",
+"lastmod": "2026-12-18"
 },
 "about/": {
 "fp": "0de0f0dc55c7",
 "lastmod": "2026-11-27"
 },
 "apotelesmata/": {
-"fp": "bb252f1a3b1d",
-"lastmod": "2026-12-17"
+"fp": "17f8d20b4b82",
+"lastmod": "2026-12-18"
 },
 "company/": {
-"fp": "2478ff779eb0",
-"lastmod": "2026-12-17"
+"fp": "17333305da03",
+"lastmod": "2026-12-18"
 },
 "compare/": {
-"fp": "493726749958",
-"lastmod": "2026-12-17"
+"fp": "3ff1015a2b57",
+"lastmod": "2026-12-18"
 },
 "etaireia/admie-symmetochon/": {
-"fp": "88e368c4ba59",
-"lastmod": "2026-12-06"
+"fp": "d67ad8bd783b",
+"lastmod": "2026-12-18"
 },
 "etaireia/aegean-airlines/": {
-"fp": "05e036175025",
-"lastmod": "2026-12-06"
+"fp": "38f8487ee3b3",
+"lastmod": "2026-12-18"
 },
 "etaireia/afoi-kordellou/": {
-"fp": "b6969fca1543",
-"lastmod": "2026-12-06"
+"fp": "a9ee407606fd",
+"lastmod": "2026-12-18"
 },
 "etaireia/agrotikos-oikos-spyrou/": {
-"fp": "8970c6be501f",
-"lastmod": "2026-12-06"
+"fp": "a1ca6f6c5771",
+"lastmod": "2026-12-18"
 },
 "etaireia/allwyn/": {
-"fp": "90492f3e2f8b",
-"lastmod": "2026-12-08"
+"fp": "310d1a38e114",
+"lastmod": "2026-12-18"
 },
 "etaireia/alpha-asset-management/": {
-"fp": "fb32a2e6ef98",
-"lastmod": "2026-12-06"
+"fp": "aa571bdbc913",
+"lastmod": "2026-12-18"
 },
 "etaireia/alpha-bank/": {
-"fp": "648920e67df7",
-"lastmod": "2026-12-06"
+"fp": "334ef347edb9",
+"lastmod": "2026-12-18"
 },
 "etaireia/alpha-real-estate-services/": {
-"fp": "7b7500f9d1b7",
-"lastmod": "2026-12-06"
+"fp": "e7746427397e",
+"lastmod": "2026-12-18"
 },
 "etaireia/alpha-trust-holdings/": {
-"fp": "99f2eaf913b4",
-"lastmod": "2026-12-06"
+"fp": "5df9dd8f07bb",
+"lastmod": "2026-12-18"
 },
 "etaireia/alphatrust-andromeda/": {
-"fp": "760a1bb1e340",
-"lastmod": "2026-12-06"
+"fp": "5af47a0bfed3",
+"lastmod": "2026-12-18"
 },
 "etaireia/alter-ego-media/": {
-"fp": "4a81dad48731",
-"lastmod": "2026-12-06"
+"fp": "c8832704e79a",
+"lastmod": "2026-12-18"
 },
 "etaireia/alumil/": {
-"fp": "00cbf69a0284",
-"lastmod": "2026-12-06"
+"fp": "19293b162815",
+"lastmod": "2026-12-18"
 },
 "etaireia/as-company/": {
-"fp": "6449fec0bbdb",
-"lastmod": "2026-12-06"
+"fp": "da1cdbfffb81",
+"lastmod": "2026-12-18"
 },
 "etaireia/attica-group/": {
-"fp": "f58df19671d2",
-"lastmod": "2026-12-06"
+"fp": "498bed377d90",
+"lastmod": "2026-12-18"
 },
 "etaireia/attica-media-group/": {
-"fp": "8bc856cda826",
-"lastmod": "2026-12-06"
+"fp": "eab2b8fa85a6",
+"lastmod": "2026-12-18"
 },
 "etaireia/attica-polykatastimata/": {
-"fp": "b02aa0679506",
-"lastmod": "2026-12-06"
+"fp": "9ecc46cfe36c",
+"lastmod": "2026-12-18"
 },
 "etaireia/austriacard/": {
-"fp": "8323ca922295",
-"lastmod": "2026-12-06"
+"fp": "a0ba7d1e0753",
+"lastmod": "2026-12-18"
 },
 "etaireia/autohellas/": {
-"fp": "2280284ab6b2",
-"lastmod": "2026-12-06"
+"fp": "d135ab677bb8",
+"lastmod": "2026-12-18"
 },
 "etaireia/avax-group/": {
-"fp": "f0285f3b7466",
-"lastmod": "2026-12-06"
+"fp": "96d83207f971",
+"lastmod": "2026-12-18"
 },
 "etaireia/ave/": {
-"fp": "940c95492e1f",
-"lastmod": "2026-12-06"
+"fp": "fc8be37c7395",
+"lastmod": "2026-12-18"
 },
 "etaireia/ballys-intralot/": {
-"fp": "14bc3f899735",
-"lastmod": "2026-12-08"
+"fp": "a2097738242c",
+"lastmod": "2026-12-18"
 },
 "etaireia/biokarpet/": {
-"fp": "bd44f9ed0f55",
-"lastmod": "2026-12-08"
+"fp": "5977d5f1452a",
+"lastmod": "2026-12-18"
 },
 "etaireia/briq-properties/": {
-"fp": "40e83a7ab637",
-"lastmod": "2026-12-06"
+"fp": "3de953bbc0a9",
+"lastmod": "2026-12-18"
 },
 "etaireia/capital-maritime-finance/": {
-"fp": "707f4a3c8ac6",
-"lastmod": "2026-12-06"
+"fp": "ce15a128a40c",
+"lastmod": "2026-12-18"
 },
 "etaireia/cenergy-holdings/": {
-"fp": "6042651397fb",
-"lastmod": "2026-12-06"
+"fp": "8252d3cf4ddf",
+"lastmod": "2026-12-18"
 },
 "etaireia/centric/": {
-"fp": "ff8bcf0971cb",
-"lastmod": "2026-12-06"
+"fp": "a055acfeacf9",
+"lastmod": "2026-12-18"
 },
 "etaireia/chaidemenos/": {
-"fp": "924ace5c9bd4",
-"lastmod": "2026-12-06"
+"fp": "ab03f60d74f7",
+"lastmod": "2026-12-18"
 },
 "etaireia/cnl-capital/": {
-"fp": "fdaade408da8",
-"lastmod": "2026-12-06"
+"fp": "b966828ff935",
+"lastmod": "2026-12-18"
 },
 "etaireia/coca-cola/": {
-"fp": "3efc60f79218",
-"lastmod": "2026-12-08"
+"fp": "dfdb662ef815",
+"lastmod": "2026-12-18"
 },
 "etaireia/cpi/": {
-"fp": "a89834955662",
-"lastmod": "2026-12-06"
+"fp": "99e2ffd1e8b6",
+"lastmod": "2026-12-18"
 },
 "etaireia/crediabank/": {
-"fp": "f1c564f0d172",
-"lastmod": "2026-12-06"
+"fp": "32fda3e45bd2",
+"lastmod": "2026-12-18"
 },
 "etaireia/daios-plastics/": {
-"fp": "ea0698a5996b",
-"lastmod": "2026-12-06"
+"fp": "650907bbf801",
+"lastmod": "2026-12-18"
 },
 "etaireia/dei/": {
-"fp": "fe0055edf008",
-"lastmod": "2026-12-06"
+"fp": "41bb2ed80836",
+"lastmod": "2026-12-18"
 },
 "etaireia/diethnis-aerolimenas-athinon/": {
-"fp": "aa9daf8516dd",
-"lastmod": "2026-12-06"
+"fp": "92d5dccc73e1",
+"lastmod": "2026-12-18"
 },
 "etaireia/dimand/": {
-"fp": "258980fe4c46",
-"lastmod": "2026-12-06"
+"fp": "1722a065cce8",
+"lastmod": "2026-12-18"
 },
 "etaireia/dimokritos/": {
-"fp": "e09512f6066c",
-"lastmod": "2026-12-08"
+"fp": "6372f31809db",
+"lastmod": "2026-12-18"
 },
 "etaireia/domiki-kritis/": {
-"fp": "c69976595689",
-"lastmod": "2026-12-06"
+"fp": "38d1df952ce7",
+"lastmod": "2026-12-18"
 },
 "etaireia/doppler/": {
-"fp": "8c91e9653374",
-"lastmod": "2026-12-06"
+"fp": "b7d9a92d8050",
+"lastmod": "2026-12-18"
 },
 "etaireia/dotsoft/": {
-"fp": "dc37942a8869",
-"lastmod": "2026-12-06"
+"fp": "b285debdc31a",
+"lastmod": "2026-12-18"
 },
 "etaireia/dromeas/": {
-"fp": "2255aac043ba",
-"lastmod": "2026-12-08"
+"fp": "105425c51dbb",
+"lastmod": "2026-12-18"
 },
 "etaireia/eins/": {
-"fp": "e0e166d799fe",
-"lastmod": "2026-12-06"
+"fp": "3f2cb0e4d0a9",
+"lastmod": "2026-12-18"
 },
 "etaireia/ekter/": {
-"fp": "213aa1a9612c",
-"lastmod": "2026-12-06"
+"fp": "2837dade1a36",
+"lastmod": "2026-12-18"
 },
 "etaireia/el-d-mouzakis/": {
-"fp": "5ef6d23b83a0",
-"lastmod": "2026-12-06"
+"fp": "77018d49586e",
+"lastmod": "2026-12-18"
 },
 "etaireia/elastron/": {
-"fp": "e6d7c4d9ed42",
-"lastmod": "2026-12-06"
+"fp": "ca9a7bc8b483",
+"lastmod": "2026-12-18"
 },
 "etaireia/elin/": {
-"fp": "4290b395882c",
-"lastmod": "2026-12-06"
+"fp": "19da51536ae7",
+"lastmod": "2026-12-18"
 },
 "etaireia/ellaktor/": {
-"fp": "6503998e45f9",
-"lastmod": "2026-12-06"
+"fp": "7c19fc6aa720",
+"lastmod": "2026-12-18"
 },
 "etaireia/elton-group/": {
-"fp": "4f5fbd84e404",
-"lastmod": "2026-12-06"
+"fp": "dccda850debf",
+"lastmod": "2026-12-18"
 },
 "etaireia/elvalhalcor/": {
-"fp": "bd4f5db9d921",
-"lastmod": "2026-12-06"
+"fp": "1e122ec39f29",
+"lastmod": "2026-12-18"
 },
 "etaireia/elve/": {
-"fp": "9826aea9f2a3",
-"lastmod": "2026-12-08"
+"fp": "66f7138cf538",
+"lastmod": "2026-12-18"
 },
 "etaireia/ethniki-trapeza-tis-ellados/": {
-"fp": "0a44cb02996c",
-"lastmod": "2026-12-06"
+"fp": "7e9a5c01594d",
+"lastmod": "2026-12-18"
 },
 "etaireia/eurobank/": {
-"fp": "1924af26779f",
-"lastmod": "2026-12-15"
+"fp": "29b4f4919acd",
+"lastmod": "2026-12-18"
 },
 "etaireia/euronext-athens/": {
-"fp": "f6e4d305cf03",
-"lastmod": "2026-12-06"
+"fp": "638407a5d11d",
+"lastmod": "2026-12-18"
 },
 "etaireia/euroxx-securities/": {
-"fp": "777b6d24d2f9",
-"lastmod": "2026-12-06"
+"fp": "ea0726a6d9b7",
+"lastmod": "2026-12-18"
 },
 "etaireia/evath/": {
-"fp": "7a7a69a89072",
-"lastmod": "2026-12-06"
+"fp": "73b67a668c85",
+"lastmod": "2026-12-18"
 },
 "etaireia/evdap/": {
-"fp": "b81b196e41cf",
-"lastmod": "2026-12-06"
+"fp": "90393c03ff1c",
+"lastmod": "2026-12-18"
 },
 "etaireia/evrofarma/": {
-"fp": "c1daba3418fe",
-"lastmod": "2026-12-08"
+"fp": "bcb0a76fbc35",
+"lastmod": "2026-12-18"
 },
 "etaireia/evropi-holdings/": {
-"fp": "768712178cd9",
-"lastmod": "2026-12-06"
+"fp": "b14cccc72316",
+"lastmod": "2026-12-18"
 },
 "etaireia/fais-group/": {
-"fp": "6dcbfd1c6f47",
-"lastmod": "2026-12-06"
+"fp": "4473fd05ca4e",
+"lastmod": "2026-12-18"
 },
 "etaireia/fdl-group/": {
-"fp": "3ab7bbbed8df",
-"lastmod": "2026-12-06"
+"fp": "d0f38a235131",
+"lastmod": "2026-12-18"
 },
 "etaireia/filippos-nakas/": {
-"fp": "b136601be1c5",
-"lastmod": "2026-12-06"
+"fp": "d6e11f5a8d6c",
+"lastmod": "2026-12-18"
 },
 "etaireia/flexopack/": {
-"fp": "51e76d7300a9",
-"lastmod": "2026-12-06"
+"fp": "0a6e4cbf3365",
+"lastmod": "2026-12-18"
 },
 "etaireia/fourlis-group/": {
-"fp": "85fa156837f2",
-"lastmod": "2026-12-06"
+"fp": "20f93f5a8086",
+"lastmod": "2026-12-18"
 },
 "etaireia/frigoglass-saic/": {
-"fp": "3463f188fc7b",
-"lastmod": "2026-12-06"
+"fp": "535ac645c881",
+"lastmod": "2026-12-18"
 },
 "etaireia/gek-terna/": {
-"fp": "032782039a9d",
-"lastmod": "2026-12-06"
+"fp": "f6879f6412b3",
+"lastmod": "2026-12-18"
 },
 "etaireia/geniki-emporiou-viomichanias/": {
-"fp": "22770c32d7c8",
-"lastmod": "2026-12-06"
+"fp": "50996ebb0627",
+"lastmod": "2026-12-18"
 },
 "etaireia/heleniq-energy/": {
-"fp": "7a76f7f05b95",
-"lastmod": "2026-12-06"
+"fp": "35bf23c18d6e",
+"lastmod": "2026-12-18"
 },
 "etaireia/ideal-holdings/": {
-"fp": "af3562e8b8e1",
-"lastmod": "2026-12-06"
+"fp": "13de6e421aab",
+"lastmod": "2026-12-18"
 },
 "etaireia/iktinos-ellas/": {
-"fp": "ae9a4bf16205",
-"lastmod": "2026-12-06"
+"fp": "f20624e62d78",
+"lastmod": "2026-12-18"
 },
 "etaireia/ilyda/": {
-"fp": "9117f34d9794",
-"lastmod": "2026-12-06"
+"fp": "69692942a97b",
+"lastmod": "2026-12-18"
 },
 "etaireia/interlife-asfalistiki/": {
-"fp": "20077c9cc50b",
-"lastmod": "2026-12-06"
+"fp": "bc4299f1b042",
+"lastmod": "2026-12-18"
 },
 "etaireia/intertech/": {
-"fp": "058d3b82fc16",
-"lastmod": "2026-12-06"
+"fp": "5a0eb7930eb0",
+"lastmod": "2026-12-18"
 },
 "etaireia/interwood-xylemporia/": {
-"fp": "9acb642ddd91",
-"lastmod": "2026-12-06"
+"fp": "f8d35be57a4d",
+"lastmod": "2026-12-18"
 },
 "etaireia/intracom-holdings/": {
-"fp": "2f34cb9255c5",
-"lastmod": "2026-12-06"
+"fp": "0bfedb697ad2",
+"lastmod": "2026-12-18"
 },
 "etaireia/jumbo/": {
-"fp": "827b5159fbb2",
-"lastmod": "2026-12-06"
+"fp": "846a8a31a321",
+"lastmod": "2026-12-18"
 },
 "etaireia/kapnoviomichania-karelia/": {
-"fp": "461b1e2386f7",
-"lastmod": "2026-12-08"
+"fp": "bb1c23b63c28",
+"lastmod": "2026-12-18"
 },
 "etaireia/kekrops/": {
-"fp": "ef99f9523682",
-"lastmod": "2026-12-06"
+"fp": "a1ffdcf4f29c",
+"lastmod": "2026-12-18"
 },
 "etaireia/klostoufantourgia-navpaktou/": {
-"fp": "5441699a0f63",
-"lastmod": "2026-12-08"
+"fp": "2c295fcd523c",
+"lastmod": "2026-12-18"
 },
 "etaireia/kri-kri/": {
-"fp": "ef35c18e5bec",
-"lastmod": "2026-12-08"
+"fp": "c22bd0a5efab",
+"lastmod": "2026-12-18"
 },
 "etaireia/lamda-development/": {
-"fp": "df4ad771f290",
-"lastmod": "2026-12-06"
+"fp": "964136784983",
+"lastmod": "2026-12-18"
 },
 "etaireia/lampsa/": {
-"fp": "d45d41a7217b",
-"lastmod": "2026-12-08"
+"fp": "33848340c1e8",
+"lastmod": "2026-12-18"
 },
 "etaireia/lanakam/": {
-"fp": "840ba7b43a41",
-"lastmod": "2026-12-08"
+"fp": "a64400dcb2dc",
+"lastmod": "2026-12-18"
 },
 "etaireia/lavipharm/": {
-"fp": "f321261bf2e2",
-"lastmod": "2026-12-06"
+"fp": "af819a0499a4",
+"lastmod": "2026-12-18"
 },
 "etaireia/leventeris/": {
-"fp": "6eef35722f44",
-"lastmod": "2026-12-06"
+"fp": "3f2f23034d86",
+"lastmod": "2026-12-18"
 },
 "etaireia/logismos/": {
-"fp": "5f77aaac6605",
-"lastmod": "2026-12-06"
+"fp": "f60c250a3226",
+"lastmod": "2026-12-18"
 },
 "etaireia/loulis-food-ingredients/": {
-"fp": "e89709ddd356",
-"lastmod": "2026-12-08"
+"fp": "9cf8d187dba2",
+"lastmod": "2026-12-18"
 },
 "etaireia/marfin-investment-group/": {
-"fp": "6e2c6596238e",
-"lastmod": "2026-12-06"
+"fp": "64e51e40bfe5",
+"lastmod": "2026-12-18"
 },
 "etaireia/mathios-refractories/": {
-"fp": "822a284a8b51",
-"lastmod": "2026-12-06"
+"fp": "52e2b7433aab",
+"lastmod": "2026-12-18"
 },
 "etaireia/medicon-hellas/": {
-"fp": "4cc9c483b2d7",
-"lastmod": "2026-12-06"
+"fp": "8d7ab8947feb",
+"lastmod": "2026-12-18"
 },
 "etaireia/mediterra/": {
-"fp": "dbc1b15616b3",
-"lastmod": "2026-12-08"
+"fp": "64d1eef8970e",
+"lastmod": "2026-12-18"
 },
 "etaireia/metka/": {
-"fp": "93d17d5519e5",
-"lastmod": "2026-12-06"
+"fp": "9f008c7a0623",
+"lastmod": "2026-12-18"
 },
 "etaireia/metlen-energy-metals/": {
-"fp": "859b3a94d377",
-"lastmod": "2026-12-06"
+"fp": "35d2e3104932",
+"lastmod": "2026-12-18"
 },
 "etaireia/mevaco/": {
-"fp": "d33de2ac93f0",
-"lastmod": "2026-12-06"
+"fp": "6cef1a9c101d",
+"lastmod": "2026-12-18"
 },
 "etaireia/minerva/": {
-"fp": "8081ee49447c",
-"lastmod": "2026-12-08"
+"fp": "3750b694051b",
+"lastmod": "2026-12-18"
 },
 "etaireia/motodynamiki/": {
-"fp": "1474a72c0494",
-"lastmod": "2026-12-06"
+"fp": "9b3f320de2c8",
+"lastmod": "2026-12-18"
 },
 "etaireia/motor-oil/": {
-"fp": "99a0a4178fbf",
-"lastmod": "2026-12-06"
+"fp": "296268474687",
+"lastmod": "2026-12-18"
 },
 "etaireia/mple-kedros/": {
-"fp": "563273985b4e",
-"lastmod": "2026-12-15"
+"fp": "ef521bfd2819",
+"lastmod": "2026-12-18"
 },
 "etaireia/noval-property/": {
-"fp": "a429d62594ee",
-"lastmod": "2026-12-06"
+"fp": "89e0cece8742",
+"lastmod": "2026-12-18"
 },
 "etaireia/omilos-aktor/": {
-"fp": "fc974d93c7d9",
-"lastmod": "2026-12-06"
+"fp": "1752551ea18e",
+"lastmod": "2026-12-18"
 },
 "etaireia/omilos-iatrikou-athinon/": {
-"fp": "0cba8b020f2d",
-"lastmod": "2026-12-08"
+"fp": "a5b6599cf1ec",
+"lastmod": "2026-12-18"
 },
 "etaireia/omilos-plastika-thrakis/": {
-"fp": "4bdc152738b6",
-"lastmod": "2026-12-06"
+"fp": "242ae5063df2",
+"lastmod": "2026-12-18"
 },
 "etaireia/onyx-touristiki/": {
-"fp": "b42b5c8038ed",
-"lastmod": "2026-12-08"
+"fp": "57c1aab8dff1",
+"lastmod": "2026-12-18"
 },
 "etaireia/optima-bank/": {
-"fp": "926f83ba550a",
-"lastmod": "2026-12-06"
+"fp": "ace346c60f7e",
+"lastmod": "2026-12-18"
 },
 "etaireia/optronics-technologies/": {
-"fp": "fde427690661",
-"lastmod": "2026-12-06"
+"fp": "f83637ccd6a7",
+"lastmod": "2026-12-18"
 },
 "etaireia/organismos-limenos-peiraios/": {
-"fp": "0249eb6119a8",
-"lastmod": "2026-12-06"
+"fp": "506d219f598a",
+"lastmod": "2026-12-18"
 },
 "etaireia/organismos-limenos-thessalonikis/": {
-"fp": "7fea47f740d3",
-"lastmod": "2026-12-06"
+"fp": "c22ed17cb232",
+"lastmod": "2026-12-18"
 },
 "etaireia/organismos-tilepikoinonion-ellados/": {
-"fp": "db451f5e645f",
-"lastmod": "2026-12-06"
+"fp": "eb60053da2ef",
+"lastmod": "2026-12-18"
 },
 "etaireia/orilina-properties/": {
-"fp": "689947600574",
-"lastmod": "2026-12-06"
+"fp": "e7810c46ab54",
+"lastmod": "2026-12-18"
 },
 "etaireia/pairis/": {
-"fp": "45f56a155b69",
-"lastmod": "2026-12-06"
+"fp": "92829121dff3",
+"lastmod": "2026-12-18"
 },
 "etaireia/papoutsanis/": {
-"fp": "ee3e3f00da64",
-"lastmod": "2026-12-08"
+"fp": "77cae4eaaaf2",
+"lastmod": "2026-12-18"
 },
 "etaireia/performance-technologies/": {
-"fp": "c42198cbbeb6",
-"lastmod": "2026-12-06"
+"fp": "98ad2a8cb7c0",
+"lastmod": "2026-12-18"
 },
 "etaireia/petros-petropoulos/": {
-"fp": "7717a740c8b8",
-"lastmod": "2026-12-06"
+"fp": "c19c4acd8784",
+"lastmod": "2026-12-18"
 },
 "etaireia/piraeus-bank/": {
-"fp": "4c5e308d6729",
-"lastmod": "2026-12-06"
+"fp": "6773c14d981e",
+"lastmod": "2026-12-18"
 },
 "etaireia/plastika-kritis/": {
-"fp": "741f44ae2edf",
-"lastmod": "2026-12-06"
+"fp": "0360b36337f6",
+"lastmod": "2026-12-18"
 },
 "etaireia/premia-properties/": {
-"fp": "6d9ba1396e44",
-"lastmod": "2026-12-06"
+"fp": "975670e71cd1",
+"lastmod": "2026-12-18"
 },
 "etaireia/prodea-investments/": {
-"fp": "a020e951b022",
-"lastmod": "2026-12-16"
+"fp": "860082eef898",
+"lastmod": "2026-12-18"
 },
 "etaireia/profil-tzirakian/": {
-"fp": "fe13d337cd81",
-"lastmod": "2026-12-06"
+"fp": "ad6165ba0402",
+"lastmod": "2026-12-18"
 },
 "etaireia/profile-software/": {
-"fp": "c5436f78dcda",
-"lastmod": "2026-12-06"
+"fp": "a9f710213e6c",
+"lastmod": "2026-12-18"
 },
 "etaireia/proodeftiki/": {
-"fp": "bef67b3fab7f",
-"lastmod": "2026-12-06"
+"fp": "5d6c454160f4",
+"lastmod": "2026-12-18"
 },
 "etaireia/qnr/": {
-"fp": "0dac1e82ef22",
-"lastmod": "2026-12-06"
+"fp": "6a9a3f256580",
+"lastmod": "2026-12-18"
 },
 "etaireia/qualco-group/": {
-"fp": "ec3195fda31a",
-"lastmod": "2026-12-06"
+"fp": "c17e4887761c",
+"lastmod": "2026-12-18"
 },
 "etaireia/quest-holdings/": {
-"fp": "5b8337a42fda",
-"lastmod": "2026-12-06"
+"fp": "83fd6dc71b9a",
+"lastmod": "2026-12-18"
 },
 "etaireia/real-consulting/": {
-"fp": "fc8585ab953f",
-"lastmod": "2026-12-06"
+"fp": "1e489eb88fe6",
+"lastmod": "2026-12-18"
 },
 "etaireia/revoil/": {
-"fp": "2072e908f28a",
-"lastmod": "2026-12-06"
+"fp": "21698e3d5429",
+"lastmod": "2026-12-18"
 },
 "etaireia/safe-bulkers/": {
-"fp": "3ca0106970e7",
-"lastmod": "2026-12-06"
+"fp": "b35c74dea9b0",
+"lastmod": "2026-12-18"
 },
 "etaireia/sarantis/": {
-"fp": "c0440ff3f4d7",
-"lastmod": "2026-12-08"
+"fp": "ed875aa3b4e5",
+"lastmod": "2026-12-18"
 },
 "etaireia/sarantopoulos/": {
-"fp": "d572d6f45f06",
-"lastmod": "2026-12-08"
+"fp": "adc6752f335a",
+"lastmod": "2026-12-18"
 },
 "etaireia/sidma/": {
-"fp": "2ad9ebd3253a",
-"lastmod": "2026-12-06"
+"fp": "ac31caa3c775",
+"lastmod": "2026-12-18"
 },
 "etaireia/softweb/": {
-"fp": "7b469167ff06",
-"lastmod": "2026-12-12"
+"fp": "f6a5408702ab",
+"lastmod": "2026-12-18"
 },
 "etaireia/space-hellas/": {
-"fp": "869d4b02bf25",
-"lastmod": "2026-12-06"
+"fp": "32c8d6babd79",
+"lastmod": "2026-12-18"
 },
 "etaireia/star-bulk-carriers/": {
-"fp": "0179ee1eb769",
-"lastmod": "2026-12-06"
+"fp": "25b5bed428d9",
+"lastmod": "2026-12-18"
 },
 "etaireia/techniki-olympiaki/": {
-"fp": "e774f9156ad1",
-"lastmod": "2026-12-06"
+"fp": "468545ae01bb",
+"lastmod": "2026-12-18"
 },
 "etaireia/terna-energeiaki/": {
-"fp": "62fcf9c53130",
-"lastmod": "2026-12-06"
+"fp": "ccb2441ba22d",
+"lastmod": "2026-12-18"
 },
 "etaireia/titan/": {
-"fp": "1a9d4d3b817c",
-"lastmod": "2026-12-06"
+"fp": "f69a6441e756",
+"lastmod": "2026-12-18"
 },
 "etaireia/trade-estates/": {
-"fp": "2c043edff17e",
-"lastmod": "2026-12-17"
+"fp": "0ca9f947ebe1",
+"lastmod": "2026-12-18"
 },
 "etaireia/trastor/": {
-"fp": "66fff8b92563",
-"lastmod": "2026-12-06"
+"fp": "2575b79c58d2",
+"lastmod": "2026-12-18"
 },
 "etaireia/tria-alfa/": {
-"fp": "986a7ad9c34c",
-"lastmod": "2026-12-08"
+"fp": "9bc81f77d758",
+"lastmod": "2026-12-18"
 },
 "etaireia/unibios/": {
-"fp": "3099bdc5a711",
-"lastmod": "2026-12-12"
+"fp": "9d92cf65d429",
+"lastmod": "2026-12-18"
 },
 "etaireia/verallis/": {
-"fp": "dbd13d0586e9",
-"lastmod": "2026-12-06"
+"fp": "6c84523cc0da",
+"lastmod": "2026-12-18"
 },
 "etaireia/vidavo/": {
-"fp": "054414eb7e44",
-"lastmod": "2026-12-06"
+"fp": "53eb7f576e20",
+"lastmod": "2026-12-18"
 },
 "etaireia/viohalco/": {
-"fp": "5ab0fc4149f6",
-"lastmod": "2026-12-06"
+"fp": "1b7ed0072b68",
+"lastmod": "2026-12-18"
 },
 "etaireia/vioter/": {
-"fp": "93233377c5d8",
-"lastmod": "2026-12-06"
+"fp": "b41c96e5f258",
+"lastmod": "2026-12-18"
 },
 "etaireia/vogyatzoglou-systems/": {
-"fp": "5ddb0d4287de",
-"lastmod": "2026-12-06"
+"fp": "2626bad81ee0",
+"lastmod": "2026-12-18"
 },
 "etaireia/y-knot-invest/": {
-"fp": "746c8857800d",
-"lastmod": "2026-12-08"
+"fp": "bb392ec0a6bd",
+"lastmod": "2026-12-18"
 },
 "index-reviews/": {
-"fp": "4acedd45c927",
-"lastmod": "2026-12-17"
+"fp": "a39b5b61b87a",
+"lastmod": "2026-12-18"
 },
 "katataxeis/ev-ebitda/": {
-"fp": "bf1cc9d67866",
-"lastmod": "2026-12-08"
+"fp": "6f125b11e2dd",
+"lastmod": "2026-12-18"
 },
 "katataxeis/katharos-daneismos-ebitda/": {
-"fp": "3989353bd439",
-"lastmod": "2026-12-08"
+"fp": "5dccff4b9b74",
+"lastmod": "2026-12-18"
 },
 "katataxeis/merismatiki-apodosi/": {
-"fp": "b75d592aecc1",
-"lastmod": "2026-12-08"
+"fp": "e18a5ed4446a",
+"lastmod": "2026-12-18"
 },
 "katataxeis/p-bv/": {
-"fp": "bcc061587118",
-"lastmod": "2026-12-08"
+"fp": "60fc79cd59ce",
+"lastmod": "2026-12-18"
 },
 "katataxeis/p-e/": {
-"fp": "2c1fb450650c",
-"lastmod": "2026-12-08"
+"fp": "0e102f4c283a",
+"lastmod": "2026-12-18"
 },
 "katataxeis/roe/": {
-"fp": "a312541be8cc",
-"lastmod": "2026-12-08"
+"fp": "8489878ea2b0",
+"lastmod": "2026-12-18"
 },
 "klados/akinita/": {
-"fp": "eb2448defbc1",
-"lastmod": "2026-12-11"
+"fp": "b92a952f91f2",
+"lastmod": "2026-12-18"
 },
 "klados/chrimatooikonomika/": {
-"fp": "a4a3b24c3788",
-"lastmod": "2026-12-11"
+"fp": "3fdf494abc45",
+"lastmod": "2026-12-18"
 },
 "klados/emporio-dianomi/": {
-"fp": "4f5fdb81f119",
-"lastmod": "2026-12-11"
+"fp": "8f82c94af341",
+"lastmod": "2026-12-18"
 },
 "klados/energeia-koinis-ofeleias/": {
-"fp": "86b5bf8179d5",
-"lastmod": "2026-12-11"
+"fp": "4ba1354f7e67",
+"lastmod": "2026-12-18"
 },
 "klados/holding/": {
-"fp": "77c531275dac",
-"lastmod": "2026-12-11"
+"fp": "96b4579f35c6",
+"lastmod": "2026-12-18"
 },
 "klados/katanalotika-agatha/": {
-"fp": "1d86dd9920d1",
-"lastmod": "2026-12-11"
+"fp": "f6f2c64b71dc",
+"lastmod": "2026-12-18"
 },
 "klados/kataskeves-ypodomes-metafores/": {
-"fp": "86000f0dd6c2",
-"lastmod": "2026-12-11"
+"fp": "ce1822da8493",
+"lastmod": "2026-12-18"
 },
 "klados/navtilia/": {
-"fp": "436cbd4592cb",
-"lastmod": "2026-12-11"
+"fp": "47064e07d495",
+"lastmod": "2026-12-18"
 },
 "klados/technologia-mme-tilepikoinonies/": {
-"fp": "e64827b2b8dd",
-"lastmod": "2026-12-11"
+"fp": "84da3f17daea",
+"lastmod": "2026-12-18"
 },
 "klados/trapezes/": {
-"fp": "ff800251e3ff",
-"lastmod": "2026-12-11"
+"fp": "50a9d9ce900b",
+"lastmod": "2026-12-18"
 },
 "klados/viomichania-vasika-ylika/": {
-"fp": "36628b10ed76",
-"lastmod": "2026-12-11"
+"fp": "18bbce24ab1f",
+"lastmod": "2026-12-18"
 },
 "market-events/": {
-"fp": "dcba7e5dd83d",
-"lastmod": "2026-12-17"
+"fp": "75273e29bd2d",
+"lastmod": "2026-12-18"
 },
 "methodology/": {
 "fp": "53de171f9590",
 "lastmod": "2026-11-30"
 },
 "sectors/": {
-"fp": "3e59623f9a45",
-"lastmod": "2026-12-17"
+"fp": "44390910136c",
+"lastmod": "2026-12-18"
 },
 "short-positions/": {
-"fp": "1be9590f7b27",
-"lastmod": "2026-12-17"
+"fp": "a75749a01fcd",
+"lastmod": "2026-12-18"
 },
 "terms/": {
 "fp": "2e21c5c1c57f",

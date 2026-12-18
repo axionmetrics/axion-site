@@ -345,3 +345,6 @@ body.am-nofeed #am-nav{background:linear-gradient(#12303f 0 var(--b1),#fff var(-
 .langflags button,.am-mail{position:relative}
 .langflags button::after{content:"";position:absolute;inset:-9px -3px}
 .am-mail::after{content:"";position:absolute;inset:-6px}
+/* §269 — επικεφαλίδες σελίδων: .am-off = εκτός σελίδας · .am-vh = οπτικά κρυφό, διαθέσιμο σε Google/αναγνώστες οθόνης */
+.am-off{display:none!important}
+.am-vh{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
