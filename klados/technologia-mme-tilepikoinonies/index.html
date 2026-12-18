@@ -218,8 +218,9 @@
     </div>
   </section>
 
- <div class="controls">
-  <div class="picker" id="picker"></div>
+ <!-- §272 — κλάδος σε «χάπι» με μενού (κοινό σύστημα επιλογών) -->
+ <div class="am-fbar">
+  <label class="am-fp"><i data-i18n="sm.sectorlbl">Κλάδος</i><b class="v"></b><select id="picker" onchange="pick(this.value)"></select></label>
  </div>
 
  <!-- §269: το μπλε block του κλάδου ανάμεσα στην επιλογή κλάδου και την επιλογή δεικτών -->
@@ -228,7 +229,7 @@
   <div class="tiles" id="tiles"></div>
  </div>
 
- <div class="cl-metbar"><div class="cl-metpick" id="clMet"></div></div>
+ <div class="am-fbar"><span class="am-tg" id="clMet"></span></div>
  <div class="cl-cap" id="clCap" hidden></div>
  <div class="cl-tablewrap"><table class="cl-table"><thead id="clHead"></thead><tbody id="clBody"></tbody></table></div>
 
@@ -251,6 +252,7 @@
 
 <script>
 AX_I18N.add({
+ 'sm.sectorlbl':{el:'Κλάδος', en:'Sector'},
  'sm.ebfoot':{el:'<span style="color:var(--mid)">ⓘ</span> Οι δείκτες που βασίζονται στο EBITDA (<b>EV/EBITDA</b>, <b>καθαρός δανεισμός/EBITDA</b>) χρησιμοποιούν πάντα τον <b>υπολογισμό Axion</b> — τον ίδιο τύπο για όλες τις εισηγμένες — ώστε η σύγκριση να είναι ομοιογενής. Το EBITDA όπως το <b>δημοσιεύει η ίδια η εταιρεία</b> εμφανίζεται στη <b>σελίδα της εταιρείας</b>.', en:'<span style="color:var(--mid)">ⓘ</span> EBITDA-based metrics (<b>EV/EBITDA</b>, <b>net debt/EBITDA</b>) always use the <b>Axion calculation</b> — the same formula for every listed company — so the comparison is like-for-like. EBITDA <b>as published by the company itself</b> is shown on its <b>company page</b>.'},
  'sm.title':{el:'Σελίδα κλάδου — Axion Metrics', en:'Sector page — Axion Metrics'},
  'sm.h1':{el:'Σελίδα κλάδου', en:'Sector page'},
@@ -331,8 +333,7 @@ function clRank(m,rows,v){
 function clRenderMet(){
  document.getElementById('clMet').innerHTML=CL_MET.map(m=>{
   const on=clSel.includes(m.k);
-  return `<span class="cl-mchip ${on?'on':''}" onclick="clToggle('${m.k}')">`+
-    (on?`${metL(m.k)} <span class="mx">×</span>`:`<span class="mplus">+</span> ${metL(m.k)}`)+`</span>`;
+  return `<button type="button" class="${on?'on':''}" aria-pressed="${on}" onclick="clToggle('${m.k}')">${metL(m.k)}</button>`;
  }).join('');
 }
 function clToggle(k){
@@ -361,7 +362,7 @@ const rowsOf=()=>DATA.filter(r=>r.s===sector && r.calculated!==false);
 
 function picker(){
  document.getElementById('picker').innerHTML=SECTORS.map(s=>
-  `<span class="chip ${s===sector?'on':''}" onclick="pick('${s}')">${SEC(s)}</span>`).join('');
+  `<option value="${s}"${s===sector?' selected':''}>${SEC(s)}</option>`).join('');
 }
 function pick(s){sector=s;render();}
 

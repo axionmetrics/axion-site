@@ -123,14 +123,13 @@
     </div>
   </section>
 
- <div class="resbar">
-  <select class="sortsel" id="sort" onchange="render()">
+ <!-- §272 — ταξινόμηση σε «χάπι» με μενού (κοινό σύστημα επιλογών) -->
+ <div class="am-fbar"><span class="am-ml"></span><label class="am-fp"><i data-i18n="sectors.sortlbl">Ταξινόμηση</i><b class="v"></b><select id="sort" onchange="render()">
    <option value="n" data-i18n="sectors.sort.n">Πλήθος εταιρειών</option>
    <option value="name" data-i18n="sectors.sort.name">Αλφαβητικά</option>
    <option value="mcap" data-i18n="sectors.sort.mcap">Κεφαλαιοποίηση</option>
    <option value="cagr" data-i18n="sectors.sort.cagr">Ανάπτυξη τζίρου</option>
-   </select>
- </div>
+   </select></label></div>
 
  <div class="grid" id="grid"><div class="card">
   <div class="chdr">
@@ -271,6 +270,7 @@
 
 <script>
 AX_I18N.add({
+ 'sectors.sortlbl':{el:'Ταξινόμηση', en:'Sort'},
  'sectors.title':{el:'Ευρετήριο κλάδων — Axion Metrics', en:'Sector index — Axion Metrics'},
  'sectors.h1':{el:'Ευρετήριο κλάδων', en:'Sector index'},
  'sectors.sort.n':{el:'Πλήθος εταιρειών', en:'By company count'},

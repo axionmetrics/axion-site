@@ -189,18 +189,22 @@
 <div id="am-nav"></div>
 <div class="wrap">
  <h1 class="am-vh" data-i18n="ix.h1">Αναθεωρήσεις δεικτών</h1><!-- §270: χωρίς μπλοκ τίτλου· το h1 μένει για Google/αναγνώστες οθόνης -->
- <div class="ix-flt">
-  <span class="ix-seg" id="ixSeg">
+ <!-- §272 — κοινό σύστημα επιλογών: δείκτης σε ενωμένα κουμπιά, έτος σε «χάπι» με μενού -->
+ <div class="am-fbar">
+  <span class="am-seg am-wide" id="ixSeg">
    <button class="on" data-ix="large" type="button">FTSE/Athex Large Cap</button>
    <button data-ix="mid" type="button">Mid Cap</button>
    <button data-ix="market" type="button" data-i18n="ix.market">Δείκτης Αγοράς</button>
   </span>
-  <span class="ix-seg" id="ixSeg2"></span><!-- §161: γεμίζει από το reviews.js· άδειο όταν δεν υπάρχουν άλλοι δείκτες -->
-  <select class="ix-yr" id="ixYr">
-   <option value="" data-i18n="ix.allyears">Όλα τα έτη</option>
-   <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option>
-   <option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option>
-  </select>
+  <span class="am-seg" id="ixSeg2"></span><!-- §161: γεμίζει από το reviews.js· άδειο όταν δεν υπάρχουν άλλοι δείκτες -->
+  <span class="am-ml"></span>
+  <label class="am-fp"><i data-i18n="ix.yearlbl">Έτος</i><b class="v"></b>
+  <select id="ixYr">
+    <option value="" data-i18n="ix.allyears">Όλα</option>
+    <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option>
+    <option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option>
+   </select>
+  </label>
  </div>
  <div class="ix-sum" id="ixSum"><div><b>8</b><span>αναθεωρήσεις από 2021</span></div><div><b class="g">8</b><span>Εισαγωγές</span></div><div><b class="r">8</b><span>Εξαγωγές</span></div><div><b>Ιούν 2026</b><span>τελευταία · ανακ. 26/05/2026</span></div></div>
  <div id="ixList"><table class="ix-tb"><thead><tr><th>Αναθεώρηση</th><th></th><th>▲ Εισαγωγές</th><th></th><th>▼ Εξαγωγές</th></tr></thead><tbody><tr><td class="p">Ιούν 2026<small>ανακ. 26/05/2026</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="CREDIA" data-n="CrediaBank" title="CrediaBank">CREDIA</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΣΑΡ" data-n="ΣΑΡΑΝΤΗΣ ΓΡ." title="ΣΑΡΑΝΤΗΣ ΓΡ.">ΣΑΡ</button></span></td></tr><tr><td class="p">Ιούν 2025<small>ανακ. 28/05/2025</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="BOCHGR" data-n="BANK OF CYPRUS" title="BANK OF CYPRUS">BOCHGR</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΕΛΛΑΚΤΩΡ" data-n="ΕΛΛΑΚΤΩΡ" title="ΕΛΛΑΚΤΩΡ">ΕΛΛΑΚΤΩΡ</button></span></td></tr><tr><td class="p">Δεκ 2024<small>ανακ. 20/11/2024</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="OPTIMA" data-n="ΤΡΑΠΕΖΑ OPTIMA BANK" title="ΤΡΑΠΕΖΑ OPTIMA BANK">OPTIMA</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΟΤΟΕΛ" data-n="AUTOHELLAS" title="AUTOHELLAS">ΟΤΟΕΛ</button></span></td></tr><tr><td class="p">Ιούν 2024<small>ανακ. 29/05/2024</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΔΑΑ" data-n="ΔΙΕΘΝΗΣ ΑΕΡΟΛΙΜΕΝΑΣ ΑΘΗΝΩΝ" title="ΔΙΕΘΝΗΣ ΑΕΡΟΛΙΜΕΝΑΣ ΑΘΗΝΩΝ">ΔΑΑ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΚΟΥΕΣ" data-n="QUEST ΣΥΜΜΕΤΟΧΩΝ" title="QUEST ΣΥΜΜΕΤΟΧΩΝ">ΚΟΥΕΣ</button></span></td></tr><tr><td class="p">Ιούν 2023<small>ανακ. 30/05/2023</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="CENER" data-n="CENERGY HOLDINGS" title="CENERGY HOLDINGS">CENER</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΟΛΠ" data-n="ΟΛΠ" title="ΟΛΠ">ΟΛΠ</button></span></td></tr><tr><td class="p">Δεκ 2022<small>ανακ. 24/11/2022</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΟΤΟΕΛ" data-n="AUTOHELLAS" title="AUTOHELLAS">ΟΤΟΕΛ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΑΔΜΗΕ" data-n="ΑΔΜΗΕ ΣΥΜΜΕΤΟΧΩΝ Α.Ε." title="ΑΔΜΗΕ ΣΥΜΜΕΤΟΧΩΝ Α.Ε.">ΑΔΜΗΕ</button></span></td></tr><tr><td class="p">Δεκ 2021<small>ανακ. 24/11/2021</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΚΟΥΕΣ" data-n="QUEST ΣΥΜΜΕΤΟΧΩΝ" title="QUEST ΣΥΜΜΕΤΟΧΩΝ">ΚΟΥΕΣ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΕΧΑΕ" data-n="ΕΛΛΗΝ. ΧΡΗΜΑΤΙΣΤΗΡΙΑ-Χ.Α." title="ΕΛΛΗΝ. ΧΡΗΜΑΤΙΣΤΗΡΙΑ-Χ.Α.">ΕΧΑΕ</button></span></td></tr><tr><td class="p">Ιούν 2021<small>ανακ. 26/05/2021</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΕΛΧΑ" data-n="ΕΛΒΑΛΧΑΛΚΟΡ" title="ΕΛΒΑΛΧΑΛΚΟΡ">ΕΛΧΑ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΦΡΛΚ" data-n="FOURLIS ΣΥΜΜΕΤΟΧΩΝ" title="FOURLIS ΣΥΜΜΕΤΟΧΩΝ">ΦΡΛΚ</button></span></td></tr></tbody></table></div>
@@ -210,7 +214,8 @@
 AX_I18N.add({
  'ix.title':{el:'Αναθεωρήσεις δεικτών — Axion Metrics', en:'Index reviews — Axion Metrics'},
  'ix.h1':{el:'Αναθεωρήσεις δεικτών', en:'Index reviews'},
- 'ix.allyears':{el:'Όλα τα έτη', en:'All years'},
+ 'ix.allyears':{el:'Όλα', en:'All'},
+ 'ix.yearlbl':{el:'Έτος', en:'Year'},
  'ix.empty':{el:'Καμία αναθεώρηση για την επιλογή.', en:'No review for this selection.'},
  'ix.additions':{el:'Εισαγωγές', en:'Additions'},
  'ix.removals':{el:'Εξαγωγές', en:'Removals'},

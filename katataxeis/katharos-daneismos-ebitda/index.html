@@ -39,7 +39,7 @@
  .mast .sub{font-size:12.5px;color:var(--muted);margin-top:5px}
 
  .controls{background:#f4f6f9;border:1px solid #e4e8f0;border-left:3px solid #5a6b85;border-radius:12px;padding:14px 16px;margin-top:14px}
- .basisrow{display:flex;align-items:center;gap:20px;margin:2px 0 12px;flex-wrap:wrap}
+ .basisrow{display:flex;align-items:center;gap:8px;margin:2px 0 0;flex-wrap:wrap}
  .basisrow .periodbar,.basisrow .crow{margin:0!important;padding:0!important;border:0!important;display:flex;align-items:center;gap:11px}
  .basisrow .sep{width:1px;align-self:stretch;background:var(--line);margin:3px 0}
  .crow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -179,28 +179,18 @@
   </div>
  <div id="basisblock" class="basis-block" hidden></div>
 
- <div class="basisrow"><div class="page-basis" id="ambasis-page"></div><div class="sep"></div><div class="crow"><span class="lbl" data-i18n="rk.period">Περίοδος</span><select id="periodSel" class="periodSel" onchange="setPeriod(this.value)"></select><span class="meta" id="perinfo" style="font-size:12px;color:var(--muted)"></span></div></div>
- <div class="controls">
-  <div class="picker" id="schips" style="display:flex;flex-wrap:wrap;gap:7px"></div>
- </div>
-
- <div class="controls">
-  <div class="crow">
-   <span class="lbl" data-i18n="rk.metric">Δείκτης</span>
-   <div id="mchips" style="display:flex;flex-wrap:wrap;gap:7px"></div>
-  </div>
-  <div class="crow">
-   <span class="lbl" data-i18n="rk.show">Εμφάνιση</span>
-   <div class="seg">
-    <button id="dTop" class="on" onclick="setDir('top')" data-i18n="rk.top">Κορυφαίες</button>
-    <button id="dBot" onclick="setDir('bottom')" data-i18n="rk.bottom">Χειρότερες</button>
-   </div>
-   <div class="seg" style="margin-left:6px">
-    <button class="nbtn on" onclick="setN(10)">10</button>
-    <button class="nbtn" onclick="setN(20)">20</button>
-    <button class="nbtn" onclick="setN(0)" data-i18n="rk.all">Όλες</button>
-   </div>
-  </div>
+ <div class="basisrow"><div class="page-basis" id="ambasis-page"></div><label class="am-fp" id="periodFp"><i data-i18n="rk.period">Περίοδος</i><b class="v"></b><select id="periodSel" onchange="setPeriod(this.value)"></select></label><span class="meta" id="perinfo" style="font-size:12px;color:var(--muted)"></span></div>
+ <!-- §272 — μία μπάρα: κλάδος (χάπι με μενού) · δείκτης · κορυφαίες/χειρότερες · πλήθος (ενωμένα κουμπιά) -->
+ <div class="am-fbar">
+  <label class="am-fp"><i data-i18n="rk.sector">Κλάδος</i><b class="v"></b><select id="schips" onchange="setScope(this.value||null)"></select></label>
+  <span class="am-seg am-wide" id="mchips"></span>
+  <span class="am-ml"></span>
+  <span class="am-seg">
+   <button type="button" id="dTop" class="on" onclick="setDir('top')" data-i18n="rk.top">Κορυφαίες</button><button type="button" id="dBot" onclick="setDir('bottom')" data-i18n="rk.bottom">Χειρότερες</button>
+  </span>
+  <span class="am-seg">
+   <button type="button" class="nbtn on" onclick="setN(10)">10</button><button type="button" class="nbtn" onclick="setN(20)">20</button><button type="button" class="nbtn" onclick="setN(0)" data-i18n="rk.all">Όλες</button>
+  </span>
  </div>
 
  <div class="resbar"><h2 id="rtitle"></h2><span class="meta" id="rmeta"></span></div>
@@ -228,6 +218,7 @@ AX_I18N.add({
  'rk.glancesub':{el:'Top-5 ανά δείκτη στην τρέχουσα εμβέλεια · κλικ σε κάρτα για πλήρη κατάταξη.', en:'Top-5 per ratio in the current scope · click a card for the full ranking.'},
  'rk.allmarket':{el:'Όλη η αγορά', en:'Entire market'},
  'rk.period':{el:'Περίοδος', en:'Period'},
+ 'rk.sector':{el:'Κλάδος', en:'Sector'},
  'rk.notann':{el:'Εταιρείες χωρίς ακόμη ενημερωμένα αποτελέσματα {p}', en:'Companies with no updated results yet for {p}'},
  'co.entity.badge':{el:'Εκτός κάλυψης', en:'Out of coverage'},
  'rk.frozen':{el:'Εκτός κάλυψης', en:'Out of coverage'},
@@ -349,10 +340,11 @@ const ZCOL={g:'var(--zg)',m:'var(--zm)',b:'var(--zb)'};
 
 function chips(){
  document.getElementById('mchips').innerHTML=MET.map(m=>
-  `<span class="chip acc ${m.k===metric?'on':''}" onclick="setMetric('${m.k}')">${metShort(m.k)}</span>`).join('');
+  `<button type="button" class="${m.k===metric?'on':''}" onclick="setMetric('${m.k}')">${metShort(m.k)}</button>`).join('');
+ // §272 — ο κλάδος σε <select> μέσα σε «χάπι» (.am-fp)· ίδιες τιμές με τα παλιά chips
  document.getElementById('schips').innerHTML=
-  `<span class="chip ${scope?'':'on'}" onclick="setScope(null)">${L('rk.allmarket')}</span>`+
-  SECTORS.map(s=>`<span class="chip ${scope===s?'on':''}" onclick="setScope('${s}')">${SEC(s)}</span>`).join('');
+  `<option value=""${scope?'':' selected'}>${L('rk.allmarket')}</option>`+
+  SECTORS.map(s=>`<option value="${s}"${scope===s?' selected':''}>${SEC(s)}</option>`).join('');
 }
 function setMetric(k){metric=k;render();}
 function setScope(s){scope=s;render();}
@@ -464,7 +456,7 @@ function renderBasisBlock(){
 }
 function fillPeriods(){
  const sel=document.getElementById('periodSel'); if(!sel) return;
- if(!PERIODS||!PERIODS.length){ sel.style.display='none'; const pi=document.getElementById('perinfo'); if(pi)pi.textContent=''; return; }
+ if(!PERIODS||!PERIODS.length){ (sel.closest('.am-fp')||sel).style.display='none'; const pi=document.getElementById('perinfo'); if(pi)pi.textContent=''; return; }
  sel.innerHTML=PERIODS.slice().reverse().map(p=>`<option value="${p}"${p===PERIOD?' selected':''}>${periodLabel(p)}</option>`).join('');
  const rc=repCount(PERIOD), tot=periodRows(PERIOD).filter(r=>r.calculated!==false).length;
  const pi=document.getElementById('perinfo'); if(pi) pi.textContent=L('rk.reportedn').replace('{a}',rc).replace('{b}',tot);

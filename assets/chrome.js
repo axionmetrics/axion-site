@@ -342,6 +342,46 @@
    s.setAttribute('data-cf-beacon','{"token": "a9e573e27dd34f6784b7df2d706c1bee"}');
    document.head.appendChild(s);
  }
- function init(){ mount(); buildNav(); renderBasis(); renderEvents(); syncLangFlags(); setScrollPad(); injectAnalytics(); }
+ /* §272 — «χάπι» επιλογής (.am-fp): ο ΠΡΑΓΜΑΤΙΚΟΣ <select> μένει από κάτω (αόρατος, πάνω
+    σε όλο το χάπι) — πληκτρολόγιο, αναγνώστες οθόνης και κινητό δουλεύουν με το εγγενές μενού.
+    Σε υπολογιστή (ποντίκι) ανοίγει δικό μας μενού· η επιλογή γράφεται στο select και ρίχνει
+    κανονικό «change», άρα οι υπάρχοντες χειριστές των σελίδων δεν αλλάζουν. Το κείμενο του
+    χαπιού (.v) συγχρονίζεται με το επιλεγμένο option σε κάθε αλλαγή του DOM. */
+ var FP_FINE=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches),
+     fpPop=null, fpSel=null, fpRaf=0;
+ function fpSync(){ fpRaf=0;
+   var ss=document.querySelectorAll('.am-fp>select');
+   for(var i=0;i<ss.length;i++){ var s=ss[i], v=s.parentNode.querySelector('.v'); if(!v) continue;
+     var o=s.options[s.selectedIndex], t=o?o.text:''; if(v.textContent!==t) v.textContent=t; } }
+ function fpLater(){ if(!fpRaf) fpRaf=requestAnimationFrame(fpSync); }
+ function fpClose(){ if(fpPop){ fpPop.remove(); fpPop=null; } if(fpSel){ fpSel.parentNode.classList.remove('open'); fpSel=null; } }
+ function fpOpen(s){ fpClose();
+   var p=document.createElement('div'); p.className='am-fpop'; p.setAttribute('role','listbox');
+   for(var i=0;i<s.options.length;i++){ (function(i){ var o=s.options[i]; if(o.hidden) return;
+     var d=document.createElement('div'); d.className='o'+(i===s.selectedIndex?' on':''); d.setAttribute('role','option');
+     d.textContent=o.text;
+     d.addEventListener('mousedown',function(e){ e.preventDefault(); e.stopPropagation();
+       var ch=(s.selectedIndex!==i); s.selectedIndex=i; fpClose(); fpSync();
+       if(ch) s.dispatchEvent(new Event('change',{bubbles:true})); });
+     p.appendChild(d); })(i); }
+   document.body.appendChild(p);
+   var lab=s.parentNode, r=lab.getBoundingClientRect(), W=document.documentElement.clientWidth;
+   var left=Math.max(8,Math.min(r.left, W-p.offsetWidth-8));
+   p.style.left=(left+window.scrollX)+'px'; p.style.top=(r.bottom+window.scrollY+4)+'px';
+   lab.classList.add('open'); fpSel=s; fpPop=p;
+   var on=p.querySelector('.o.on'); if(on&&on.offsetTop>p.clientHeight-30) p.scrollTop=on.offsetTop-p.clientHeight/2; }
+ document.addEventListener('mousedown',function(e){
+   var s=e.target.closest&&e.target.closest('.am-fp>select');
+   if(s&&FP_FINE){ e.preventDefault(); if(fpSel===s){ fpClose(); } else { s.focus(); fpOpen(s); } return; }
+   if(fpPop&&!fpPop.contains(e.target)) fpClose(); });
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape') fpClose(); });
+ window.addEventListener('resize',fpClose);
+ window.addEventListener('scroll',function(){ if(fpPop) fpClose(); },{passive:true});
+ document.addEventListener('change',function(e){ if(e.target.closest&&e.target.closest('.am-fp')) fpSync(); },true);
+ document.addEventListener('axion:langchange',fpLater);
+ document.addEventListener('click',fpLater);
+ window.AM_FP={sync:fpSync};
+ function fpInit(){ fpSync(); try{ new MutationObserver(fpLater).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){} }
+ function init(){ mount(); buildNav(); renderBasis(); renderEvents(); syncLangFlags(); setScrollPad(); injectAnalytics(); fpInit(); }
  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);} else {init();}
 })();

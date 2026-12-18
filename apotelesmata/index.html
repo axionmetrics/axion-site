@@ -231,11 +231,9 @@
     </div>
   </div>
 
- <div class="controls">
-  <div class="crow">
-   <span class="lbl" data-i18n="ap.sector">Κλάδος</span>
-   <div class="picker" id="secbar" style="display:flex;flex-wrap:wrap;gap:7px"></div>
-  </div>
+ <!-- §272 — κλάδος σε «χάπι» με μενού (κοινό σύστημα επιλογών) -->
+ <div class="am-fbar">
+  <label class="am-fp"><i data-i18n="ap.sector">Κλάδος</i><b class="v"></b><select id="secbar" onchange="setScope(this.value||null)"></select></label>
  </div>
 
  <!-- §191 — τελευταία πλήρης περίοδος (Έτος/6Μ) και, δίπλα, η τρέχουσα ενδιάμεση (3Μ/9Μ) -->
@@ -375,8 +373,8 @@ function secbar(){
   const all=[].concat(...LISTS.map(l=>l.rows));
   const secs=[...new Set(all.map(r=>r.s))].filter(Boolean).sort((a,b)=>SEC(a).localeCompare(SEC(b),LOC()));
   document.getElementById('secbar').innerHTML=
-    '<span class="chip '+(scope?'':'on')+'" onclick="setScope(null)">'+L('ap.all')+'</span>'+
-    secs.map(s=>'<span class="chip '+(scope===s?'on':'')+'" onclick="setScope('+JSON.stringify(s).replace(/"/g,'&quot;')+')">'+SEC(s)+'</span>').join('');
+    '<option value=""'+(scope?'':' selected')+'>'+L('ap.all')+'</option>'+
+    secs.map(s=>'<option value="'+s.replace(/"/g,'&quot;')+'"'+(scope===s?' selected':'')+'>'+SEC(s)+'</option>').join('');
 }
 function setScope(s){scope=s;render();}
 function setSort(li,k){ const l=LISTS[li];
