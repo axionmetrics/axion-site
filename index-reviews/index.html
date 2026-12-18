@@ -109,33 +109,51 @@
  @media(max-width:640px){.hero{padding:14px 16px}.secbox .hero-in{padding:20px 20px}.secbox .hs{padding:2px 14px}}
 </style>
 <style>
+/* §270 — συμπαγής πίνακας: μία γραμμή ανά αναθεώρηση, κωδικοί μετοχών */
 .ix-flt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
-.ix-lb{font-size:12px;color:var(--muted)}
 .ix-seg{display:inline-flex;border:1px solid #dce2ec;border-radius:9px;overflow:hidden;max-width:100%}
 @media(max-width:560px){.ix-seg{flex:1 1 100%}.ix-seg button{flex:1;padding:8px 10px;font-size:12px}}
 .ix-seg button{font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 15px;color:#5a6884;background:#fff;border:0;cursor:pointer}
 .ix-seg button.on{background:#223c66;color:#fff}
 .ix-yr{margin-left:auto;font-family:inherit;font-size:12.5px;border:1px solid #e0e5ee;border-radius:8px;padding:7px 11px;color:#42506a;background:#fff}
-.ix-list{margin-top:16px;display:flex;flex-direction:column;gap:14px}
-.ix-rev{border:1px solid #e9edf4;border-radius:12px;overflow:hidden}
-.ix-rh{display:flex;align-items:baseline;gap:10px;padding:12px 16px;background:var(--soft);border-bottom:1px solid #eef1f6}
-.ix-rh .rd{font-family:Inter,sans-serif;font-weight:800;font-size:15px;color:var(--phead)}
-.ix-rh .rt{font-size:11px;color:var(--muted)}
-.ix-rh .net{margin-left:auto;font-size:11px;color:var(--muted)}
-.ix-cols{display:grid;grid-template-columns:1fr 1fr}
-.ix-col{padding:11px 16px}
-.ix-col.in{border-right:1px solid #eef1f6}
-.ix-ch{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
-.ix-ch .n{margin-left:auto;font-family:'Ubuntu Mono',monospace;font-size:12.5px}
-.ix-ch.gin{color:#1f7a3e}.ix-ch.rout{color:#c0341f}
-.ix-r{display:flex;align-items:center;gap:8px;padding:5px 0}
-.ix-r .ic{width:12px;font-weight:800;font-size:12px}
-.ix-r.gin .ic{color:var(--good)}.ix-r.rout .ic{color:var(--bad)}
-.ix-r .co{font-family:Inter,sans-serif;font-weight:700;font-size:12.5px;color:var(--text)}
-.ix-r .tk{font-family:'Ubuntu Mono',monospace;font-size:10.5px;color:#98a2b3;margin-left:auto}
-.ix-r.none{color:#b3bcc9;font-style:italic;font-size:11.5px}
-.ix-note{font-size:11.5px;color:var(--muted);margin-top:16px;line-height:1.5}
-@media(max-width:560px){.ix-cols{grid-template-columns:1fr}.ix-col.in{border-right:0;border-bottom:1px solid #eef1f6}}
+.ix-sum{display:flex;border:1px solid #e4e8f0;border-radius:10px;background:var(--soft);margin-top:14px}
+.ix-sum>div{flex:1;padding:8px 14px;border-left:1px solid #e4e8f0;min-width:0}
+.ix-sum>div:first-child{border-left:0}
+.ix-sum b{display:block;font-family:Inter,sans-serif;font-weight:800;font-size:16px;color:var(--phead)}
+.ix-sum b.g{color:#1f7a3e}.ix-sum b.r{color:#c0341f}
+.ix-sum span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ix-tb{margin-top:12px;border:1px solid #e4e8f0}
+.ix-tb thead th{text-align:left;padding:7px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.ix-tb tbody td{padding:7px 10px;vertical-align:top;border-bottom:1px solid #eef1f6}
+.ix-tb tbody tr:last-child td{border-bottom:0}
+.ix-tb td.p{white-space:nowrap;width:120px;font-family:Inter,sans-serif;font-weight:800;font-size:13px;color:var(--phead)}
+.ix-tb td.p small{display:block;font-family:'Open Sans',sans-serif;font-weight:400;font-size:11px;color:var(--muted)}
+.ix-tb td.n{width:46px;text-align:center;font-family:'Ubuntu Mono',monospace;font-weight:700;font-size:13.5px}
+.ix-tb td.n.g{color:#1f7a3e}.ix-tb td.n.r{color:#c0341f}
+.ix-tb td.l{line-height:1.6}
+.ix-t{font:inherit;font-family:Inter,sans-serif;font-weight:700;font-size:12.5px;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.ix-t.g{color:#1f7a3e}.ix-t.r{color:#c0341f}
+.ix-t:hover,.ix-t.on{text-decoration:underline dotted;text-underline-offset:3px}
+.ix-tb td.l .it{white-space:nowrap}
+.ix-tb td.l i{font-style:normal;color:#c3ccd8;padding-left:5px}
+.ix-tb td.l .no{color:#b3bcc9}
+.ix-lg,.ix-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.ix-tip{position:absolute;z-index:50;background:#fff;border:1px solid #dce2ec;border-radius:9px;box-shadow:0 8px 22px rgba(27,39,64,.14);padding:8px 12px;font-size:12.5px;max-width:280px}
+.ix-tip b{display:block;font-family:Inter,sans-serif;color:var(--text)}
+.ix-tip a{display:inline-block;margin-top:4px;color:var(--accent);font-weight:700;text-decoration:none}
+.ix-tip .x{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+@media(max-width:560px){
+ .ix-yr{margin-left:0}
+ .ix-sum{flex-wrap:wrap}.ix-sum>div{flex:1 1 50%;border-left:0;border-top:1px solid #e4e8f0}
+ .ix-sum>div:nth-child(-n+2){border-top:0}.ix-sum>div:nth-child(even){border-left:1px solid #e4e8f0}
+ .ix-tb thead{display:none}
+ .ix-tb tbody tr{display:grid;grid-template-columns:auto 1fr;column-gap:8px;padding:8px 10px;border-bottom:1px solid #eef1f6}
+ .ix-tb tbody tr:last-child{border-bottom:0}
+ .ix-tb tbody td{display:block;border:0;padding:2px 0;width:auto}
+ .ix-tb td.p{grid-column:1/-1;display:flex;gap:8px;align-items:baseline;padding-bottom:3px}
+ .ix-tb td.p small{display:inline}
+ .ix-tb td.n{text-align:left;font-size:12.5px;line-height:1.6;width:auto;min-width:26px}
+}
 </style>
 <link rel="stylesheet" href="../assets/chrome.css">
 <!-- §135 — preload ΜΟΝΟ στις σελίδες που φορτώνουν ολόκληρο το data.js (683 KB):
@@ -170,18 +188,8 @@
      η σελίδα απλώς επιστρέφει στη συμπεριφορά πριν το §137 — τίποτα δεν σπάει. -->
 <div id="am-nav"></div>
 <div class="wrap">
- <div class="secbox">
-    <div class="stripe"></div>
-    <div class="hero-in">
-      <h1 data-i18n="ix.h1">Αναθεωρήσεις δεικτών</h1>
-      <div class="hero-stats">
-        <div class="hs"><span class="v">Large / Mid / Αγοράς</span><span class="l" data-i18n="ix.hs.indices">Δείκτες</span></div>
-        <div class="hs"><span class="v">2020</span><span class="l" data-i18n="ix.hs.history">ιστορικό</span></div>
-      </div>
-    </div>
-  </div>
+ <h1 class="am-vh" data-i18n="ix.h1">Αναθεωρήσεις δεικτών</h1><!-- §270: χωρίς μπλοκ τίτλου· το h1 μένει για Google/αναγνώστες οθόνης -->
  <div class="ix-flt">
-  <span class="ix-lb" data-i18n="ix.indexlbl">Δείκτης:</span>
   <span class="ix-seg" id="ixSeg">
    <button class="on" data-ix="large" type="button">FTSE/Athex Large Cap</button>
    <button data-ix="mid" type="button">Mid Cap</button>
@@ -194,42 +202,51 @@
    <option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option>
   </select>
  </div>
- <div class="ix-list" id="ixList"><div class="ix-rev"><div class="ix-rh"><span class="rd">Ιούνιος 2026</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">CrediaBank</span><span class="tk">CREDIA</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">ΣΑΡΑΝΤΗΣ ΓΡ.</span><span class="tk">ΣΑΡ</span></div></div></div></div><div class="ix-rev"><div class="ix-rh"><span class="rd">Ιούνιος 2025</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">BANK OF CYPRUS</span><span class="tk">BOCHGR</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">ΕΛΛΑΚΤΩΡ</span><span class="tk">ΕΛΛΑΚΤΩΡ</span></div></div></div></div><div class="ix-rev"><div class="ix-rh"><span class="rd">Δεκέμβριος 2024</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">ΤΡΑΠΕΖΑ OPTIMA BANK</span><span class="tk">OPTIMA</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">AUTOHELLAS</span><span class="tk">ΟΤΟΕΛ</span></div></div></div></div><div class="ix-rev"><div class="ix-rh"><span class="rd">Ιούνιος 2024</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">ΔΙΕΘΝΗΣ ΑΕΡΟΛΙΜΕΝΑΣ ΑΘΗΝΩΝ</span><span class="tk">ΔΑΑ</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">QUEST ΣΥΜΜΕΤΟΧΩΝ</span><span class="tk">ΚΟΥΕΣ</span></div></div></div></div><div class="ix-rev"><div class="ix-rh"><span class="rd">Ιούνιος 2023</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">CENERGY HOLDINGS</span><span class="tk">CENER</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">ΟΛΠ</span><span class="tk">ΟΛΠ</span></div></div></div></div><div class="ix-rev"><div class="ix-rh"><span class="rd">Δεκέμβριος 2022</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">AUTOHELLAS</span><span class="tk">ΟΤΟΕΛ</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">ΑΔΜΗΕ ΣΥΜΜΕΤΟΧΩΝ Α.Ε.</span><span class="tk">ΑΔΜΗΕ</span></div></div></div></div><div class="ix-rev"><div class="ix-rh"><span class="rd">Δεκέμβριος 2021</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">QUEST ΣΥΜΜΕΤΟΧΩΝ</span><span class="tk">ΚΟΥΕΣ</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">ΕΛΛΗΝ. ΧΡΗΜΑΤΙΣΤΗΡΙΑ-Χ.Α.</span><span class="tk">ΕΧΑΕ</span></div></div></div></div><div class="ix-rev"><div class="ix-rh"><span class="rd">Ιούνιος 2021</span><span class="rt">εξαμηνιαία αναθεώρηση</span><span class="net">καθαρή μεταβολή 0</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ Εισαγωγές <span class="n">1</span></div><div class="ix-r gin"><span class="ic">＋</span><span class="co">ΕΛΒΑΛΧΑΛΚΟΡ</span><span class="tk">ΕΛΧΑ</span></div></div><div class="ix-col out"><div class="ix-ch rout">▼ Εξαγωγές <span class="n">1</span></div><div class="ix-r rout"><span class="ic">－</span><span class="co">FOURLIS ΣΥΜΜΕΤΟΧΩΝ</span><span class="tk">ΦΡΛΚ</span></div></div></div></div></div>
+ <div class="ix-sum" id="ixSum"><div><b>8</b><span>αναθεωρήσεις από 2021</span></div><div><b class="g">8</b><span>Εισαγωγές</span></div><div><b class="r">8</b><span>Εξαγωγές</span></div><div><b>Ιούν 2026</b><span>τελευταία · ανακ. 26/05/2026</span></div></div>
+ <div id="ixList"><table class="ix-tb"><thead><tr><th>Αναθεώρηση</th><th></th><th>▲ Εισαγωγές</th><th></th><th>▼ Εξαγωγές</th></tr></thead><tbody><tr><td class="p">Ιούν 2026<small>ανακ. 26/05/2026</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="CREDIA" data-n="CrediaBank" title="CrediaBank">CREDIA</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΣΑΡ" data-n="ΣΑΡΑΝΤΗΣ ΓΡ." title="ΣΑΡΑΝΤΗΣ ΓΡ.">ΣΑΡ</button></span></td></tr><tr><td class="p">Ιούν 2025<small>ανακ. 28/05/2025</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="BOCHGR" data-n="BANK OF CYPRUS" title="BANK OF CYPRUS">BOCHGR</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΕΛΛΑΚΤΩΡ" data-n="ΕΛΛΑΚΤΩΡ" title="ΕΛΛΑΚΤΩΡ">ΕΛΛΑΚΤΩΡ</button></span></td></tr><tr><td class="p">Δεκ 2024<small>ανακ. 20/11/2024</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="OPTIMA" data-n="ΤΡΑΠΕΖΑ OPTIMA BANK" title="ΤΡΑΠΕΖΑ OPTIMA BANK">OPTIMA</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΟΤΟΕΛ" data-n="AUTOHELLAS" title="AUTOHELLAS">ΟΤΟΕΛ</button></span></td></tr><tr><td class="p">Ιούν 2024<small>ανακ. 29/05/2024</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΔΑΑ" data-n="ΔΙΕΘΝΗΣ ΑΕΡΟΛΙΜΕΝΑΣ ΑΘΗΝΩΝ" title="ΔΙΕΘΝΗΣ ΑΕΡΟΛΙΜΕΝΑΣ ΑΘΗΝΩΝ">ΔΑΑ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΚΟΥΕΣ" data-n="QUEST ΣΥΜΜΕΤΟΧΩΝ" title="QUEST ΣΥΜΜΕΤΟΧΩΝ">ΚΟΥΕΣ</button></span></td></tr><tr><td class="p">Ιούν 2023<small>ανακ. 30/05/2023</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="CENER" data-n="CENERGY HOLDINGS" title="CENERGY HOLDINGS">CENER</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΟΛΠ" data-n="ΟΛΠ" title="ΟΛΠ">ΟΛΠ</button></span></td></tr><tr><td class="p">Δεκ 2022<small>ανακ. 24/11/2022</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΟΤΟΕΛ" data-n="AUTOHELLAS" title="AUTOHELLAS">ΟΤΟΕΛ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΑΔΜΗΕ" data-n="ΑΔΜΗΕ ΣΥΜΜΕΤΟΧΩΝ Α.Ε." title="ΑΔΜΗΕ ΣΥΜΜΕΤΟΧΩΝ Α.Ε.">ΑΔΜΗΕ</button></span></td></tr><tr><td class="p">Δεκ 2021<small>ανακ. 24/11/2021</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΚΟΥΕΣ" data-n="QUEST ΣΥΜΜΕΤΟΧΩΝ" title="QUEST ΣΥΜΜΕΤΟΧΩΝ">ΚΟΥΕΣ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΕΧΑΕ" data-n="ΕΛΛΗΝ. ΧΡΗΜΑΤΙΣΤΗΡΙΑ-Χ.Α." title="ΕΛΛΗΝ. ΧΡΗΜΑΤΙΣΤΗΡΙΑ-Χ.Α.">ΕΧΑΕ</button></span></td></tr><tr><td class="p">Ιούν 2021<small>ανακ. 26/05/2021</small></td><td class="n g">+1</td><td class="l"><span class="it"><button type="button" class="ix-t g" data-tk="ΕΛΧΑ" data-n="ΕΛΒΑΛΧΑΛΚΟΡ" title="ΕΛΒΑΛΧΑΛΚΟΡ">ΕΛΧΑ</button></span></td><td class="n r">−1</td><td class="l"><span class="it"><button type="button" class="ix-t r" data-tk="ΦΡΛΚ" data-n="FOURLIS ΣΥΜΜΕΤΟΧΩΝ" title="FOURLIS ΣΥΜΜΕΤΟΧΩΝ">ΦΡΛΚ</button></span></td></tr></tbody></table></div>
+ <p class="ix-lg" data-i18n="ix.legend">Κωδικοί μετοχών· πατήστε έναν κωδικό για την επωνυμία και, όπου υπάρχει, τη σελίδα της εταιρείας.</p>
 </div>
 <script>
 AX_I18N.add({
  'ix.title':{el:'Αναθεωρήσεις δεικτών — Axion Metrics', en:'Index reviews — Axion Metrics'},
  'ix.h1':{el:'Αναθεωρήσεις δεικτών', en:'Index reviews'},
- 'ix.hs.indices':{el:'Δείκτες', en:'Indices'},
- 'ix.hs.history':{el:'ιστορικό', en:'history'},
- 'ix.indexlbl':{el:'Δείκτης:', en:'Index:'},
  'ix.allyears':{el:'Όλα τα έτη', en:'All years'},
  'ix.empty':{el:'Καμία αναθεώρηση για την επιλογή.', en:'No review for this selection.'},
- 'ix.noin':{el:'καμία εισαγωγή', en:'no additions'},
- 'ix.noout':{el:'καμία εξαγωγή', en:'no removals'},
- 'ix.semiannual':{el:'εξαμηνιαία αναθεώρηση', en:'semi-annual review'},
- 'ix.netchange':{el:'καθαρή μεταβολή', en:'net change'},
  'ix.additions':{el:'Εισαγωγές', en:'Additions'},
  'ix.removals':{el:'Εξαγωγές', en:'Removals'},
  'ix.market':{el:'Δείκτης Αγοράς', en:'Market Index'},
- 'ix.quarterly':{el:'τριμηνιαία αναθεώρηση', en:'quarterly review'},
- 'ix.announced':{el:'ανακοινώθηκε', en:'announced'}
+ 'ix.review':{el:'Αναθεώρηση', en:'Review'},
+ 'ix.ann':{el:'ανακ.', en:'ann.'},
+ 'ix.since':{el:'αναθεωρήσεις από', en:'reviews since'},
+ 'ix.inyear':{el:'αναθεωρήσεις το', en:'reviews in'},
+ 'ix.latest':{el:'τελευταία', en:'latest'},
+ 'ix.copage':{el:'Σελίδα εταιρείας ›', en:'Company page ›'},
+ 'ix.nocov':{el:'δεν καλύπτεται από το Axion Metrics', en:'not covered by Axion Metrics'},
+ 'ix.legend':{el:'Κωδικοί μετοχών· πατήστε έναν κωδικό για την επωνυμία και, όπου υπάρχει, τη σελίδα της εταιρείας.',
+              en:'Stock tickers; tap a ticker for the company name and, where available, its page.'}
 });
 function L(k){return AX_I18N.t(k);}
 function curLang(){return window.AX_I18N?AX_I18N.lang:'el';}
-const MONTH_EN={'Ιανουάριος':'January','Φεβρουάριος':'February','Μάρτιος':'March','Απρίλιος':'April',
- 'Μάιος':'May','Ιούνιος':'June','Ιούλιος':'July','Αύγουστος':'August','Σεπτέμβριος':'September',
- 'Οκτώβριος':'October','Νοέμβριος':'November','Δεκέμβριος':'December'};
-function perT(p){ if(curLang()!=='en') return p;
- return String(p).replace(/^(\S+)/, m=>MONTH_EN[m]||m); }
+const MON={el:['Ιαν','Φεβ','Μαρ','Απρ','Μαΐ','Ιούν','Ιούλ','Αύγ','Σεπ','Οκτ','Νοέ','Δεκ'],
+ en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+function perS(r){ return (MON[curLang()]||MON.el)[(+r.ym.slice(5,7))-1]+' '+r.ym.slice(0,4); }
 function gd(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); return m?(m[3]+'/'+m[2]+'/'+m[1]):''; }
+function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 const INDEX_DATA=(window.AXION&&window.AXION.indexReviews)||{large:[],mid:[],market:[]};
-// §161 — ονόματα και συχνότητα έρχονται ΑΠΟ ΤΑ ΔΕΔΟΜΕΝΑ, όχι από το HTML. Αν ένας δείκτης
+// §161 — ονόματα έρχονται ΑΠΟ ΤΑ ΔΕΔΟΜΕΝΑ, όχι από το HTML. Αν ένας δείκτης
 // δεν παράγεται (διακόπτης κλειστός), δεν υπάρχει ούτε κουμπί ούτε όνομα σε αυτή τη σελίδα.
 const IX_NAMES=(window.AXION&&window.AXION.indexNames)||{};
-const QUARTERLY={}; ((window.AXION&&window.AXION.indexQuarterly)||[]).forEach(k=>QUARTERLY[k]=1);
 const IX_BASE=['large','mid','market'];   // η πρώτη ομάδα μένει στο HTML (έχει δικά της i18n)
+// §270 — η «Ημερομηνία» του φύλλου ΑΝΑΘΕΩΡΗΣΕΙΣ ΔΕΙΚΤΩΝ FTSE είναι η ημερομηνία ΑΝΑΚΟΙΝΩΣΗΣ
+// (επαληθευμένο: ανακοίνωση 26.05.2026, ισχύς από 22/06/2026). Η ημερομηνία ισχύος ΔΕΝ υπάρχει
+// στα δεδομένα, άρα δεν εμφανίζεται. Για άλλους δείκτες μετράει μόνο η ρητή στήλη ann.
+function annOf(r){ return r.ann || (IX_BASE.indexOf(ixCur)>=0 ? r.eff : ''); }
+// §270 — κωδικός αναθεώρησης -> εταιρεία του site. Ο κωδικός μένει ο ΙΣΤΟΡΙΚΟΣ της
+// αναθεώρησης· μόνο ο σύνδεσμος ακολουθεί την εταιρεία που άλλαξε κωδικό.
+const IX_ALIAS={'ΙΝΛΟΤ':'BYLOT'};   // ΙΝΤΡΑΛΟΤ -> BALLY'S INTRALOT
+const IX_CO={}; (((window.AXION&&window.AXION.companies&&window.AXION.companies.annual))||[]).forEach(c=>{ if(c&&c.tk) IX_CO[c.tk]=1; });
+function siteTk(tk){ const t=IX_ALIAS[tk]||tk; return IX_CO[t]?t:''; }
 (function(){
  const host=document.getElementById('ixSeg2'); if(!host) return;
  const extra=Object.keys(IX_NAMES).filter(k=>IX_BASE.indexOf(k)<0 && (INDEX_DATA[k]||[]).length);
@@ -238,19 +255,49 @@ const IX_BASE=['large','mid','market'];   // η πρώτη ομάδα μένει
  host.addEventListener('click',ixPick);
 })();
 let ixCur='large', ixYear='';
-function ixRender(){
- const list=(INDEX_DATA[ixCur]||[]).filter(r=>!ixYear||r.ym.slice(0,4)===ixYear);
- const el=document.getElementById('ixList');
- if(!list.length){el.innerHTML=`<div class="ix-note">${L('ix.empty')}</div>`;return;}
- el.innerHTML=list.map(r=>{
-  const net=r.in.length-r.out.length, netTxt=net>0?('+'+net):(net<0?(''+net):'0');
-  const inRows=r.in.length?r.in.map(c=>`<div class="ix-r gin"><span class="ic">＋</span><span class="co">${c[0]}</span><span class="tk">${c[1]}</span></div>`).join(''):`<div class="ix-r none">${L('ix.noin')}</div>`;
-  const outRows=r.out.length?r.out.map(c=>`<div class="ix-r rout"><span class="ic">－</span><span class="co">${c[0]}</span><span class="tk">${c[1]}</span></div>`).join(''):`<div class="ix-r none">${L('ix.noout')}</div>`;
-  const kind=L(QUARTERLY[ixCur]?'ix.quarterly':'ix.semiannual');
-  const annTxt=r.ann?` · ${L('ix.announced')} ${gd(r.ann)}`:'';
-  return `<div class="ix-rev"><div class="ix-rh"><span class="rd">${perT(r.period)}</span><span class="rt">${kind}${annTxt}</span><span class="net">${L('ix.netchange')} ${netTxt}</span></div><div class="ix-cols"><div class="ix-col in"><div class="ix-ch gin">▲ ${L('ix.additions')} <span class="n">${r.in.length}</span></div>${inRows}</div><div class="ix-col out"><div class="ix-ch rout">▼ ${L('ix.removals')} <span class="n">${r.out.length}</span></div>${outRows}</div></div></div>`;
- }).join('');
+function tks(arr,c){
+ if(!arr.length) return '<span class="no">—</span>';
+ // η τελεία κολλάει στον κωδικό που προηγείται: δεν ξεκινά ποτέ γραμμή με «·»
+ return arr.map((x,i)=>`<span class="it"><button type="button" class="ix-t ${c}" data-tk="${esc(x[1])}" data-n="${esc(x[0])}" title="${esc(x[0])}">${esc(x[1])}</button>${i<arr.length-1?'<i>·</i>':''}</span>`).join(' ');
 }
+function ixRender(){
+ ixTipClose();
+ const all=INDEX_DATA[ixCur]||[];
+ const list=all.filter(r=>!ixYear||r.ym.slice(0,4)===ixYear);
+ const sum=document.getElementById('ixSum'), el=document.getElementById('ixList');
+ if(!list.length){ sum.innerHTML=''; sum.style.display='none';
+  el.innerHTML=`<div class="ix-note">${L('ix.empty')}</div>`; return; }
+ sum.style.display='';
+ const ni=list.reduce((a,r)=>a+r.in.length,0), no=list.reduce((a,r)=>a+r.out.length,0);
+ const first=list[list.length-1].ym.slice(0,4), la=annOf(list[0]);
+ sum.innerHTML=`<div><b>${list.length}</b><span>${ixYear?L('ix.inyear')+' '+ixYear:L('ix.since')+' '+first}</span></div>`
+  +`<div><b class="g">${ni}</b><span>${L('ix.additions')}</span></div>`
+  +`<div><b class="r">${no}</b><span>${L('ix.removals')}</span></div>`
+  +`<div><b>${perS(list[0])}</b><span>${L('ix.latest')}${la?' · '+L('ix.ann')+' '+gd(la):''}</span></div>`;
+ const rows=list.map(r=>{ const a=annOf(r);
+  return `<tr><td class="p">${perS(r)}${a?`<small>${L('ix.ann')} ${gd(a)}</small>`:''}</td>`
+   +`<td class="n g">+${r.in.length}</td><td class="l">${tks(r.in,'g')}</td>`
+   +`<td class="n r">−${r.out.length}</td><td class="l">${tks(r.out,'r')}</td></tr>`; }).join('');
+ el.innerHTML=`<table class="ix-tb"><thead><tr><th>${L('ix.review')}</th><th></th><th>▲ ${L('ix.additions')}</th><th></th><th>▼ ${L('ix.removals')}</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+// §270 — μικρό παράθυρο με την επωνυμία (και σύνδεσμο, αν η εταιρεία καλύπτεται)
+let ixTip=null, ixTipBtn=null;
+function ixTipClose(){ if(ixTip){ixTip.remove();ixTip=null;} if(ixTipBtn){ixTipBtn.classList.remove('on');ixTipBtn=null;} }
+document.getElementById('ixList').addEventListener('click',e=>{
+ const b=e.target.closest('.ix-t'); if(!b) return;
+ e.stopPropagation(); if(b===ixTipBtn){ ixTipClose(); return; } ixTipClose();
+ const st=siteTk(b.dataset.tk);
+ const t=document.createElement('div'); t.className='ix-tip';
+ t.innerHTML=`<b>${esc(b.dataset.n)}</b>`+(st&&typeof AX_CO==='function'?`<a href="${AX_CO(st)}">${L('ix.copage')}</a>`:`<span class="x">${L('ix.nocov')}</span>`);
+ document.body.appendChild(t);
+ const r=b.getBoundingClientRect(), w=t.offsetWidth;
+ t.style.left=Math.max(8,Math.min(r.left+window.scrollX, window.scrollX+document.documentElement.clientWidth-w-8))+'px';
+ t.style.top=(r.bottom+window.scrollY+6)+'px';
+ ixTip=t; ixTipBtn=b; b.classList.add('on');
+});
+document.addEventListener('click',e=>{ if(ixTip&&!ixTip.contains(e.target)) ixTipClose(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') ixTipClose(); });
+window.addEventListener('resize',ixTipClose);
 function ixPick(e){const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('#ixSeg button,#ixSeg2 button').forEach(x=>x.classList.remove('on'));
  b.classList.add('on');ixCur=b.dataset.ix;ixRender();}
